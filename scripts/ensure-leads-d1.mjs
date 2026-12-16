@@ -3,7 +3,9 @@
  * - creates database `kittech-leads` if it does not exist;
  * - applies migrations/leads/*.sql (all statements are CREATE ... IF NOT EXISTS);
  * - patches wrangler.jsonc with the d1_databases binding.
- * Fails the deploy (exit 1) on any error: without LEADS_DB the contact form cannot save requests.
+ * If wrangler.jsonc already pins a LEADS_DB binding and the token cannot read D1 (code 10000),
+ * the pinned binding is kept and the deploy continues (schema is managed with wrangler d1 execute).
+ * Any other error fails the deploy (exit 1): without LEADS_DB the contact form cannot save requests.
  */
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -73,6 +75,18 @@ try {
   writeFileSync(WRANGLER, `${JSON.stringify(conf, null, 2)}\n`);
   console.log(`[leads-d1] wrote ${BINDING} into ${WRANGLER}`);
 } catch (err) {
-  console.error(`::error::[leads-d1] ${err instanceof Error ? err.message : String(err)}`);
+  const msg = err instanceof Error ? err.message : String(err);
+  let pinned;
+  try {
+    const c = JSON.parse(readFileSync(WRANGLER, 'utf8').replace(/^﻿/, '').replace(/^\s*\/\/.*$/gm, ''));
+    pinned = (c.d1_databases || []).find((d) => d.binding === BINDING && d.database_id);
+  } catch {
+    pinned = undefined;
+  }
+  if (pinned && msg.includes('"code":10000')) {
+    console.warn(`::warning::[leads-d1] token has no D1 access; keeping pinned ${BINDING} -> ${pinned.database_name}`);
+    process.exit(0);
+  }
+  console.error(`::error::[leads-d1] ${msg}`);
   process.exit(1);
 }
