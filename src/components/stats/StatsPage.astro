@@ -1,5 +1,4 @@
 ---
-import { STATS_VIEW_PASSWORD } from '../../lib/stats-config';
 
 interface Props {
   locale: 'vi' | 'en';
@@ -56,7 +55,6 @@ const copy = vi
 <section
   class="stats-page"
   data-stats-root
-  data-expected={STATS_VIEW_PASSWORD}
   data-msg-need={copy.needPassword}
   data-msg-wrong={copy.wrongPassword}
   data-msg-loading={copy.loading}
@@ -161,7 +159,6 @@ const copy = vi
     if (!root) return;
 
     var STORAGE_KEY = 'kittech-stats-key';
-    var expected = root.getAttribute('data-expected') || '';
     var msgNeed = root.getAttribute('data-msg-need') || '';
     var msgWrong = root.getAttribute('data-msg-wrong') || '';
     var msgLoading = root.getAttribute('data-msg-loading') || '';
@@ -202,7 +199,6 @@ const copy = vi
     }
 
     async function loadStats(key) {
-      if (key !== expected) throw new Error(msgWrong);
       if (status) status.textContent = msgLoading;
       if (cards) cards.setAttribute('hidden', '');
       if (chart) chart.setAttribute('hidden', '');
