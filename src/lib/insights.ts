@@ -18,6 +18,8 @@ export function insightPostPath(locale: Locale, category: string, slug: string):
 }
 
 export function insightCategoryPath(locale: Locale, category: string): string {
+  // FAQ posts have no blog category page; the site FAQ page (/vi/faq/, /en/faq/) is their hub.
+  if (category === 'faq') return pageUrl(locale, 'faq');
   return pageUrl(locale, `${insightBasePath(locale)}/${category}`);
 }
 

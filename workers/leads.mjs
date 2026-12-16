@@ -26,7 +26,26 @@ const LIMITS = {
   consent_version: 64,
   consent_at: 40,
   page: 200,
+  org: 160,
+  service_group: 80,
+  budget: 60,
+  province: 60,
+  attachment_url: 500,
 };
+
+/** Form types: the old contact/demo forms and the five request types on /vi/yeu-cau/. */
+export const FORM_TYPES = {
+  contact: 'Liên hệ',
+  demo: 'Đăng ký demo',
+  'tu-van': 'Yêu cầu tư vấn',
+  'bao-gia': 'Yêu cầu báo giá',
+  'khao-sat': 'Đăng ký khảo sát CNTT',
+  'du-an': 'Yêu cầu dự án',
+  'hop-tac': 'Đăng ký hợp tác',
+};
+
+/** Types whose form marks "Tên đơn vị" as required. */
+const ORG_REQUIRED = new Set(['bao-gia', 'khao-sat', 'du-an', 'hop-tac']);
 
 function clean(value, max) {
   return String(value ?? '')
@@ -64,8 +83,16 @@ function sameSite(request, url) {
 }
 
 export function validateLead(fields) {
+  const formType = Object.hasOwn(FORM_TYPES, fields.form_type) ? fields.form_type : 'contact';
+  const details = {
+    org: clean(fields.org, LIMITS.org),
+    service_group: clean(fields.service_group, LIMITS.service_group),
+    budget: clean(fields.budget, LIMITS.budget),
+    province: clean(fields.province, LIMITS.province),
+    attachment_url: clean(fields.attachment_url, LIMITS.attachment_url),
+  };
   const lead = {
-    form_type: fields.form_type === 'demo' ? 'demo' : 'contact',
+    form_type: formType,
     name: clean(fields.name, LIMITS.name),
     phone: clean(fields.phone, LIMITS.phone),
     email: clean(fields.email, LIMITS.email),
@@ -76,6 +103,19 @@ export function validateLead(fields) {
     page: safePage(fields.page),
   };
   const errors = [];
+  if (ORG_REQUIRED.has(formType) && !details.org) errors.push('org');
+  if (details.attachment_url && !/^https?:\/\/\S+$/i.test(details.attachment_url)) errors.push('attachment_url');
+  // Extra request fields are stored with the message (same D1 columns, no schema change).
+  const extra = [
+    details.org && `Đơn vị: ${details.org}`,
+    details.service_group && `Nhóm nhu cầu: ${details.service_group}`,
+    details.budget && `Ngân sách dự kiến: ${details.budget}`,
+    details.province && `Tỉnh/thành: ${details.province}`,
+    details.attachment_url && `Tài liệu đính kèm: ${details.attachment_url}`,
+  ].filter(Boolean);
+  if (extra.length && lead.message) {
+    lead.message = `${extra.join('\n')}\n\n${lead.message}`.slice(0, LIMITS.message + 1000);
+  }
   if (!lead.consent) errors.push('consent');
   if (!lead.consent_version) errors.push('consent_version');
   if (!lead.name) errors.push('name');
@@ -177,7 +217,7 @@ function wrap76(b64) {
 }
 
 export function buildLeadMime(lead, to) {
-  const kind = lead.form_type === 'demo' ? 'Đăng ký demo' : 'Liên hệ';
+  const kind = FORM_TYPES[lead.form_type] || 'Liên hệ';
   const subject = `[kittech.vn] ${kind}: ${lead.name}`;
   const body = [
     `${kind} mới từ kittech.vn`,

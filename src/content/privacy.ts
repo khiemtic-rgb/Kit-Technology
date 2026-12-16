@@ -53,7 +53,7 @@ const vi: PolicyContent = {
     {
       heading: '3. Dữ liệu chúng tôi thu thập',
       items: [
-        'Dữ liệu bạn nhập vào form: họ tên, số điện thoại, email (không bắt buộc), nội dung yêu cầu.',
+        'Dữ liệu bạn nhập vào form: họ tên, số điện thoại, email (không bắt buộc), nội dung yêu cầu; với form gửi yêu cầu còn có tên đơn vị, nhóm nhu cầu, ngân sách dự kiến, tỉnh/thành và đường dẫn tài liệu bạn chọn chia sẻ (các ô này không bắt buộc, trừ tên đơn vị ở một số loại yêu cầu).',
         'Bằng chứng đồng ý: thời điểm bạn bấm gửi và phiên bản nội dung đồng ý bạn đã đọc.',
         'Khi bạn gửi form, hệ thống lưu thêm trang bạn gửi, loại trình duyệt và một mã băm một chiều của địa chỉ IP (không lưu địa chỉ IP gốc) để chống gửi lặp và thư rác.',
         'Dữ liệu kỹ thuật do hạ tầng xử lý khi bạn truy cập: địa chỉ IP, loại trình duyệt, trang đã xem. Website dùng Cloudflare Web Analytics và một bộ đếm tổng số lượt xem theo ngày; bộ đếm này không lưu dữ liệu nhận diện từng người.',
@@ -78,7 +78,6 @@ const vi: PolicyContent = {
         'Cloudflare: hạ tầng của website. Form được nhận bởi Cloudflare Workers, lưu trong cơ sở dữ liệu Cloudflare D1 và gửi email thông báo qua Cloudflare Email Routing. Cloudflare cũng cung cấp thống kê truy cập. Máy chủ của Cloudflare đặt ở nhiều quốc gia, nên dữ liệu có thể được xử lý ngoài Việt Nam.',
         'Google: phông chữ (Google Fonts) trên mọi trang và bản đồ (Google Maps) trên trang Liên hệ. Khi trang tải các thành phần này, trình duyệt của bạn gửi địa chỉ IP tới Google.',
         'Google Gmail: email thông báo và thư gửi tới contact@kittech.vn được chuyển tới hộp thư Gmail do Giám đốc quản lý. Máy chủ của Google đặt ở nước ngoài.',
-        'KIT Technology đã lập hồ sơ đánh giá tác động xử lý dữ liệu cá nhân và hồ sơ đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài cho các luồng dữ liệu nêu trên, lưu tại công ty.',
       ],
     },
     {
@@ -148,7 +147,7 @@ const en: PolicyContent = {
     {
       heading: '3. Data we collect',
       items: [
-        'What you type into the form: name, phone number, email (optional), message.',
+        'What you type into the form: name, phone number, email (optional), message; the request form also asks for organisation name, type of need, expected budget, province and a link to documents you choose to share (optional, except organisation name for some request types).',
         'Proof of consent: the time you submitted and the version of the consent wording you agreed to.',
         'When you submit a form we also store the page you used, your browser type and a one-way hash of your IP address (not the IP address itself) to prevent duplicate submissions and spam.',
         'Technical data handled by our infrastructure when you visit: IP address, browser type, pages viewed. The site uses Cloudflare Web Analytics and a daily total page-view counter that does not identify individuals.',
@@ -173,7 +172,6 @@ const en: PolicyContent = {
         'Cloudflare: the website infrastructure. Forms are received by Cloudflare Workers, stored in a Cloudflare D1 database and a notification is emailed through Cloudflare Email Routing. Cloudflare also provides traffic statistics. Its servers are in many countries, so data may be processed outside Vietnam.',
         'Google: fonts (Google Fonts) on every page and a map (Google Maps) on the Contact page. Loading these sends your IP address to Google.',
         'Google Gmail: notification emails and mail sent to contact@kittech.vn are forwarded to a Gmail mailbox managed by the Director. Google’s servers are outside Vietnam.',
-        'KIT Technology has prepared a personal data processing impact assessment and a cross-border transfer impact assessment for the data flows above, kept on file at the company.',
       ],
     },
     {

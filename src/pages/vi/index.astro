@@ -2,26 +2,1028 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import HomeHero from '../../components/home/HomeHero.astro';
-import FlagshipSolutions from '../../components/home/FlagshipSolutions.astro';
-import PlatformArchitecture from '../../components/home/PlatformArchitecture.astro';
-import TechLogos from '../../components/home/TechLogos.astro';
-import HomeInsights from '../../components/home/HomeInsights.astro';
+import Icon from '../../components/Icon.astro';
+import SiteImage from '../../components/kit/SiteImage.astro';
+import RequestForm from '../../components/kit/RequestForm.astro';
 import { t } from '../../i18n';
-import { homeContent } from '../../lib/home-content';
+import { HOME_NEWS_VI } from '../../lib/home-news';
+import { getInsightSlug, getPublishedInsightsForLocale, insightPostPath } from '../../lib/insights';
+import { formatPublishDate } from '../../lib/publish';
+import { approvedProjects } from '../../lib/projects';
+import { PROCESS_PATH, REQUEST_PATH, SERVICES_PATH, serviceClusters, serviceHref, clusterHref, processSteps } from '../../lib/services';
+import { shownProducts, productGroups, productHref, ON_REQUEST_LABEL, ON_REQUEST_NOTE } from '../../lib/products';
+import { absoluteUrl, SITE_URL } from '../../lib/site';
+import type { SiteImageKey } from '../../lib/site-images';
+import '../../styles/kit.css';
 
 const m = t('vi');
-const home = homeContent('vi');
+
+const clusters = serviceClusters.map((c) => ({ ...c, image: c.image as SiteImageKey }));
+const [mainProduct, ...otherProducts] = shownProducts;
+const otherGroups = productGroups
+  .map((g) => ({ ...g, items: otherProducts.filter((p) => p.group === g.key) }))
+  .filter((g) => g.items.length > 0);
+
+const listedNews = (await getPublishedInsightsForLocale('vi')).filter((e) => e.data.listed !== false);
+const newsKey = (e: (typeof listedNews)[number]) => `${e.data.category}/${getInsightSlug(e)}`;
+const pickedNews = HOME_NEWS_VI.map((k) => listedNews.find((e) => newsKey(e) === k)).filter(
+  (e): e is (typeof listedNews)[number] => Boolean(e),
+);
+const news = (pickedNews.length > 0 ? pickedNews : listedNews).slice(0, 3);
+
+const models = [
+  { title: 'Dự án trọn gói', body: 'Một hợp đồng từ khảo sát đến nghiệm thu.' },
+  { title: 'Theo hạng mục', body: 'Chọn từng việc cần làm, chi phí rõ từng phần.' },
+  { title: 'Vận hành định kỳ', body: 'Theo dõi, bảo trì, hỗ trợ theo tháng hoặc năm.' },
+];
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#localbusiness`,
+  name: 'KIT Technology',
+  legalName: m.company.legalName,
+  taxID: m.company.taxId,
+  url: absoluteUrl('/vi/'),
+  image: absoluteUrl('/images/logo-kit-header.png'),
+  telephone: '+84984660399',
+  email: m.contact.emailAddress,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'KĐT Hồ Xương Rồng, phường Phan Đình Phùng',
+    addressLocality: 'Thái Nguyên',
+    addressRegion: 'Thái Nguyên',
+    addressCountry: 'VN',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 21.5831444, longitude: 105.844119 },
+  areaServed: 'VN',
+  parentOrganization: { '@id': `${SITE_URL}/#organization` },
+};
 ---
 
-<BaseLayout title={m.meta.siteName} description={m.meta.description} locale="vi" canonicalPath="/vi/">
+<BaseLayout
+  title="KIT Technology – Dịch vụ công nghệ thông tin tại Thái Nguyên"
+  description="Dịch vụ công nghệ thông tin cho cơ quan và doanh nghiệp tại Thái Nguyên: phần mềm, website, hạ tầng mạng, máy chủ, camera, bảo trì và đào tạo. Một đầu mối tiếp nhận, tư vấn và tổ chức triển khai."
+  keywords="công ty công nghệ thông tin Thái Nguyên, dịch vụ CNTT Thái Nguyên, công ty phần mềm Thái Nguyên, thiết kế website Thái Nguyên, KIT Technology"
+  locale="vi"
+  canonicalPath="/vi/"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(localBusiness)} />
   <Header slot="header" locale="vi" />
 
-  <HomeHero hero={home.hero} />
-  <FlagshipSolutions flagship={home.flagship} />
-  <PlatformArchitecture platform={home.platform} />
-  <TechLogos technology={home.technology} />
-  <HomeInsights insights={home.insights} locale="vi" />
+  <!-- 1. Hero -->
+  <section class="hh">
+    <div class="hh-media">
+      <SiteImage name="hero" eager fill />
+    </div>
+    <div class="container hh-inner">
+      <div class="hh-copy">
+        <p class="hh-kicker">KIT Technology · Thái Nguyên</p>
+        <h1 class="hh-title">Dịch vụ công nghệ thông tin cho cơ quan và doanh nghiệp tại Thái Nguyên</h1>
+        <p class="hh-lead">
+          Phần mềm, website, mạng và máy chủ, camera, bảo trì và đào tạo. KIT là một đầu mối: tiếp nhận, tư vấn và tổ chức
+          triển khai, trực tiếp hoặc cùng đối tác chuyên môn.
+        </p>
+        <div class="hh-actions">
+          <a class="btn btn-primary" href={REQUEST_PATH}>Yêu cầu tư vấn <Icon name="arrowRight" size={16} /></a>
+          <a class="btn btn-secondary" href={SERVICES_PATH}>Xem dịch vụ</a>
+        </div>
+        <p class="hh-call">Hoặc gọi <a href={`tel:${m.contact.phoneTel}`}>{m.contact.phoneDisplay}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Services in four clusters -->
+  <section class="hs" aria-labelledby="hs-title">
+    <div class="container">
+      <div class="hs-head">
+        <h2 id="hs-title">Chúng tôi làm gì</h2>
+        <p>Bốn nhóm việc, một đầu mối liên hệ. <a href={SERVICES_PATH}>Tất cả dịch vụ →</a></p>
+      </div>
+      <div class="hs-grid">
+        {
+          clusters.map((c) => (
+            <article class="hs-cluster">
+              <SiteImage name={c.image} class="hs-img" sizes="(min-width: 900px) 45vw, 100vw" />
+              <div class="hs-body">
+                <h3><a href={clusterHref(c.key)}>{c.title}</a></h3>
+                <p>{c.lead}</p>
+                <ul>
+                  {c.services.map((s) => (
+                    <li>
+                      <a href={serviceHref(s)}>
+                        {s.label}
+                        <Icon name="arrowRight" size={16} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Work done: hidden until approved projects exist (src/lib/projects.ts) -->
+  {
+    approvedProjects.length > 0 && (
+      <section class="hp" aria-labelledby="hp-title">
+        <div class="container">
+          <h2 id="hp-title">Việc đã làm</h2>
+          <div class="hp-list">
+            {approvedProjects.map((p) => (
+              <article>
+                <p class="hp-meta">
+                  {p.client} · {p.year}
+                </p>
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 4. Products -->
+  <section class="hpr" aria-labelledby="hpr-title">
+    <div class="container">
+      <p class="hpr-kicker">Sản phẩm do KIT tự phát triển</p>
+      {mainProduct && (
+        <div class="hpr-main">
+          <div class="hpr-copy">
+            <h2 id="hpr-title">{mainProduct.name}</h2>
+            <p class="hpr-lead">{mainProduct.summary}</p>
+            {mainProduct.points && (
+              <ul>
+                {mainProduct.points.map((pt) => <li>{pt}</li>)}
+              </ul>
+            )}
+            <div class="hpr-actions">
+              <a class="btn btn-primary" href={productHref(mainProduct).href} target="_blank" rel="noopener noreferrer">
+                Xem {mainProduct.name} <Icon name="arrowRight" size={16} />
+              </a>
+              {mainProduct.page && <a class="hpr-link" href={mainProduct.page}>Trang sản phẩm</a>}
+            </div>
+          </div>
+          <SiteImage name="novixa-man-hinh" class="hpr-shot" sizes="(min-width: 900px) 55vw, 100vw" />
+        </div>
+      )}
+      <div class="hpr-groups">
+        {otherGroups.map((g) => (
+          <div class="hpr-group">
+            <h3>{g.title}</h3>
+            <ul>
+              {g.items.map((p) => {
+                const link = productHref(p);
+                return (
+                  <li>
+                    <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>
+                      <span class="hpr-name">
+                        <strong>{p.name}</strong>
+                        {p.status === 'theo-yeu-cau' && <em>{ON_REQUEST_LABEL}</em>}
+                      </span>
+                      <span class="hpr-sum">{p.summary}</span>
+                      <span class="hpr-cta">{link.cta} <Icon name="arrowRight" size={14} /></span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="hpr-note">{ON_REQUEST_LABEL}: {ON_REQUEST_NOTE.charAt(0).toLowerCase() + ON_REQUEST_NOTE.slice(1)}</p>
+    </div>
+  </section>
+
+  <!-- 5. How we work -->
+  <section class="hw" aria-labelledby="hw-title">
+    <div class="container">
+      <div class="hw-head">
+        <h2 id="hw-title">Cách làm việc</h2>
+        <p>Một đầu mối làm việc, một quy trình quản lý, nhiều nguồn lực công nghệ. <a href={PROCESS_PATH}>Chi tiết →</a></p>
+      </div>
+      <ol class="hw-steps">
+        {
+          processSteps.map((s, i) => (
+            <li>
+              <span class="hw-n">{i + 1}</span>
+              <strong>{s.title}</strong>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="hw-models">
+        <p class="hw-models-label">Hình thức hợp tác</p>
+        {
+          models.map((mo) => (
+            <div>
+              <strong>{mo.title}</strong>
+              <span>{mo.body}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. About -->
+  <section class="ha" aria-labelledby="ha-title">
+    <div class="container ha-grid">
+      <div>
+        <h2 id="ha-title">Về KIT Technology</h2>
+        <p class="ha-lead">
+          Doanh nghiệp công nghệ thông tin tại Thái Nguyên. KIT tiếp nhận nhu cầu, khảo sát, tư vấn phương án, tổ chức
+          triển khai và hỗ trợ sau bàn giao.
+        </p>
+        <dl class="ha-facts">
+          <div><dt>Pháp nhân</dt><dd>{m.company.legalName}</dd></div>
+          <div><dt>Mã số thuế</dt><dd>{m.company.taxId}</dd></div>
+          <div><dt>Địa chỉ</dt><dd>{m.company.address}</dd></div>
+          <div><dt>Điện thoại</dt><dd><a href={`tel:${m.contact.phoneTel}`}>{m.contact.phoneDisplay}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${m.contact.emailAddress}`}>{m.contact.emailAddress}</a></dd></div>
+        </dl>
+        <a class="ha-more" href="/vi/gioi-thieu/">Giới thiệu đầy đủ →</a>
+      </div>
+      <div class="ha-map">
+        <iframe
+          title="Bản đồ văn phòng KIT Technology"
+          src={m.contact.mapEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. News -->
+  {
+    news.length > 0 && (
+      <section class="hn" aria-labelledby="hn-title">
+        <div class="container">
+          <div class="hn-head">
+            <h2 id="hn-title">Tin tức và kiến thức</h2>
+            <a href="/vi/blog/">Xem tất cả →</a>
+          </div>
+          <div class="hn-row">
+            {news.map((post) => (
+              <a class="hn-item" href={insightPostPath('vi', post.data.category, getInsightSlug(post))}>
+                {post.data.heroImage && (
+                  <img src={post.data.heroImage} alt="" loading="lazy" decoding="async" width="480" height="270" />
+                )}
+                <time datetime={post.data.publishDate.toISOString()}>{formatPublishDate(post.data.publishDate, 'vi')}</time>
+                <span>{post.data.title}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Quick form -->
+  <section class="hf" aria-labelledby="hf-title">
+    <div class="container hf-grid">
+      <div>
+        <h2 id="hf-title">Gửi yêu cầu</h2>
+        <p>Mô tả ngắn việc bạn cần, kể cả khi chưa biết thuộc dịch vụ nào. KIT sẽ gọi lại để trao đổi.</p>
+        <p><a href={REQUEST_PATH}>Form đầy đủ: báo giá, khảo sát, dự án, hợp tác →</a></p>
+      </div>
+      <RequestForm variant="short" pagePath="/vi/" title="Yêu cầu tư vấn" intro="Để lại tên, số điện thoại và mô tả ngắn." />
+    </div>
+  </section>
 
   <Footer slot="footer" locale="vi" />
 </BaseLayout>
+
+<style>
+  /* 1. Hero: full-bleed photo, copy over the empty left side */
+  .hh {
+    position: relative;
+    min-height: clamp(520px, 72vh, 680px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #0d2246;
+  }
+
+  .hh-media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hh-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.9) 38%, rgba(255, 255, 255, 0) 68%);
+  }
+
+  /* Desktop: photo sits right of the copy so text never covers the people */
+  @media (min-width: 861px) {
+    .hh {
+      background: #fff;
+    }
+
+    .hh-media {
+      left: 48%;
+    }
+
+    .hh-media :global(img) {
+      object-position: 100% 50%;
+    }
+
+    .hh-media::after {
+      background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0) 10%);
+    }
+  }
+
+  .hh-inner {
+    position: relative;
+    z-index: 1;
+    padding: 3.5rem 0;
+  }
+
+  .hh-copy {
+    max-width: 600px;
+  }
+
+  .hh-kicker {
+    margin: 0 0 1rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--color-primary);
+  }
+
+  .hh-title {
+    margin: 0 0 1.1rem;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .hh-lead {
+    margin: 0 0 1.75rem;
+    font-size: 1.08rem;
+    color: #3d4f6e;
+    max-width: 54ch;
+  }
+
+  .hh-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hh-call {
+    margin: 1rem 0 0;
+    color: #3d4f6e;
+  }
+
+  .hh-call a {
+    font-weight: 800;
+    color: var(--color-navy);
+  }
+
+  /* 2. Clusters: photo + plain link list, no boxes */
+  .hs {
+    padding: clamp(3.5rem, 7vw, 6rem) 0;
+  }
+
+  .hs-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .hs-head h2,
+  .hw-head h2,
+  .ha h2,
+  .hn h2,
+  .hf h2,
+  .hp h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .hs-head p,
+  .hw-head p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .hs-head a,
+  .hw-head a {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .hs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem 1.75rem;
+  }
+
+  @media (max-width: 1099px) {
+    .hs-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .hs-cluster :global(.hs-img) {
+    border-radius: 14px;
+  }
+
+  .hs-body h3 {
+    margin: 1rem 0 0.35rem;
+    font-size: 1.15rem;
+  }
+
+  .hs-body h3 a {
+    color: inherit;
+  }
+
+  .hs-body h3 a:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .hs-body > p {
+    margin: 0 0 0.75rem;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+    min-height: 4.2em;
+  }
+
+  .hs-body ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hs-body li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-navy);
+    font-weight: 600;
+  }
+
+  .hs-body li a:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .hs-body li a :global(svg) {
+    color: var(--color-primary);
+    flex: 0 0 auto;
+  }
+
+  /* 3. Projects */
+  .hp {
+    padding: 0 0 clamp(3.5rem, 7vw, 6rem);
+  }
+
+  /* 4. Products: dark band */
+  .hpr {
+    padding: clamp(3.5rem, 7vw, 6rem) 0;
+    background: var(--color-navy);
+    color: #c9d6ea;
+  }
+
+  .hpr-kicker {
+    margin: 0 0 1.5rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #7fb0ff;
+  }
+
+  .hpr-main {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .hpr-copy h2 {
+    margin: 0 0 0.5rem;
+    color: #fff;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: -0.02em;
+  }
+
+  .hpr-lead {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    color: #e3ebf7;
+  }
+
+  .hpr-copy ul {
+    margin: 0 0 1.5rem;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .hpr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .hpr-link {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .hpr-main :global(.hpr-shot) {
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .hpr-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .hpr-group h3 {
+    margin: 0 0 0.5rem;
+    color: #7fb0ff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .hpr-group ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hpr-group a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #c9d6ea;
+  }
+
+  .hpr-group a:hover {
+    text-decoration: none;
+  }
+
+  .hpr-group a:hover strong {
+    color: #7fb0ff;
+  }
+
+  .hpr-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+  }
+
+  .hpr-name strong {
+    color: #fff;
+    font-size: 1.05rem;
+  }
+
+  .hpr-name em {
+    font-style: normal;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffd27a;
+  }
+
+  .hpr-sum {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .hpr-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .hpr-note {
+    margin: 1.75rem 0 0;
+    font-size: 0.85rem;
+    color: #8fa6c6;
+    max-width: 80ch;
+  }
+
+  /* 5. Process: one compact row */
+  .hw {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    background: var(--color-gray);
+  }
+
+  .hw-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .hw-steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+  }
+
+  .hw-steps::before {
+    content: '';
+    position: absolute;
+    left: 1.1rem;
+    right: 1.1rem;
+    top: 1.1rem;
+    height: 2px;
+    background: #cdd8ea;
+  }
+
+  .hw-steps li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-right: 0.75rem;
+  }
+
+  .hw-n {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 0 0 5px var(--color-gray);
+  }
+
+  .hw-steps strong {
+    font-size: 0.98rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .hw-models {
+    display: grid;
+    grid-template-columns: auto repeat(3, minmax(0, 1fr));
+    gap: 1rem 2rem;
+    align-items: start;
+    margin-top: 2.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid #dbe3ef;
+  }
+
+  .hw-models-label {
+    margin: 0;
+    font-weight: 700;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-top: 0.15rem;
+  }
+
+  .hw-models div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .hw-models span {
+    color: var(--color-muted);
+    font-size: 0.92rem;
+  }
+
+  /* 6. About + map */
+  .ha {
+    padding: clamp(3.5rem, 7vw, 6rem) 0;
+  }
+
+  .ha-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: stretch;
+  }
+
+  .ha-lead {
+    margin: 0.75rem 0 1.5rem;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+  }
+
+  .ha-facts {
+    margin: 0 0 1.5rem;
+    display: grid;
+  }
+
+  .ha-facts div {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .ha-facts dt {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .ha-facts dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .ha-more {
+    font-weight: 700;
+  }
+
+  .ha-map {
+    position: relative;
+    min-height: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #e9eef6;
+  }
+
+  .ha-map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  /* 7. News */
+  .hn {
+    padding: 0 0 clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .hn-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1.5rem;
+    padding-top: clamp(2.5rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hn-head a {
+    font-weight: 700;
+  }
+
+  .hn-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .hn-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--color-navy);
+  }
+
+  .hn-item:hover {
+    text-decoration: none;
+  }
+
+  .hn-item:hover span {
+    color: var(--color-primary);
+  }
+
+  .hn-item img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #e9eef6;
+    margin-bottom: 0.4rem;
+  }
+
+  .hn-item time {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+  }
+
+  .hn-item span {
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+
+  /* Quick form */
+  .hf {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+    background: linear-gradient(180deg, #eef3fb, #f6f8fc);
+  }
+
+  .hf-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .hf-grid > div > p {
+    color: var(--color-muted);
+    margin: 0.75rem 0 0;
+  }
+
+  .hf-grid > div > p a {
+    font-weight: 700;
+  }
+
+  @media (max-width: 980px) {
+    .hw-steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 1.5rem;
+    }
+
+    .hw-steps::before {
+      display: none;
+    }
+
+    .hw-models {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hw-models-label {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .hh {
+      display: block;
+      min-height: 0;
+      background: #fff;
+    }
+
+    .hh-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      order: 2;
+    }
+
+    .hh-media::after {
+      display: none;
+    }
+
+    .hh-inner {
+      padding: 2rem 0 1.75rem;
+    }
+
+    .hh {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hs-grid,
+    .hpr-main,
+    .ha-grid,
+    .hf-grid,
+    .hpr-groups {
+      grid-template-columns: 1fr;
+    }
+
+    .hn-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .hn-item {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 0.9rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .hn-item img {
+      grid-row: 1 / 3;
+      margin: 0;
+      border-radius: 8px;
+    }
+
+    .hn-item span {
+      font-size: 0.95rem;
+    }
+
+    .ha-map {
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hs-grid {
+      gap: 2.25rem;
+    }
+
+    .hs-cluster :global(.hs-img) {
+      aspect-ratio: 16 / 9 !important;
+    }
+
+    .hs-body > p {
+      display: none;
+    }
+
+    .hs-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hs-body h3 {
+      margin-top: 0.8rem;
+    }
+
+    .hs-body li a {
+      padding: 0.55rem 0;
+    }
+
+    .hw-steps {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 1rem;
+    }
+
+    .hw-steps li {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .hw-n {
+      flex: 0 0 auto;
+      width: 1.9rem;
+      height: 1.9rem;
+      font-size: 0.85rem;
+    }
+
+    .hw-steps strong {
+      font-size: 0.9rem;
+    }
+
+    .hw-models {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .hpr-copy ul {
+      display: none;
+    }
+
+    .ha-facts div {
+      grid-template-columns: 6.5rem 1fr;
+    }
+
+    .hpr-groups {
+      margin-top: 2rem;
+      gap: 1.5rem;
+    }
+
+    .hpr-sum {
+      display: none;
+    }
+
+    .hpr-group a {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+    }
+  }
+</style>

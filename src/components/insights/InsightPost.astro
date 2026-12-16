@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import InsightCard from '../InsightCard.astro';
 import { t, type Locale } from '../../i18n';
 import { insightCategoryPath, type InsightEntry } from '../../lib/insights';
+import { insightCategoryMeta } from '../../lib/insights-hub-content';
 import { formatPublishDate } from '../../lib/publish';
 import { estimateReadingTime } from '../../lib/seo';
 
@@ -17,7 +18,7 @@ const { entry, locale, body, related } = Astro.props;
 const { Content } = await render(entry);
 const m = t(locale);
 const hubPath = insightCategoryPath(locale, entry.data.category);
-const hubLabel = entry.data.category.replace(/-/g, ' ');
+const hubLabel = insightCategoryMeta(entry.data.category, locale).label;
 const readingTime = estimateReadingTime(body, locale);
 ---
 

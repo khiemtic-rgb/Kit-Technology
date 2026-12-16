@@ -1,9 +1,9 @@
 {
   "meta": {
     "siteName": "KIT Technology",
-    "tagline": "AI Platform for Digital Solutions",
+    "tagline": "Dịch vụ công nghệ thông tin tại Thái Nguyên",
     "description": "KIT Technology xây dựng nền tảng AI và các giải pháp số giúp doanh nghiệp và gia đình vận hành hiệu quả hơn.",
-    "keywords": "KIT Technology, kittech.vn, AI Platform, Novixa, Famixa, nền tảng AI, giải pháp số"
+    "keywords": "KIT Technology, kittech.vn, dịch vụ CNTT Thái Nguyên, phần mềm, website, hạ tầng mạng, Novixa, Famixa"
   },
   "nav": {
     "home": "Home",
@@ -212,7 +212,7 @@
   },
   "footer": {
     "since": "Từ 2015",
-    "tagline": "AI Platform & Digital Solutions",
+    "tagline": "Dịch vụ công nghệ thông tin tại Thái Nguyên",
     "desc": "KIT Technology đồng hành cùng doanh nghiệp và gia đình trên hành trình chuyển đổi số.",
     "locations": [
       "Hà Nội",

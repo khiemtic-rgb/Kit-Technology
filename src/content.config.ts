@@ -29,6 +29,8 @@ const insights = defineCollection({
     section: z.enum(insightSections),
     publishDate: z.coerce.date(),
     draft: z.boolean().default(true),
+    /** false: published but kept out of news lists (legal pages). */
+    listed: z.boolean().default(true),
     translationId: z.string(),
     tags: z.array(z.string()).default([]),
     keywords: z.array(z.string()).optional(),

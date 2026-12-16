@@ -6,6 +6,7 @@ category: technology
 section: insights
 publishDate: 2026-10-30
 draft: false
+listed: false
 translationId: "chinh-sach-quyen-rieng-tu-kit-content-agent"
 tags: []
 heroImage: "/images/insights/chinh-sach-quyen-rieng-tu-kit-content-agent.png"

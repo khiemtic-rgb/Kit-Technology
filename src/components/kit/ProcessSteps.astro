@@ -1,0 +1,40 @@
+---
+import { processSteps } from '../../lib/services';
+
+interface Props {
+  detail?: boolean;
+}
+
+const { detail = false } = Astro.props;
+---
+
+<ol class="k-steps" role="list">
+  {
+    processSteps.map((step, i) => (
+      <li class="k-step">
+        <span class="k-step-n">{i + 1}</span>
+        <h3>{step.title}</h3>
+        <p>{step.kit}</p>
+        {detail && (
+          <p class="k-step-out">
+            <strong>Đơn vị nhận được:</strong> {step.client}
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  ol.k-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .k-step-out {
+    margin-top: 0.6rem !important;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--color-border);
+  }
+</style>

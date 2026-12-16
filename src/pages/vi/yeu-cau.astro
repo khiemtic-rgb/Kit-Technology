@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/kit/PageHero.astro';
+import RequestForm from '../../components/kit/RequestForm.astro';
+import Breadcrumbs from '../../components/kit/Breadcrumbs.astro';
+import { t } from '../../i18n';
+import { PROCESS_PATH, REQUEST_PATH } from '../../lib/services';
+import '../../styles/kit.css';
+
+const m = t('vi');
+---
+
+<BaseLayout
+  title="Gửi yêu cầu tư vấn, báo giá, khảo sát"
+  description="Gửi yêu cầu tư vấn, báo giá dịch vụ, đăng ký khảo sát CNTT, yêu cầu dự án hoặc đăng ký hợp tác với KIT Technology."
+  locale="vi"
+  canonicalPath={REQUEST_PATH}
+>
+  <Breadcrumbs slot="head" items={[{ label: 'Trang chủ', href: '/vi/' }, { label: 'Gửi yêu cầu', href: REQUEST_PATH }]} />
+  <Header slot="header" locale="vi" />
+
+  <PageHero
+    eyebrow="Gửi yêu cầu"
+    title="Cho KIT biết bạn cần gì"
+    lead="Chọn loại yêu cầu, mô tả ngắn nhu cầu. KIT sẽ liên hệ lại qua số điện thoại bạn để lại để trao đổi thêm."
+    crumbs={[{ label: 'Trang chủ', href: '/vi/' }, { label: 'Gửi yêu cầu' }]}
+  />
+
+  <section class="k-section">
+    <div class="container rq-page">
+      <RequestForm variant="full" pagePath={REQUEST_PATH} />
+      <aside class="rq-aside">
+        <div class="k-card">
+          <h3>Cần nói chuyện ngay?</h3>
+          <p>Gọi <a href={`tel:${m.contact.phoneTel}`}><strong>{m.contact.phoneDisplay}</strong></a> hoặc email <a href={`mailto:${m.contact.emailAddress}`}>{m.contact.emailAddress}</a>.</p>
+        </div>
+        <div class="k-card">
+          <h3>Sau khi bạn gửi</h3>
+          <ol class="rq-next">
+            <li>KIT nhận yêu cầu và liên hệ lại để hỏi thêm.</li>
+            <li>Hẹn lịch khảo sát nếu cần xem hiện trạng.</li>
+            <li>Gửi đề xuất phương án và báo giá.</li>
+          </ol>
+          <p><a class="k-link" href={PROCESS_PATH}>Quy trình đầy đủ <Icon name="arrowRight" size={16} /></a></p>
+        </div>
+        <div class="k-card">
+          <h3>Thông tin doanh nghiệp</h3>
+          <p>{m.company.legalName}<br />MST: {m.company.taxId}<br />{m.company.address}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <Footer slot="footer" locale="vi" />
+</BaseLayout>
+
+<style>
+  .rq-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .rq-aside {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .rq-aside h3 {
+    font-size: 1rem;
+  }
+
+  .rq-aside p + p {
+    margin-top: 0.75rem;
+  }
+
+  .rq-next {
+    margin: 0.25rem 0 0.75rem;
+    padding-left: 1.2rem;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 960px) {
+    .rq-page {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

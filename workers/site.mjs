@@ -14,7 +14,54 @@ import { LEAD_PATH, handleLeadPost, leadsMaintenance } from './leads.mjs';
  */
 const TEMP_REDIRECTS = {
   // Temporary redirect while the page is being updated.
-  '/vi/blog/products/case-study-novixa/': '/vi/san-pham/novixa/',
+  '/vi/blog/products/case-study-novixa/': '/vi/san-pham/',
+};
+
+/**
+ * Permanent (301) redirects: old Vietnamese pages replaced by the 2026-12 redesign.
+ * These pages are no longer built (see OLD_VI_PAGES in src/lib/old-pages.ts), so the request reaches the Worker.
+ * Keep this list in sync with src/lib/old-pages.ts.
+ */
+const OLD_PAGE_REDIRECTS = {
+  '/vi/gioi-thieu/ve-chung-toi/': '/vi/gioi-thieu/',
+  '/vi/gioi-thieu/cau-chuyen-kit/': '/vi/gioi-thieu/',
+  '/vi/gioi-thieu/tam-nhin/': '/vi/gioi-thieu/',
+  '/vi/gioi-thieu/su-menh/': '/vi/gioi-thieu/',
+  '/vi/gioi-thieu/gia-tri-cot-loi/': '/vi/gioi-thieu/',
+  '/vi/gioi-thieu/cong-nghe/': '/vi/gioi-thieu/',
+  '/vi/gioi-thieu/vi-sao-chon-kit/': '/vi/gioi-thieu/',
+  '/vi/gioi-thieu/doi-ngu/': '/vi/gioi-thieu/',
+  '/vi/gioi-thieu/lien-he/': '/vi/lien-he/',
+  '/vi/san-pham/novixa/': '/vi/san-pham/',
+  '/vi/san-pham/novixa/gioi-thieu/': '/vi/san-pham/',
+  '/vi/san-pham/novixa/pos-nha-thuoc/': '/vi/san-pham/',
+  '/vi/san-pham/novixa/quan-ly-chuoi/': '/vi/san-pham/',
+  '/vi/san-pham/novixa/app-khach-hang/': '/vi/san-pham/',
+  '/vi/san-pham/novixa/ai-assistant/': '/vi/san-pham/',
+  '/vi/san-pham/novixa/api/': '/vi/san-pham/',
+  '/vi/san-pham/novixa/demo/': '/vi/san-pham/',
+  '/vi/san-pham/ai-agent/': '/vi/dich-vu/ai-tu-dong-hoa/',
+  '/vi/san-pham/ai-automation/': '/vi/dich-vu/ai-tu-dong-hoa/',
+  '/vi/san-pham/tuong-lai/': '/vi/san-pham/',
+  '/vi/giai-phap/healthcare/': '/vi/giai-phap/',
+  '/vi/giai-phap/retail/': '/vi/giai-phap/',
+  '/vi/giai-phap/enterprise-platform/': '/vi/giai-phap/',
+  '/vi/giai-phap/ai-transformation/': '/vi/dich-vu/ai-tu-dong-hoa/',
+  '/vi/nen-tang/': '/vi/san-pham/',
+  '/vi/cong-nghe/': '/vi/gioi-thieu/',
+  '/vi/cong-nghe/ai/': '/vi/dich-vu/ai-tu-dong-hoa/',
+  '/vi/cong-nghe/cloud/': '/vi/dich-vu/cloud-may-chu/',
+  '/vi/cong-nghe/docker/': '/vi/dich-vu/cloud-may-chu/',
+  '/vi/cong-nghe/flutter/': '/vi/dich-vu/phan-mem-ung-dung/',
+  '/vi/cong-nghe/kien-truc-he-thong/': '/vi/dich-vu/phan-mem-ung-dung/',
+  '/vi/cong-nghe/nodejs/': '/vi/dich-vu/phan-mem-ung-dung/',
+  '/vi/cong-nghe/postgresql/': '/vi/dich-vu/so-hoa-du-lieu/',
+  '/vi/ky-thuat/': '/vi/blog/',
+  '/vi/du-an/': '/vi/san-pham/',
+  '/vi/du-an/novixa/': '/vi/san-pham/',
+  '/vi/du-an/website/': '/vi/dich-vu/website-thuong-mai-dien-tu/',
+  '/vi/du-an/mobile-app/': '/vi/dich-vu/phan-mem-ung-dung/',
+  '/vi/du-an/ai-automation/': '/vi/dich-vu/ai-tu-dong-hoa/',
 };
 
 async function triggerGithubWorkflow(env) {
@@ -64,6 +111,11 @@ export default {
     if (slashPath === LEAD_PATH) {
       return handleLeadPost(request, env, ctx);
     }
+    const oldTarget = OLD_PAGE_REDIRECTS[slashPath];
+    if (oldTarget) {
+      return Response.redirect(`${url.origin}${oldTarget}`, 301);
+    }
+
     const tempTarget = TEMP_REDIRECTS[slashPath];
     if (tempTarget) {
       return Response.redirect(`${url.origin}${tempTarget}`, 302);

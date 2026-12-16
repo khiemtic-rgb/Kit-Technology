@@ -1,0 +1,295 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Icon from '../../../components/Icon.astro';
+import SiteImage from '../../../components/kit/SiteImage.astro';
+import CtaBand from '../../../components/kit/CtaBand.astro';
+import Breadcrumbs from '../../../components/kit/Breadcrumbs.astro';
+import { shownProducts, productGroups, productHref, ON_REQUEST_LABEL, ON_REQUEST_NOTE } from '../../../lib/products';
+import '../../../styles/kit.css';
+
+const PATH = '/vi/san-pham/';
+const [main, ...rest] = shownProducts;
+const groups = productGroups
+  .map((g) => ({ ...g, items: rest.filter((p) => p.group === g.key) }))
+  .filter((g) => g.items.length > 0);
+const mainLink = main ? productHref(main) : undefined;
+---
+
+<BaseLayout
+  title="Sản phẩm do KIT phát triển"
+  description="Các phần mềm do KIT Technology phát triển: Novixa cho nhà thuốc, Novixa Clinic, Novixa Connect, Famixa, Thái Nguyên Life, KIT Content, KIT Video và KIT Sales."
+  locale="vi"
+  canonicalPath={PATH}
+>
+  <Fragment slot="head">
+    <Breadcrumbs items={[{ label: 'Trang chủ', href: '/vi/' }, { label: 'Sản phẩm', href: PATH }]} />
+  </Fragment>
+  <Header slot="header" locale="vi" />
+
+  <section class="sp-hero">
+    <div class="container">
+      <nav class="sp-crumbs" aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Sản phẩm</span></nav>
+      <h1>Sản phẩm do KIT phát triển</h1>
+      <p>
+        Ngoài dịch vụ, KIT tự viết và vận hành một số phần mềm. Có sản phẩm đang được dùng hằng ngày; có sản phẩm KIT
+        hoàn thiện khi đơn vị có nhu cầu.
+      </p>
+    </div>
+  </section>
+
+  {
+    main && mainLink && (
+      <section class="sp-main" aria-labelledby="sp-main-title">
+        <div class="container sp-main-grid">
+          <div>
+            <p class="sp-kicker">{main.use}</p>
+            <h2 id="sp-main-title">{main.name}</h2>
+            <p class="sp-lead">{main.summary}</p>
+            {main.points && (
+              <ul>
+                {main.points.map((pt) => (
+                  <li>
+                    <Icon name="check" size={18} />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <a class="btn btn-primary" href={mainLink.href} target={mainLink.external ? '_blank' : undefined} rel={mainLink.external ? 'noopener noreferrer' : undefined}>
+              {mainLink.cta} <Icon name="arrowRight" size={16} />
+            </a>
+          </div>
+          <SiteImage name="novixa-man-hinh" class="sp-shot" sizes="(min-width: 900px) 55vw, 100vw" />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    groups.map((g, i) => (
+      <section class:list={['sp-group', { 'sp-alt': i % 2 === 0 }]} aria-labelledby={`sp-g-${g.key}`}>
+        <div class="container sp-group-grid">
+          <h2 id={`sp-g-${g.key}`}>{g.title}</h2>
+          <div class="sp-items">
+            {g.items.map((p) => {
+              const link = productHref(p);
+              return (
+                <article>
+                  <p class="sp-use">{p.use}</p>
+                  <h3>
+                    {p.name}
+                    {p.status === 'theo-yeu-cau' && <span class="sp-badge">{ON_REQUEST_LABEL}</span>}
+                  </h3>
+                  <p>{p.summary}</p>
+                  <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>
+                    {link.cta} <Icon name="arrowRight" size={14} />
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="sp-note">
+    <div class="container sp-note-grid">
+      <h2>{ON_REQUEST_LABEL} nghĩa là gì?</h2>
+      <p>
+        {ON_REQUEST_NOTE} Bản demo chỉ dùng dữ liệu mẫu.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand pagePath={PATH} title="Yêu cầu demo" lead="Cho KIT biết sản phẩm bạn quan tâm và việc đơn vị đang cần. KIT sẽ gọi lại để trao đổi." />
+  <Footer slot="footer" locale="vi" />
+</BaseLayout>
+
+<style>
+  .sp-hero {
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem);
+  }
+
+  .sp-crumbs {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+  }
+
+  .sp-hero h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+
+  .sp-hero p {
+    margin: 0;
+    max-width: 62ch;
+    color: #3d4f6e;
+    font-size: 1.05rem;
+  }
+
+  .sp-main {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    background: var(--color-navy);
+    color: #c9d6ea;
+  }
+
+  .sp-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .sp-kicker {
+    margin: 0;
+    color: #7fb0ff;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .sp-main h2 {
+    margin: 0.25rem 0 0.5rem;
+    color: #fff;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+  }
+
+  .sp-lead {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    color: #e3ebf7;
+  }
+
+  .sp-main ul {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .sp-main li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .sp-main li :global(svg) {
+    color: #7fb0ff;
+    margin-top: 0.2rem;
+    flex: 0 0 auto;
+  }
+
+  .sp-main-grid :global(.sp-shot) {
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+
+  .sp-group {
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
+  }
+
+  .sp-alt {
+    background: #f6f8fc;
+  }
+
+  .sp-group-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+    gap: 1.5rem 3rem;
+  }
+
+  .sp-group h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    letter-spacing: -0.02em;
+  }
+
+  .sp-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 2.5rem;
+  }
+
+  .sp-items article {
+    padding-top: 1rem;
+    border-top: 2px solid var(--color-navy);
+  }
+
+  .sp-use {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .sp-items h3 {
+    margin: 0.2rem 0 0.4rem;
+    font-size: 1.3rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.6rem;
+  }
+
+  .sp-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #8a5a00;
+    background: #fff3d6;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+  }
+
+  .sp-items p {
+    margin: 0 0 0.6rem;
+    color: var(--color-muted);
+  }
+
+  .sp-items a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 700;
+  }
+
+  .sp-note {
+    padding: clamp(2.5rem, 5vw, 3.5rem) 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .sp-note-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+    gap: 1rem 3rem;
+  }
+
+  .sp-note h2 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+
+  .sp-note p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 900px) {
+    .sp-main-grid,
+    .sp-group-grid,
+    .sp-note-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .sp-items {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

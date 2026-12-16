@@ -39,7 +39,12 @@ const {
 const noIndex = noIndexProp ?? locale === 'en';
 const m = t(locale);
 const pageDescription = description ?? m.meta.description;
-const fullTitle = title === m.meta.siteName ? `${title} — ${m.meta.tagline}` : `${title} — ${m.meta.siteName}`;
+const fullTitle =
+  title === m.meta.siteName
+    ? `${title} — ${m.meta.tagline}`
+    : title.includes(m.meta.siteName)
+      ? title
+      : `${title} — ${m.meta.siteName}`;
 const ogImage = absoluteUrl(image ?? DEFAULT_OG_IMAGE);
 const ogLocale = locale === 'en' ? 'en_US' : 'vi_VN';
 const alternateLocale: Locale = locale === 'vi' ? 'en' : 'vi';

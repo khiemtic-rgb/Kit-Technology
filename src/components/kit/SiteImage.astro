@@ -1,0 +1,115 @@
+---
+/**
+ * Renders an image declared in src/lib/site-images.ts.
+ * Missing file → grey placeholder showing the expected file name (so it is easy to drop the file in).
+ * kind 'ai' → small "Ảnh minh họa" label.
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { IMAGE_DIR, siteImages, type SiteImageKey } from '../../lib/site-images';
+
+interface Props {
+  name: SiteImageKey;
+  class?: string;
+  eager?: boolean;
+  /** Override the frame ratio (e.g. taller on the hero). */
+  fill?: boolean;
+  sizes?: string;
+}
+
+const { name, class: className, eager = false, fill = false, sizes = '100vw' } = Astro.props;
+const img = siteImages[name];
+const src = `${IMAGE_DIR}${img.file}`;
+// Build and dev both run from the project root.
+const exists = existsSync(join(process.cwd(), 'public', src));
+const [w, h] = img.ratio.split(':').map(Number);
+---
+
+<figure class:list={['si', { 'si-fill': fill }, className]} style={fill ? undefined : `aspect-ratio:${w}/${h}`}>
+  {
+    exists ? (
+      <img
+        src={src}
+        alt={img.alt}
+        width={w * 160}
+        height={h * 160}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        decoding="async"
+        sizes={sizes}
+      />
+    ) : (
+      <div class="si-ph" role="img" aria-label={img.alt} data-image-placeholder={img.file}>
+        <span class="si-ph-file">{img.file}</span>
+        <span class="si-ph-alt">{img.alt}</span>
+      </div>
+    )
+  }
+  {exists && img.kind === 'ai' && <figcaption class="si-cap">Ảnh minh họa</figcaption>}
+</figure>
+
+<style>
+  .si {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    background: #e9eef6;
+  }
+
+  .si-fill {
+    height: 100%;
+  }
+
+  .si img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .si-ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 1rem;
+    text-align: center;
+    color: #5b6b86;
+    background:
+      repeating-linear-gradient(135deg, rgba(8, 27, 58, 0.035) 0 12px, transparent 12px 24px),
+      linear-gradient(160deg, #e4ebf6, #d5e0f0);
+  }
+
+  .si-ph-file {
+    font-family: ui-monospace, Consolas, monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #2c4268;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+  }
+
+  .si-ph-alt {
+    max-width: 36ch;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .si-cap {
+    /* bottom-left: the Gemini mark sits in the bottom-right corner and must stay visible */
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    background: rgba(8, 27, 58, 0.55);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+</style>

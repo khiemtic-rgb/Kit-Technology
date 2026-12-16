@@ -1,0 +1,394 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Icon from '../../../components/Icon.astro';
+import CtaBand from '../../../components/kit/CtaBand.astro';
+import Breadcrumbs from '../../../components/kit/Breadcrumbs.astro';
+import { t } from '../../../i18n';
+import { company } from '../../../lib/company';
+import { serviceClusters, clusterHref, PROCESS_PATH } from '../../../lib/services';
+import { shownProducts } from '../../../lib/products';
+import '../../../styles/kit.css';
+
+const PATH = '/vi/gioi-thieu/';
+const m = t('vi');
+
+const principles = [
+  { title: 'Một đầu mối', body: 'Một người liên hệ cho mọi hạng mục, kể cả khi có đối tác cùng tham gia.' },
+  { title: 'Khảo sát trước, báo giá sau', body: 'Báo giá theo phạm vi đã thống nhất; dự án lớn chia giai đoạn để đơn vị dừng hoặc điều chỉnh được.' },
+  { title: 'Tài khoản đứng tên đơn vị', body: 'Tên miền, máy chủ, tài khoản quản trị thuộc về đơn vị; KIT được cấp quyền để làm việc.' },
+  { title: 'Nghiệm thu có biên bản', body: 'Bàn giao kèm tài liệu hướng dẫn; hỗ trợ sau bàn giao theo cam kết trong hợp đồng.' },
+  { title: 'Không hứa điều không kiểm soát được', body: 'Ví dụ thứ hạng Google. KIT nói rõ việc gì làm được, việc gì phụ thuộc bên khác.' },
+];
+---
+
+<BaseLayout
+  title="Giới thiệu KIT Technology"
+  description="Công ty TNHH Truyền thông và Công nghệ KIT: dịch vụ công nghệ thông tin cho cơ quan và doanh nghiệp tại Thái Nguyên, và các phần mềm do KIT tự phát triển."
+  locale="vi"
+  canonicalPath={PATH}
+>
+  <Fragment slot="head">
+    <Breadcrumbs items={[{ label: 'Trang chủ', href: '/vi/' }, { label: 'Giới thiệu', href: PATH }]} />
+  </Fragment>
+  <Header slot="header" locale="vi" />
+
+  <section class="gt-hero">
+    <div class="container">
+      <nav class="gt-crumbs" aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Giới thiệu</span></nav>
+      <h1>KIT Technology</h1>
+      <p class="gt-lead">
+        Công ty công nghệ thông tin tại Thái Nguyên. KIT nhận các việc CNTT của cơ quan và doanh nghiệp: tư vấn, tổ chức
+        triển khai, hỗ trợ sau bàn giao. KIT cũng tự viết và vận hành một số phần mềm.
+      </p>
+    </div>
+  </section>
+
+  <section class="gt-facts" aria-labelledby="gt-facts-title">
+    <div class="container gt-facts-grid">
+      <div>
+        <h2 id="gt-facts-title">Thông tin pháp lý</h2>
+        <dl>
+          <div><dt>Pháp nhân</dt><dd>{m.company.legalName}</dd></div>
+          <div><dt>Mã số thuế</dt><dd>{m.company.taxId}</dd></div>
+          {company.foundedYear && <div><dt>Thành lập</dt><dd>{company.foundedYear}</dd></div>}
+          <div><dt>Địa chỉ</dt><dd>{m.company.address}</dd></div>
+          <div><dt>Điện thoại</dt><dd><a href={`tel:${m.contact.phoneTel}`}>{m.contact.phoneDisplay}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${m.contact.emailAddress}`}>{m.contact.emailAddress}</a></dd></div>
+        </dl>
+      </div>
+      <div class="gt-map">
+        <iframe title="Bản đồ văn phòng KIT Technology" src={m.contact.mapEmbedUrl} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="gt-what" aria-labelledby="gt-what-title">
+    <div class="container">
+      <h2 id="gt-what-title">KIT làm gì</h2>
+      <div class="gt-what-grid">
+        <div>
+          <h3>Dịch vụ</h3>
+          <ul>
+            {serviceClusters.map((c) => (
+              <li>
+                <a href={clusterHref(c.key)}>
+                  <strong>{c.title}</strong>
+                  <span>{c.services.map((s) => s.label).join(', ')}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>Sản phẩm do KIT phát triển</h3>
+          <ul>
+            {shownProducts.map((p) => (
+              <li>
+                <a href="/vi/san-pham/">
+                  <strong>{p.name}</strong>
+                  <span>{p.use}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p class="gt-partner">
+        KIT trực tiếp thực hiện hoặc phối hợp đối tác chuyên môn, và là đầu mối chịu trách nhiệm với khách hàng. Phần việc
+        cần giấy phép hoặc chứng chỉ hành nghề riêng do đơn vị có đủ điều kiện thực hiện.
+      </p>
+    </div>
+  </section>
+
+  <section class="gt-how" aria-labelledby="gt-how-title">
+    <div class="container">
+      <div class="gt-how-head">
+        <h2 id="gt-how-title">Cách KIT làm việc</h2>
+        <a href={PROCESS_PATH}>Quy trình hợp tác <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <ol>
+        {principles.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {
+    company.milestones.length > 0 && (
+      <section class="gt-ms" aria-labelledby="gt-ms-title">
+        <div class="container">
+          <h2 id="gt-ms-title">Các mốc</h2>
+          <ol>
+            {company.milestones.map((ms) => (
+              <li>
+                <span>{ms.year}</span>
+                <p>{ms.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand pagePath={PATH} title="Làm việc với KIT" />
+  <Footer slot="footer" locale="vi" />
+</BaseLayout>
+
+<style>
+  .gt-hero {
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem);
+    background: var(--color-gray);
+  }
+
+  .gt-crumbs {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+  }
+
+  .gt-hero h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    letter-spacing: -0.03em;
+  }
+
+  .gt-lead {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 1.1rem;
+    color: #3d4f6e;
+  }
+
+  .gt-facts {
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
+  }
+
+  .gt-facts-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: stretch;
+  }
+
+  .gt-facts h2,
+  .gt-what h2,
+  .gt-how h2,
+  .gt-ms h2 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    letter-spacing: -0.02em;
+  }
+
+  .gt-facts dl {
+    margin: 0;
+  }
+
+  .gt-facts dl div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .gt-facts dt {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .gt-facts dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  .gt-map {
+    position: relative;
+    min-height: 320px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #e9eef6;
+  }
+
+  .gt-map iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .gt-what {
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
+    background: var(--color-navy);
+    color: #c9d6ea;
+  }
+
+  .gt-what h2 {
+    color: #fff;
+  }
+
+  .gt-what-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 3rem;
+  }
+
+  .gt-what h3 {
+    margin: 0 0 0.5rem;
+    color: #7fb0ff;
+    font-size: 0.9rem;
+  }
+
+  .gt-what ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gt-what li a {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 0.25rem 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #c9d6ea;
+  }
+
+  .gt-what li a:hover {
+    text-decoration: none;
+  }
+
+  .gt-what li strong {
+    color: #fff;
+  }
+
+  .gt-what li a:hover strong {
+    color: #7fb0ff;
+  }
+
+  .gt-partner {
+    margin: 2rem 0 0;
+    max-width: 80ch;
+    font-size: 0.92rem;
+    color: #8fa6c6;
+  }
+
+  .gt-how {
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
+  }
+
+  .gt-how-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+  }
+
+  .gt-how-head a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 700;
+  }
+
+  .gt-how ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+    counter-reset: gt;
+  }
+
+  .gt-how li {
+    counter-increment: gt;
+    padding-top: 1rem;
+    border-top: 2px solid var(--color-primary);
+  }
+
+  .gt-how li::before {
+    content: counter(gt);
+    font-weight: 800;
+    color: var(--color-primary);
+    font-size: 0.85rem;
+  }
+
+  .gt-how h3 {
+    margin: 0.3rem 0 0.35rem;
+    font-size: 1.05rem;
+  }
+
+  .gt-how p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+  }
+
+  .gt-ms {
+    padding: 0 0 clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .gt-ms ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gt-ms li {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .gt-ms span {
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .gt-ms p {
+    margin: 0;
+  }
+
+  @media (max-width: 980px) {
+    .gt-how ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .gt-facts-grid,
+    .gt-what-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gt-map {
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+
+    .gt-what li a {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .gt-how ol {
+      grid-template-columns: 1fr;
+    }
+
+    .gt-facts dl div {
+      grid-template-columns: 6.5rem 1fr;
+    }
+  }
+</style>
