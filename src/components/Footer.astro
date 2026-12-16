@@ -160,7 +160,8 @@ const social = [
   <div class="container footer-bottom">
     <p>© {year} {f.rights}</p>
     <div class="footer-bottom-links">
-      <a href={alternatePath} hreflang={vi ? 'en' : 'vi'}>{vi ? 'English' : 'Tiếng Việt'}</a>
+      {/* English hidden on Vietnamese pages until the English site is redone. */}
+      {!vi && <a href={alternatePath} hreflang="vi">Tiếng Việt</a>}
     </div>
   </div>
 </footer>

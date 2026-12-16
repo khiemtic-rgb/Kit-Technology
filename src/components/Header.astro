@@ -19,6 +19,8 @@ const alternatePath = getAlternateLocalePath(path);
 const alternateTitle = locale === 'vi' ? m.nav.langEn : m.nav.langVi;
 const contact = contactPath(locale);
 const vi = locale === 'vi';
+/** Turn on when the English pages match the new Vietnamese site. */
+const SHOW_EN_SWITCH = false;
 const ctaHref = vi ? REQUEST_PATH : contact;
 const ctaLabel = vi ? 'Yêu cầu tư vấn' : m.nav.contactCta;
 
@@ -90,16 +92,19 @@ function isActive(href: string): boolean {
       </div>
 
       <div class="nav-actions">
-        <a
-          class="lang-switch"
-          href={alternatePath}
-          hreflang={locale === 'vi' ? 'en' : 'vi'}
-          lang={locale === 'vi' ? 'en' : 'vi'}
-          title={alternateTitle}
-        >
-          <span aria-hidden="true">{locale === 'vi' ? 'EN' : 'VN'}</span>
-          <span class="sr-only">{alternateTitle}</span>
-        </a>
+        {/* EN hidden on Vietnamese pages until the English site is redone (SHOW_EN_SWITCH). */}
+        {(!vi || SHOW_EN_SWITCH) && (
+          <a
+            class="lang-switch"
+            href={alternatePath}
+            hreflang={locale === 'vi' ? 'en' : 'vi'}
+            lang={locale === 'vi' ? 'en' : 'vi'}
+            title={alternateTitle}
+          >
+            <span aria-hidden="true">{locale === 'vi' ? 'EN' : 'VN'}</span>
+            <span class="sr-only">{alternateTitle}</span>
+          </a>
+        )}
         {vi && (
           <a class="nav-phone" href={`tel:${m.contact.phoneTel}`}>
             <Icon name="phone" size={16} />

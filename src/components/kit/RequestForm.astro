@@ -256,7 +256,7 @@ const defaultType = requestTypes[0];
     const sanPham = params.get('san-pham');
     const msg = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
     if (sanPham && msg && !msg.value) {
-      msg.value = `Tôi muốn xem thử ${sanPham.slice(0, 60)}. `;
+      msg.value = `Tôi muốn xem demo ${sanPham.slice(0, 60)}. `;
     }
 
     if (params.get('sent') === '1') {

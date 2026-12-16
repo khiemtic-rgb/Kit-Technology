@@ -122,7 +122,7 @@ const CATEGORY_LABELS: Record<InsightCategory, { vi: string; en: string; icon: I
   technology: { vi: 'Công nghệ', en: 'Technology', icon: 'cloud' },
   solutions: { vi: 'Giải pháp', en: 'Solutions', icon: 'puzzle' },
   products: { vi: 'Sản phẩm', en: 'Products', icon: 'container' },
-  faq: { vi: 'FAQ', en: 'FAQ', icon: 'assistant' },
+  faq: { vi: 'Câu hỏi thường gặp', en: 'FAQ', icon: 'assistant' },
 };
 
 export function insightCategoryMeta(category: InsightCategory, locale: Locale) {

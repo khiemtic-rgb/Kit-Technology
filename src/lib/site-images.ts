@@ -16,7 +16,7 @@ export type SiteImage = {
   file: string;
   alt: string;
   kind: SiteImageKind;
-  ratio: '16:9' | '4:3';
+  ratio: '16:9' | '3:2' | '4:3';
   /** Scene description used to create the AI image (English, see HUONG-DAN-THAY-ANH.md). */
   prompt?: string;
 };
@@ -29,50 +29,50 @@ export const PROMPT_STYLE =
 export const siteImages = {
   hero: {
     file: 'hero.webp',
-    alt: 'Hai người xem bản vẽ và máy tính xách tay trên bàn làm việc',
+    alt: 'Hai người xem bản vẽ và máy tính xách tay trên bàn họp',
     kind: 'ai',
     ratio: '16:9',
-    prompt: 'Two people reviewing a laptop and a floor plan on an office desk, seen from behind, bright meeting room, empty space on the left',
+    prompt: 'Two people reviewing drawings and a laptop at a meeting table, bright room, empty space on the left',
   },
   'cum-phan-mem': {
     file: 'cum-phan-mem.webp',
     alt: 'Máy tính xách tay hiển thị biểu đồ trên bàn làm việc',
     kind: 'ai',
-    ratio: '16:9',
-    prompt: 'Hands on a laptop with a blurred data table on screen',
+    ratio: '3:2',
+    prompt: 'Laptop with a blurred chart dashboard on a desk, mug and notebook',
   },
   'cum-website': {
     file: 'cum-website.webp',
     alt: 'Màn hình đang thiết kế giao diện, bên cạnh máy ảnh và bảng màu',
     kind: 'ai',
-    ratio: '16:9',
+    ratio: '3:2',
     prompt: 'Desk with a monitor showing a blurred page layout, camera and colour swatches',
   },
   'cum-ha-tang': {
     file: 'cum-ha-tang.webp',
-    alt: 'Hai tay cắm dây mạng vào thiết bị chuyển mạch',
+    alt: 'Tay cắm dây mạng vào thiết bị chuyển mạch trong tủ rack',
     kind: 'ai',
-    ratio: '16:9',
+    ratio: '3:2',
     prompt: "Technician's hands patching network cables in a tidy rack",
   },
   'cum-dao-tao': {
     file: 'cum-dao-tao.webp',
-    alt: 'Lớp học máy tính',
+    alt: 'Lớp học máy tính đông học viên, có màn chiếu',
     kind: 'ai',
-    ratio: '16:9',
+    ratio: '3:2',
     prompt: 'Small computer training class seen from the back of the room',
   },
-  'dv-01': { file: 'dv-01.webp', alt: 'Sổ tay, bản phác thảo quy trình và máy tính xách tay trên bàn họp', kind: 'ai', ratio: '16:9', prompt: 'Notebook, process sketches and a laptop on a meeting table' },
-  'dv-02': { file: 'dv-02.webp', alt: 'Bàn lập trình với hai màn hình, mã nguồn đã làm mờ', kind: 'ai', ratio: '16:9', prompt: 'Developer desk with two monitors, code blurred' },
-  'dv-03': { file: 'dv-03.webp', alt: 'Máy tính để bàn mới và bộ chia mạng đang được lắp đặt', kind: 'ai', ratio: '16:9', prompt: 'New desktop computers and a network switch being set up' },
-  'dv-04': { file: 'dv-04.webp', alt: 'Lối đi giữa các tủ máy chủ trong phòng máy gọn gàng', kind: 'ai', ratio: '16:9', prompt: 'Clean server room aisle, neutral lighting' },
-  'dv-06': { file: 'dv-06.webp', alt: 'Hóa đơn giấy đặt cạnh máy tính xách tay, chữ đã làm mờ', kind: 'ai', ratio: '16:9', prompt: 'Paper invoices beside a laptop, documents blurred' },
-  'dv-07': { file: 'dv-07.webp', alt: 'Máy quét tài liệu bên cạnh chồng hồ sơ lưu trữ', kind: 'ai', ratio: '16:9', prompt: 'Document scanner with stacks of archive folders' },
-  'dv-08': { file: 'dv-08.webp', alt: 'Máy tính xách tay và điện thoại hiển thị bố cục cửa hàng trực tuyến đã làm mờ', kind: 'ai', ratio: '16:9', prompt: 'Laptop and phone with a blurred online shop layout' },
-  'dv-09': { file: 'dv-09.webp', alt: 'Góc quay video nhỏ với máy quay, đèn và chân máy', kind: 'ai', ratio: '16:9', prompt: 'Small video shooting corner with camera, light and tripod' },
-  'dv-10': { file: 'dv-10.webp', alt: 'Tay lắp camera bán cầu lên trần nhà', kind: 'ai', ratio: '16:9', prompt: 'Hands mounting a dome security camera on a ceiling' },
-  'dv-11': { file: 'dv-11.webp', alt: 'Tay sửa một máy tính để bàn đang mở nắp, bên cạnh là dụng cụ', kind: 'ai', ratio: '16:9', prompt: 'Hands repairing an open desktop computer with tools' },
-  'dv-12': { file: 'dv-12.webp', alt: 'Tay người hướng dẫn chỉ vào máy tính xách tay bên cạnh học viên', kind: 'ai', ratio: '16:9', prompt: "Trainer's hands pointing at a laptop beside a trainee" },
+  'dv-01': { file: 'dv-01.webp', alt: 'Bàn họp có sơ đồ và giấy ghi chú', kind: 'ai', ratio: '16:9', prompt: 'Notebook, process sketches and a laptop on a meeting table' },
+  'dv-02': { file: 'dv-02.webp', alt: 'Hai màn hình: một màn hiển thị mã nguồn, một màn hiển thị thiết kế ứng dụng', kind: 'ai', ratio: '16:9', prompt: 'Developer desk with two monitors: code and an app layout, blurred' },
+  'dv-03': { file: 'dv-03.webp', alt: 'Máy tính, bộ chuyển mạch và thùng carton của thiết bị mới', kind: 'ai', ratio: '16:9', prompt: 'New desktop computers, a network switch and carton boxes being set up' },
+  'dv-04': { file: 'dv-04.webp', alt: 'Phòng máy chủ với các tủ rack', kind: 'ai', ratio: '16:9', prompt: 'Clean server room aisle, neutral lighting' },
+  'dv-06': { file: 'dv-06.webp', alt: 'Chồng hóa đơn đặt cạnh máy tính xách tay', kind: 'ai', ratio: '16:9', prompt: 'Paper invoices beside a laptop, documents blurred' },
+  'dv-07': { file: 'dv-07.webp', alt: 'Máy quét tài liệu cạnh kệ hồ sơ', kind: 'ai', ratio: '16:9', prompt: 'Document scanner with stacks of archive folders' },
+  'dv-08': { file: 'dv-08.webp', alt: 'Máy tính xách tay và điện thoại hiển thị cửa hàng trực tuyến', kind: 'ai', ratio: '16:9', prompt: 'Laptop and phone with a blurred online shop layout' },
+  'dv-09': { file: 'dv-09.webp', alt: 'Góc quay video với máy quay, đèn và micro', kind: 'ai', ratio: '16:9', prompt: 'Small video shooting corner with camera, light and tripod' },
+  'dv-10': { file: 'dv-10.webp', alt: 'Tay lắp camera lên trần nhà', kind: 'ai', ratio: '16:9', prompt: 'Hands mounting a dome security camera on a ceiling' },
+  'dv-11': { file: 'dv-11.webp', alt: 'Thùng máy tính đã mở nắp để bảo trì', kind: 'ai', ratio: '16:9', prompt: 'Open desktop computer case on a workbench with tools' },
+  'dv-12': { file: 'dv-12.webp', alt: 'Người hướng dẫn đứng cạnh học viên lớn tuổi, chỉ lên màn hình máy tính', kind: 'ai', ratio: '16:9', prompt: 'Trainer standing beside an older trainee, pointing at a laptop screen' },
   'novixa-man-hinh': {
     file: 'novixa-man-hinh.webp',
     alt: 'Màn hình phần mềm Novixa với dữ liệu mẫu',

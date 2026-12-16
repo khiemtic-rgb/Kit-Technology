@@ -11,12 +11,19 @@ Khi chưa có ảnh, trang hiện một ô sọc xám. Ô đó ghi tên tệp c�
 
 ## 2. Thay hoặc thêm một ảnh
 
-1. Chuẩn bị ảnh ngang, tỉ lệ 16:9:
+1. Chuẩn bị ảnh ngang. Tỉ lệ khung của từng ảnh ghi ở dòng `ratio:` trong `src/lib/site-images.ts`:
+   4 ảnh cụm (`cum-...`) là 3:2, các ảnh khác là 16:9.
    - ảnh `hero`: nên rộng 1920 điểm ảnh;
    - các ảnh còn lại: nên rộng 1200 điểm ảnh.
    Ảnh gốc (PNG từ Gemini) cứ giữ lại ở chỗ cũ. Chỉ chép bản WebP vào dự án.
    Không xóa dấu sao Gemini ở góc ảnh.
-2. Đổi sang định dạng WebP. Có thể dùng trang squoosh.app, kéo ảnh vào rồi chọn WebP.
+2. Đổi sang định dạng WebP. Cách nhanh nhất là chạy lệnh trong thư mục dự án:
+   `node scripts/site-image-webp.mjs "<đường dẫn ảnh gốc>" <tên ảnh>`, ví dụ
+   `node scripts/site-image-webp.mjs "C:\Users\...\Downloads\anh.png" dv-04`.
+   Lệnh tự cắt đúng tỉ lệ, giữ góc dưới bên phải (chỗ có dấu sao Gemini), tự nén cho đủ nhẹ
+   và ghi thẳng vào `public/images/site/`. Ảnh gốc không bị sửa.
+   Sau đó mở trang xem lại cách cắt; nếu phần quan trọng bị cắt thì báo người làm web chỉnh khung.
+   Cũng có thể làm tay bằng trang squoosh.app: kéo ảnh vào rồi chọn WebP.
    - Ảnh `hero` dưới 250 KB.
    - Các ảnh khác dưới 150 KB.
 3. Đặt tên tệp giống hệt tên trong ô xám, ví dụ `cum-ha-tang.webp`. Viết chữ thường, không dấu.
@@ -27,7 +34,7 @@ Khi chưa có ảnh, trang hiện một ô sọc xám. Ô đó ghi tên tệp c�
 
 Trong `src/lib/site-images.ts`, mỗi ảnh có dòng `kind:`.
 
-- `kind: 'ai'`: ảnh do máy tạo. Trang tự ghi chữ nhỏ «Ảnh minh họa» ở góc ảnh.
+- `kind: 'ai'`: ảnh do máy tạo. Trang tự ghi chữ nhỏ «Ảnh minh họa» ở góc dưới bên trái, để không che dấu sao Gemini ở góc phải.
 - `kind: 'that'`: ảnh chụp thật hoặc ảnh chụp màn hình thật. Chữ «Ảnh minh họa» tự mất.
 
 Khi thay ảnh máy tạo bằng ảnh chụp thật, bạn đổi `'ai'` thành `'that'`.

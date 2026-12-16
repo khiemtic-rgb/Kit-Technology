@@ -39,7 +39,7 @@ const [w, h] = img.ratio.split(':').map(Number);
         sizes={sizes}
       />
     ) : (
-      <div class="si-ph" role="img" aria-label={img.alt}>
+      <div class="si-ph" role="img" aria-label={img.alt} data-image-placeholder={img.file}>
         <span class="si-ph-file">{img.file}</span>
         <span class="si-ph-alt">{img.alt}</span>
       </div>
@@ -100,8 +100,9 @@ const [w, h] = img.ratio.split(':').map(Number);
   }
 
   .si-cap {
+    /* bottom-left: the Gemini mark sits in the bottom-right corner and must stay visible */
     position: absolute;
-    right: 0.6rem;
+    left: 0.6rem;
     bottom: 0.6rem;
     padding: 0.15rem 0.5rem;
     border-radius: 6px;

@@ -6,6 +6,7 @@ import Icon from '../../components/Icon.astro';
 import SiteImage from '../../components/kit/SiteImage.astro';
 import RequestForm from '../../components/kit/RequestForm.astro';
 import { t } from '../../i18n';
+import { HOME_NEWS_VI } from '../../lib/home-news';
 import { getInsightSlug, getPublishedInsightsForLocale, insightPostPath } from '../../lib/insights';
 import { formatPublishDate } from '../../lib/publish';
 import { approvedProjects } from '../../lib/projects';
@@ -23,7 +24,12 @@ const otherGroups = productGroups
   .map((g) => ({ ...g, items: otherProducts.filter((p) => p.group === g.key) }))
   .filter((g) => g.items.length > 0);
 
-const news = (await getPublishedInsightsForLocale('vi')).filter((e) => e.data.listed !== false).slice(0, 3);
+const listedNews = (await getPublishedInsightsForLocale('vi')).filter((e) => e.data.listed !== false);
+const newsKey = (e: (typeof listedNews)[number]) => `${e.data.category}/${getInsightSlug(e)}`;
+const pickedNews = HOME_NEWS_VI.map((k) => listedNews.find((e) => newsKey(e) === k)).filter(
+  (e): e is (typeof listedNews)[number] => Boolean(e),
+);
+const news = (pickedNews.length > 0 ? pickedNews : listedNews).slice(0, 3);
 
 const models = [
   { title: 'Dự án trọn gói', body: 'Một hợp đồng từ khảo sát đến nghiệm thu.' },
@@ -316,9 +322,22 @@ const localBusiness = {
     background: linear-gradient(90deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.9) 38%, rgba(255, 255, 255, 0) 68%);
   }
 
+  /* Desktop: photo sits right of the copy so text never covers the people */
   @media (min-width: 861px) {
-    .hh-media :global(.si-ph) {
-      padding-left: 58%;
+    .hh {
+      background: #fff;
+    }
+
+    .hh-media {
+      left: 48%;
+    }
+
+    .hh-media :global(img) {
+      object-position: 100% 50%;
+    }
+
+    .hh-media::after {
+      background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0) 10%);
     }
   }
 

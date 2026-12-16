@@ -78,7 +78,6 @@ const vi: PolicyContent = {
         'Cloudflare: hạ tầng của website. Form được nhận bởi Cloudflare Workers, lưu trong cơ sở dữ liệu Cloudflare D1 và gửi email thông báo qua Cloudflare Email Routing. Cloudflare cũng cung cấp thống kê truy cập. Máy chủ của Cloudflare đặt ở nhiều quốc gia, nên dữ liệu có thể được xử lý ngoài Việt Nam.',
         'Google: phông chữ (Google Fonts) trên mọi trang và bản đồ (Google Maps) trên trang Liên hệ. Khi trang tải các thành phần này, trình duyệt của bạn gửi địa chỉ IP tới Google.',
         'Google Gmail: email thông báo và thư gửi tới contact@kittech.vn được chuyển tới hộp thư Gmail do Giám đốc quản lý. Máy chủ của Google đặt ở nước ngoài.',
-        'KIT Technology đã lập hồ sơ đánh giá tác động xử lý dữ liệu cá nhân và hồ sơ đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài cho các luồng dữ liệu nêu trên, lưu tại công ty.',
       ],
     },
     {
@@ -173,7 +172,6 @@ const en: PolicyContent = {
         'Cloudflare: the website infrastructure. Forms are received by Cloudflare Workers, stored in a Cloudflare D1 database and a notification is emailed through Cloudflare Email Routing. Cloudflare also provides traffic statistics. Its servers are in many countries, so data may be processed outside Vietnam.',
         'Google: fonts (Google Fonts) on every page and a map (Google Maps) on the Contact page. Loading these sends your IP address to Google.',
         'Google Gmail: notification emails and mail sent to contact@kittech.vn are forwarded to a Gmail mailbox managed by the Director. Google’s servers are outside Vietnam.',
-        'KIT Technology has prepared a personal data processing impact assessment and a cross-border transfer impact assessment for the data flows above, kept on file at the company.',
       ],
     },
     {

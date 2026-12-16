@@ -5,7 +5,7 @@
  * status:
  * - 'dang-dung'        : đã có người dùng thật → hiện, nút dẫn tới trang sản phẩm.
  * - 'theo-yeu-cau'     : đã có phần mềm chạy được; chưa có khách tự đăng ký. KIT hoàn thiện khi có đơn vị cần.
- *                        → hiện với nhãn "Triển khai theo yêu cầu", nút "Đặt lịch xem thử" dẫn về form.
+ *                        → hiện với nhãn "Triển khai theo yêu cầu", nút "Yêu cầu demo" dẫn về form. Demo chỉ dùng dữ liệu mẫu.
  * - 'noi-bo'           : chỉ KIT dùng, không giới thiệu → không hiện.
  * - 'dang-phat-trien'  : chưa xong → không hiện.
  *
@@ -117,15 +117,15 @@ export const liveProducts = products.filter((p) => p.status === 'dang-dung');
 
 export const ON_REQUEST_LABEL = 'Triển khai theo yêu cầu';
 export const ON_REQUEST_NOTE =
-  'Phần mềm đã có và chạy được. Khi đơn vị cần, KIT cấu hình và hoàn thiện theo yêu cầu của đơn vị.';
+  'Có bản demo khi đơn vị yêu cầu. Sau buổi demo, KIT khảo sát nhu cầu, thống nhất phạm vi và báo giá trước khi triển khai.';
 
 export function productLabel(p: Product): string {
   return `${p.name} – ${p.use}`;
 }
 
-/** Link chính của sản phẩm: trang ngoài, hoặc form "Đặt lịch xem thử". */
+/** Link chính của sản phẩm: trang ngoài, hoặc form "Yêu cầu demo". */
 export function productHref(p: Product): { href: string; external: boolean; cta: string } {
   if (p.status === 'dang-dung' && p.href) return { href: p.href, external: true, cta: `Xem ${p.name}` };
   const q = new URLSearchParams({ loai: 'tu-van', 'san-pham': p.name });
-  return { href: `${REQUEST_PATH}?${q.toString()}#contact-form`, external: false, cta: 'Đặt lịch xem thử' };
+  return { href: `${REQUEST_PATH}?${q.toString()}#contact-form`, external: false, cta: 'Yêu cầu demo' };
 }
