@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { PRIVACY_POLICY_DRAFT } from './src/lib/consent.ts';
 
 /** Priority / changefreq hints for Google (VI indexable URLs only). */
 function sitemapItem(page) {
@@ -51,6 +52,7 @@ export default defineConfig({
       // and /vi/giai-phap/enterprise-platform/.
       filter: (page) => {
         const path = new URL(page).pathname;
+        if (PRIVACY_POLICY_DRAFT && path.startsWith('/vi/chinh-sach-bao-mat-du-lieu')) return false;
         return !path.startsWith('/en/') && path !== '/en' && !path.startsWith('/vi/thong-ke');
       },
       serialize: (item) => sitemapItem(item.url),

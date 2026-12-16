@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PrivacyPolicy from '../../components/PrivacyPolicy.astro';
+import { getPrivacyPolicy } from '../../content/privacy';
+import { PRIVACY_POLICY_DRAFT } from '../../lib/consent';
+import '../../styles/global.css';
+
+const policy = getPrivacyPolicy('en');
+---
+
+<BaseLayout
+  title={policy.title}
+  description={policy.description}
+  locale="en"
+  canonicalPath="/en/privacy-policy"
+  noIndex={PRIVACY_POLICY_DRAFT}
+>
+  <Header slot="header" locale="en" />
+  <section class="section">
+    <div class="container">
+      <PrivacyPolicy locale="en" />
+    </div>
+  </section>
+  <Footer slot="footer" locale="en" />
+</BaseLayout>
