@@ -19,7 +19,7 @@ Trong kỷ nguyên số hóa, ngành bán lẻ dược phẩm tại Việt Nam �
 
 Sự thay đổi hành vi này thúc đẩy các nhà thuốc chuyển dịch từ mô hình đơn kênh (Single-channel) sang đa kênh (Multichannel) và đích đến cuối cùng là hợp nhất kênh (Omnichannel). Khác với Multichannel – nơi các kênh bán hàng hoạt động độc lập và đôi khi chồng chéo lẫn nhau, Omnichannel tập trung vào việc đặt khách hàng làm trọng tâm, kết nối liền mạch mọi điểm chạm từ online (Website, Facebook, Zalo, sàn TMĐT) đến offline (nhà thuốc vật lý).
 
-Theo kinh nghiệm vận hành và quan sát thị trường của KIT Technology, việc triển khai Omnichannel không còn là một lựa chọn "nên có" mà đã trở thành yếu tố sống còn giúp các chuỗi nhà thuốc độc lập và vừa lẻ nâng cao năng lực cạnh tranh, giữ chân khách hàng trung thành và tối ưu hóa chi phí vận hành.
+Omnichannel đang trở thành một hướng quan trọng giúp các chuỗi nhà thuốc độc lập và vừa lẻ nâng cao năng lực cạnh tranh, giữ chân khách hàng trung thành và tối ưu hóa chi phí vận hành.
 
 ## Thách Thức Khi Triển Khai Bán Hàng Đa Kênh Tại Nhà Thuốc
 

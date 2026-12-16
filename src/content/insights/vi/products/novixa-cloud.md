@@ -18,7 +18,7 @@ targetWords: 1300
 Ngành bán lẻ Dược phẩm tại Việt Nam đang trải qua giai đoạn chuyển mình mạnh mẽ. Các quy định pháp lý ngày càng nghiêm ngặt từ Bộ Y tế, đặc biệt là yêu cầu bắt buộc liên thông dữ liệu với Cơ sở dữ liệu (CSDL) Dược Quốc gia và quản lý theo tiêu chuẩn GPP (Thực hành tốt nhà thuốc), đã đặt ra thách thức lớn cho các nhà thuốc truyền thống lẫn các chuỗi bán lẻ bán buôn.
 
 Nhiều nhà thuốc vẫn đang đối mặt với các bài toán vận hành phức tạp:
-* **Thất thoát kho hàng và khó kiểm soát hạn sử dụng:** Theo kinh nghiệm vận hành thực tế tại nhiều điểm bán, việc quản lý hàng nghìn danh mục thuốc bằng sổ sách hoặc phần mềm offline cũ kỹ rất dễ dẫn đến tình trạng hết hạn dùng mà không phát hiện kịp thời, gây lãng phí vốn lớn.
+* **Thất thoát kho hàng và khó kiểm soát hạn sử dụng:** Việc quản lý hàng nghìn danh mục thuốc bằng sổ sách hoặc phần mềm offline cũ kỹ rất dễ dẫn đến tình trạng hết hạn dùng mà không phát hiện kịp thời, gây lãng phí vốn lớn.
 * **Áp lực tuân thủ pháp lý:** Việc nhập liệu thủ công để báo cáo lên hệ thống Dược Quốc gia tốn nhiều thời gian, dễ xảy ra sai sót thông tin lô hàng, số đăng ký và đơn thuốc.
 * **Chưa tối ưu hóa được trải nghiệm khách hàng:** Tốc độ tra cứu thông tin thuốc, lịch sử sử dụng của bệnh nhân và quy trình thanh toán còn chậm, thiếu tính cá nhân hóa.
 
@@ -33,7 +33,7 @@ Không đơn thuần là một phần mềm kế toán bán hàng thông thườ
 ### Điểm vượt trội trong kiến trúc của Novixa Cloud:
 1. **Công nghệ Điện toán đám mây (Cloud-native):** Dữ liệu được lưu trữ an toàn trên hạ tầng đám mây tiêu chuẩn cao. Chủ nhà thuốc và người quản lý có thể theo dõi doanh thu, tồn kho và hoạt động kinh doanh mọi lúc, mọi nơi trên thiết bị di động hoặc máy tính mà không cần cài đặt phức tạp.
 2. **Triết lý thiết kế AI-first:** Tích hợp các mô hình trí tuệ nhân tạo nhằm tự động hóa các tác vụ lặp đi lặp lại, hỗ trợ đưa ra quyết định nhập hàng dựa trên dữ liệu lịch sử và tối ưu hóa quy trình tư vấn bán hàng.
-3. **Bảo mật và Tự động sao lưu:** Hệ thống áp dụng các tiêu chuẩn mã hóa dữ liệu nghiêm ngặt, đảm bảo thông tin bệnh nhân và dữ liệu kinh doanh của nhà thuốc luôn được an toàn tuyệt đối, loại bỏ nguy cơ mất dữ liệu do hỏng hóc phần cứng tại điểm bán.
+3. **Bảo mật và Tự động sao lưu:** Hệ thống áp dụng các tiêu chuẩn mã hóa dữ liệu nghiêm ngặt, giúp bảo vệ thông tin bệnh nhân và dữ liệu kinh doanh của nhà thuốc, giảm nguy cơ mất dữ liệu do hỏng hóc phần cứng tại điểm bán.
 
 ## 3. Các tính năng cốt lõi giúp tối ưu vận hành nhà thuốc
 
@@ -60,7 +60,7 @@ Novixa Cloud tập trung giải quyết trực diện các điểm nghẽn trong
 
 Việc áp dụng Novixa Cloud mang lại những giá trị đo lường được cho mô hình nhà thuốc đơn lẻ lẫn các chuỗi bán lẻ Dược phẩm quy mô vừa và lớn:
 
-* **Tiết kiệm thời gian vận hành:** Theo kinh nghiệm triển khai thực tế trên các hệ thống nhà thuốc, việc tự động hóa khâu liên thông dữ liệu và quản lý lô hạn dùng giúp dược sĩ tiết kiệm tới 40% thời gian xử lý thủ tục hành chính, từ đó dành nhiều thời gian hơn cho việc tư vấn chuyên môn cho bệnh nhân.
+* **Tiết kiệm thời gian vận hành:** Tự động hóa khâu liên thông dữ liệu và quản lý lô hạn dùng giúp dược sĩ tiết kiệm thời gian xử lý thủ tục hành chính, từ đó dành nhiều thời gian hơn cho việc tư vấn chuyên môn cho bệnh nhân.
 * **Tối ưu hóa dòng tiền:** Việc dự báo tồn kho chính xác giúp giảm tỷ lệ hàng tồn kho chết và hạn chế tối đa rủi ro hủy hàng do hết hạn sử dụng.
 * **Nâng cao năng lực quản trị:** Hệ thống báo cáo trực quan giúp chủ nhà thuốc nắm bắt tức thì các chỉ số kinh doanh quan trọng như: doanh thu theo ca, biên lợi nhuận theo nhóm hàng, hiệu suất làm việc của nhân viên và xu hướng tiêu dùng của khách hàng.
 * **Dễ dàng mở rộng quy mô:** Nhờ hạ tầng Cloud, khi mở thêm chi nhánh mới, nhà thuốc chỉ cần khởi tạo tài khoản và thiết lập cấu hình trong thời gian ngắn mà không cần đầu tư máy chủ đắt đỏ.

@@ -59,7 +59,7 @@ Tại Việt Nam, tiến trình chuyển đổi số y tế đang diễn ra mạ
 Trong lĩnh vực quản lý nhà thuốc, các hệ thống phần mềm chuyên dụng như Novixa (thuộc hệ sinh thái KIT Technology) tiếp cận bài toán AI với định hướng ưu tiên an toàn lâm sàng:
 - **Cảnh báo tương tác thuốc tự động:** AI hỗ trợ đối chiếu đơn thuốc với cơ sở dữ liệu dược thư quốc gia, cảnh báo tương tác thuốc chống chỉ định hoặc trùng lặp hoạt chất. Dù hệ thống tự động phát hiện, quyết định tư vấn và điều chỉnh đơn thuốc cuối cùng luôn thuộc về dược sĩ chuyên môn.
 - **Bảo mật dữ liệu khách hàng nhà thuốc:** Dữ liệu mua thuốc và lịch sử bệnh lý của người dùng được mã hóa đầu cuối, đảm bảo không bị khai thác thương mại trái phép hoặc chia sẻ cho bên thứ ba ngoài mục đích chăm sóc sức khỏe.
-- **Kiểm soát tính chính xác của dữ liệu:** Theo kinh nghiệm vận hành hệ thống y tế số, việc kiểm tra chéo giữa thuật toán và danh mục thuốc chuẩn của Bộ Y tế giúp giảm thiểu đáng kể các sai sót nhầm lẫn tên thuốc có phát âm hoặc cách viết tương tự (LASA - Look Alike Sound Alike).
+- **Kiểm soát tính chính xác của dữ liệu:** Việc kiểm tra chéo giữa thuật toán và danh mục thuốc chuẩn của Bộ Y tế giúp hạn chế các sai sót nhầm lẫn tên thuốc có phát âm hoặc cách viết tương tự (LASA - Look Alike Sound Alike).
 
 ### Thách thức đối với bệnh viện và phòng khám trong nước
 Nhiều cơ sở y tế tại Việt Nam hiện đối mặt với tình trạng dữ liệu phân mảnh, thiếu chuẩn hóa (chưa đồng bộ chuẩn HL7/FHIR). Khi dữ liệu đầu vào thiếu nhất quán, việc áp dụng AI vội vã có thể dẫn đến sai số chẩn đoán. Vì vậy, các đơn vị cần xây dựng quy chế quản trị dữ liệu nội bộ chặt chẽ trước khi tích hợp các công cụ AI vào quy trình khám chữa bệnh.

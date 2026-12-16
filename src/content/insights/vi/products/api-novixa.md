@@ -19,7 +19,7 @@ Trong kỷ nguyên chuyển đổi số ngành bán lẻ dược phẩm, việc 
 
 Nhận diện được bài toán đó, **KIT Technology** xây dựng **Novixa** – giải pháp SaaS quản lý nhà thuốc thế hệ mới với định hướng **API-First**. API Novixa (Application Programming Interface) đóng vai trò là cầu nối kỹ thuật chuẩn hóa, cho phép các bên thứ ba, nhà phát triển phần mềm nội bộ của chuỗi nhà thuốc hoặc các ứng dụng đối tác dễ dàng truy xuất, trao đổi và đồng bộ dữ liệu với nền tảng Novixa theo thời gian thực.
 
-Sử dụng kiến trúc RESTful API hiện đại, API Novixa giúp loại bỏ hoàn toàn các "ốc đảo dữ liệu" (data silos), tạo tiền đề cho việc tự động hóa toàn bộ chuỗi cung ứng, bán hàng và quản trị tài chính cho doanh nghiệp dược phẩm.
+Sử dụng kiến trúc RESTful API hiện đại, API Novixa giúp giảm các "ốc đảo dữ liệu" (data silos), tạo tiền đề cho việc tự động hóa toàn bộ chuỗi cung ứng, bán hàng và quản trị tài chính cho doanh nghiệp dược phẩm.
 
 ---
 
@@ -70,7 +70,7 @@ Hệ thống API Novixa được thiết kế phân mô-đun rõ ràng, đáp �
 
 Việc ứng dụng API Novixa mang lại những cải tiến vượt bậc cho quy trình vận hành và tăng trưởng doanh thu của doanh nghiệp Dược:
 
-*   **Tự động hóa, giảm thiểu tối đa sai sót thủ công:** Theo kinh nghiệm triển khai thực tế tại các chuỗi nhà thuốc đối tác của KIT Technology, việc kết nối API giúp giảm đến hơn 85% thời gian nhập liệu thủ công giữa các hệ thống, đồng thời triệt tiêu nguy cơ nhầm lẫn về số lô, hạn dùng hay nhầm tên thuốc – một yếu tố đặc biệt nguy hiểm trong ngành y tế.
+*   **Tự động hóa, giảm thiểu tối đa sai sót thủ công:** Kết nối API giúp giảm thời gian nhập liệu thủ công giữa các hệ thống, đồng thời giảm nguy cơ nhầm lẫn về số lô, hạn dùng hay nhầm tên thuốc – một yếu tố đặc biệt nguy hiểm trong ngành y tế.
 *   **Bán hàng đa kênh không lo lệch kho (Omnichannel Integration):** Khi một hộp thuốc được bán qua ứng dụng di động hoặc website, API Novixa ngay lập tức trừ tồn kho trên hệ thống trung tâm. Điều này tránh tình trạng "cháy hàng ảo" hoặc bán quá số lượng kho thực tế.
 *   **Dễ dàng mở rộng và tích hợp phần mềm chuyên dụng:** Doanh nghiệp có thể giữ nguyên phần mềm kế toán chuyên sâu (MISA, BRAVO, SAP) hoặc hệ thống CRM sẵn có. API Novixa sẽ đóng vai trò trung chuyển dữ liệu doanh thu và chi phí về phần mềm kế toán một cách chính xác.
 *   **Sẵn sàng cho mô hình chuỗi quy mô lớn:** Khả năng mở rộng (scalability) cao của hạ tầng Cloud API giúp các chuỗi nhà thuốc dễ dàng mở thêm hàng chục chi nhánh mới mà không cần thiết kế lại hạ tầng công nghệ thông tin.

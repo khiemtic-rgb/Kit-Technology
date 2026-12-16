@@ -19,7 +19,7 @@ Trong bối cảnh thị trường bán lẻ dược phẩm tại Việt Nam đa
 
 **CRM Novixa** là mô-đun Quản lý Quan hệ Khách hàng (Customer Relationship Management) chuyên biệt nằm trong hệ sinh thái giải pháp SaaS dành cho ngành y tế - dược phẩm của Novixa, phát triển bởi KIT Technology. Được thiết kế dựa trên tư duy **AI-First**, CRM Novixa không chỉ là một công cụ lưu trữ số điện thoại hay tên khách hàng, mà là giải pháp toàn diện giúp nhà thuốc hiểu rõ hành vi tiêu dùng, tự động hóa quy trình chăm sóc và tối ưu hóa doanh thu trên mỗi khách hàng.
 
-Thực tế vận hành cho thấy, chi phí để thu hút một khách hàng mới cao hơn gấp 5 đến 7 lần so với việc giữ chân một khách hàng cũ. Đối với ngành dược, nơi mà tính liên tục trong điều trị và mức độ tin tưởng giữ vai trò quyết định, việc áp dụng công nghệ CRM hiện đại như Novixa là bước đi chiến lược giúp các nhà thuốc truyền thống lẫn các chuỗi vừa và nhỏ nâng cao năng lực cạnh tranh.
+Trong bán lẻ, chi phí để thu hút một khách hàng mới thường cao hơn nhiều so với việc giữ chân một khách hàng cũ. Đối với ngành dược, nơi mà tính liên tục trong điều trị và mức độ tin tưởng giữ vai trò quyết định, việc áp dụng công nghệ CRM hiện đại như Novixa là bước đi chiến lược giúp các nhà thuốc truyền thống lẫn các chuỗi vừa và nhỏ nâng cao năng lực cạnh tranh.
 
 ---
 
@@ -47,11 +47,11 @@ Thực tế vận hành cho thấy, chi phí để thu hút một khách hàng m
 
 ## 3. Lợi ích thực tế khi triển khai CRM Novixa cho nhà thuốc
 
-Triển khai CRM Novixa không đơn thuần là cài đặt một ứng dụng công nghệ, mà là quá trình chuyển đổi phương thức tương tác với khách hàng. Theo ghi nhận từ thực tế vận hành tại các hệ thống đối tác của KIT Technology, giải pháp mang lại những giá trị đo lường được rõ ràng:
+Triển khai CRM Novixa không đơn thuần là cài đặt một ứng dụng công nghệ, mà là quá trình chuyển đổi phương thức tương tác với khách hàng. Những giá trị giải pháp hướng tới:
 
 * **Tăng tỷ lệ khách hàng quay lại (Customer Retention Rate):** Nhờ kịch bản nhắc lịch tái mua chính xác và lịch thiệp, nhà thuốc duy trì được sự kết nối thường xuyên với tệp khách hàng bệnh mạn tính — nhóm đóng góp phần lớn doanh thu ổn định hàng tháng.
 * **Tối ưu hóa giá trị trung bình trên đơn hàng (AOV):** Các tính năng gợi ý bán kèm dựa trên AI giúp dược sĩ tư vấn chính xác nhu cầu bổ sung của khách hàng, từ đó gia tăng giá trị đơn hàng một cách tự nhiên mà không gây cảm giác chèo kéo.
-* **Tiết kiệm thời gian và giảm tải vận hành:** Việc tự động hóa các tin nhắn nhắn lịch, chúc mừng sinh nhật hay chăm sóc định kỳ giúp đội ngũ dược sĩ tiết kiệm hàng giờ đồng hồ mỗi tuần, tập trung tối đa cho hoạt động tư vấn chuyên môn tại cửa hàng.
+* **Tiết kiệm thời gian và giảm tải vận hành:** Việc tự động hóa các tin nhắn nhắn lịch, chúc mừng sinh nhật hay chăm sóc định kỳ giúp đội ngũ dược sĩ tiết kiệm thời gian, tập trung tối đa cho hoạt động tư vấn chuyên môn tại cửa hàng.
 * **Xây dựng uy tín thương hiệu dựa trên sự thấu hiểu:** Khách hàng cảm nhận được sự chăm sóc tận tâm và tính chuyên nghiệp khi nhà thuốc nhớ rõ tiền sử sức khỏe và nhu cầu riêng của họ, từ đó xây dựng sự gắn bó lâu dài.
 
 ---

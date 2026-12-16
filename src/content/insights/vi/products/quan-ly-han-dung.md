@@ -19,7 +19,7 @@ targetWords: 1300
 
 Trong thực tế vận hành, nhiều cơ sở bán lẻ thuốc vẫn dựa vào các phương pháp thủ công như ghi chép sổ sách hoặc theo dõi qua file Excel rời rạc. Phương pháp này bộc lộ nhiều hạn chế nghiêm trọng:
 
-* **Thất thoát tài chính do hủy thuốc hết hạn:** Theo kinh nghiệm vận hành tại các nhà thuốc vừa và nhỏ, chi phí tổn thất do thuốc hủy vì quá hạn có thể chiếm từ 2% đến 5% tổng giá trị kho hàng mỗi năm nếu không có cơ chế cảnh báo sớm.
+* **Thất thoát tài chính do hủy thuốc hết hạn:** Chi phí tổn thất do thuốc hủy vì quá hạn có thể đáng kể nếu không có cơ chế cảnh báo sớm.
 * **Rủi ro sai sót do yếu tố con người:** Khi quy mô danh mục sản phẩm lên đến hàng nghìn mã (SKU) với nhiều số lô (batch number) và hạn dùng khác nhau, nhân viên dược rất dễ nhầm lẫn trong quá trình xuất hàng, dẫn đến việc bán sản phẩm có hạn dùng ngắn hơn trước.
 * **Áp lực tuân thủ quy định GPP:** Việc để lẫn thuốc hết hạn hoặc sắp hết hạn trong khu vực bán hàng không chỉ đe dọa sức khỏe người tiêu dùng mà còn dẫn đến nguy cơ bị xử phạt nặng hoặc tước giấy phép hoạt động khi cơ quan quản lý kiểm tra.
 

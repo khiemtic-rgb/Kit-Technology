@@ -17,7 +17,7 @@ targetWords: 1200
 
 Trong bối cảnh ngành bán lẻ dược phẩm ngày càng cạnh tranh gay gắt và các quy định pháp lý về quản lý dược (như chuẩn GPP, liên thông dữ liệu Dược quốc gia) trở nên nghiêm ngặt, việc ứng dụng công nghệ không còn là lựa chọn mà là yêu cầu bắt buộc. Novixa – giải pháp SaaS quản lý nhà thuốc ứng dụng AI từ KIT Technology – được thiết kế để giải quyết triệt để các bài toán từ quản lý kho, theo dõi hạn dùng, kê đơn đến báo cáo tài chính.
 
-Tuy nhiên, sở hữu một giải pháp công nghệ hiện đại mới chỉ là bước đầu tiên. Theo kinh nghiệm vận hành thực tế tại các chuỗi nhà thuốc, hiệu quả của hệ thống phụ thuộc lớn vào quy trình triển khai (implementation process). Một kế hoạch triển khai chuẩn xác không chỉ giúp rút ngắn thời gian gián đoạn kinh doanh mà còn bảo đảm tính chính xác của dữ liệu tồn kho, giúp dược sĩ nhanh chóng thích nghi với quy trình làm việc mới.
+Tuy nhiên, sở hữu một giải pháp công nghệ hiện đại mới chỉ là bước đầu tiên. Hiệu quả của hệ thống phụ thuộc lớn vào quy trình triển khai (implementation process). Một kế hoạch triển khai chuẩn xác không chỉ giúp rút ngắn thời gian gián đoạn kinh doanh mà còn bảo đảm tính chính xác của dữ liệu tồn kho, giúp dược sĩ nhanh chóng thích nghi với quy trình làm việc mới.
 
 Bài viết này sẽ hướng dẫn chi tiết các bước triển khai Novixa cho cả nhà thuốc độc lập lẫn chuỗi nhà thuốc quy mô lớn, đảm bảo hệ thống vận hành mượt mà ngay từ ngày đầu tiên.
 
@@ -56,7 +56,7 @@ Novixa cho phép tùy chỉnh linh hoạt các luồng công việc để phù h
 
 ## Giai đoạn 3: Đào tạo nhân sự và vận hành thử nghiệm (Pilot)
 
-Yếu tố con người quyết định đến 80% sự thành công của dự án chuyển đổi số. Việc đào tạo kỹ lưỡng giúp dược sĩ tự tin thao tác và giảm thiểu sai sót khi bán hàng trực tiếp.
+Yếu tố con người có vai trò quyết định trong thành công của dự án chuyển đổi số. Việc đào tạo kỹ lưỡng giúp dược sĩ tự tin thao tác và giảm thiểu sai sót khi bán hàng trực tiếp.
 
 ### 1. Chương trình đào tạo theo vai trò
 Chương trình đào tạo Novixa được chia thành các mô-đun thực hành thực tế:
@@ -81,7 +81,7 @@ Trong 7 đến 14 ngày đầu tiên sau khi chính thức vận hành, đội n
 * Kiểm tra chênh lệch kho thực tế so với số liệu trên phần mềm sau các ca bán hàng.
 
 ### 2. Tối ưu hóa vận hành bằng trí tuệ nhân tạo (AI)
-Theo ghi nhận thực tế từ các đơn vị ứng dụng Novixa, sau khoảng 30 ngày vận hành ổn định, hệ thống AI sẽ tích lũy đủ dữ liệu để phát huy tối đa sức mạnh:
+Sau một thời gian vận hành ổn định, khi đã có đủ dữ liệu bán hàng, các tính năng sau phát huy tác dụng rõ hơn:
 * **Dự báo nhập hàng thông minh:** Tự động tính toán lượng hàng cần nhập dựa trên tốc độ bán ra, tính mùa vụ và thời gian giao hàng của nhà cung cấp, giúp giảm đọng vốn tồn kho.
 * **Tối ưu hóa đơn hàng:** AI phân tích thói quen mua sắm để gợi ý sản phẩm thay thế (khi hết hàng) hoặc sản phẩm chăm sóc sức khỏe đi kèm phù hợp với từng bệnh nhân.
 

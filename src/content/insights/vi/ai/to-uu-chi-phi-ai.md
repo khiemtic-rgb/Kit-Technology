@@ -35,7 +35,7 @@ Không phải mọi tác vụ của người dùng đều cần đến những m
 * **Tác vụ trung bình (Tóm tắt văn bản, RAG tiêu chuẩn):** Sử dụng mô hình tầm trung đã tinh chỉnh (fine-tuned).
 * **Tác vụ phức tạp (Lập luận đa bước, phân tích logic chuyên sâu):** Chuyển tiếp tới các mô hình hàng đầu.
 
-Theo kinh nghiệm vận hành thực tế tại KIT Technology, chiến lược phân tầng này có thể giúp giảm đáng kể lượng token tiêu thụ trên các mô hình đắt tiền mà không làm suy giảm trải nghiệm của người dùng cuối.
+Chiến lược phân tầng này có thể giúp giảm đáng kể lượng token tiêu thụ trên các mô hình đắt tiền mà không làm suy giảm trải nghiệm của người dùng cuối.
 
 ### 2. Bộ nhớ đệm ngữ nghĩa (Semantic Caching)
 

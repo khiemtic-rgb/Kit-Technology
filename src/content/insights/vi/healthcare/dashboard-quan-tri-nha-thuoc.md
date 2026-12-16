@@ -15,7 +15,7 @@ targetWords: 1400
 
 ## Thách thức của nhà quản trị: Khi dữ liệu nhà thuốc bị cô lập
 
-Trong ngành bán lẻ dược phẩm, sự nhạy bén về thông tin quyết định sự sống còn của doanh nghiệp. Tuy nhiên, theo kinh nghiệm vận hành thực tế của nhiều chủ chuỗi và nhà thuốc độc lập tại Việt Nam, phần lớn dữ liệu hiện nay vẫn đang bị cô lập hoặc xử lý thủ công. 
+Trong ngành bán lẻ dược phẩm, sự nhạy bén về thông tin quyết định sự sống còn của doanh nghiệp. Tuy nhiên, ở nhiều nhà thuốc, dữ liệu vẫn đang bị cô lập hoặc xử lý thủ công. 
 
 Chủ nhà thuốc thường đối mặt với những câu hỏi hóc búa nhưng khó có câu trả lời ngay lập tức:
 * Mặt hàng nào đang mang lại biên lợi nhuận gộp cao nhất trong tháng này?
@@ -72,7 +72,7 @@ Không chỉ dừng lại ở các tính năng bán hàng và báo cáo cơ bả
 
 * **Trực quan hóa dữ liệu tức thì (Real-time Visualization):** Mọi giao dịch tại quầy, biến động kho hàng đều được cập nhật lên dashboard trung tâm ngay lập tức. Chủ chuỗi nhà thuốc có thể theo dõi tình hình kinh doanh của toàn bộ hệ thống chi nhánh chỉ trên một màn hình điện thoại hoặc máy tính bảng.
 * **Cảnh báo thông minh bằng AI:** Novixa tự động phân tích dữ liệu lịch sử để dự báo xu hướng tiêu dùng theo mùa, từ đó đưa ra cảnh báo sớm về việc chuẩn bị nguồn hàng (ví dụ: dự báo nhu cầu thuốc ho, hạ sốt tăng cao vào mùa đông).
-* **Quản trị hạn dùng thông minh:** Hệ thống tự động phân loại hàng hóa theo mức độ rủi ro về hạn sử dụng, giúp giảm thiểu tỷ lệ hủy hàng do hết hạn xuống mức tối đa theo kinh nghiệm vận hành thực tế.
+* **Quản trị hạn dùng thông minh:** Hệ thống tự động phân loại hàng hóa theo mức độ rủi ro về hạn sử dụng, giúp hạn chế hàng phải hủy do hết hạn.
 * **Phân quyền bảo mật sâu:** Dashboard được thiết kế cá nhân hóa theo từng vai trò. Chủ chuỗi có quyền xem toàn bộ bức tranh tài chính, trong khi quản lý cửa hàng chỉ xem được dữ liệu của chi nhánh mình, và dược sĩ chỉ tiếp cận dữ liệu bán hàng cá nhân.
 
 ## Kết luận

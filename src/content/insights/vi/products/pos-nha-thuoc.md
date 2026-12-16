@@ -60,7 +60,7 @@ Nhằm nâng cao năng lực cạnh tranh cho các nhà thuốc truyền thống
 Không dừng lại ở các tính năng POS truyền thống, Novixa mang đến những đột phá công nghệ vượt trội:
 
 ### AI hỗ trợ tự động hóa nhập liệu và dự báo tồn kho
-* **OCR nhận diện hóa đơn nhập hàng:** Theo kinh nghiệm vận hành tại các chuỗi nhà thuốc đối tác, việc nhập tay một hóa đơn nhập kho từ nhà bán buôn có thể mất từ 15-30 phút. Với công nghệ AI OCR của Novixa, dược sĩ chỉ cần chụp ảnh hoặc tải lên hóa đơn PDF, hệ thống sẽ tự động bóc tách tên thuốc, số lô, hạn dùng, đơn giá và số lượng vào kho với độ chính xác cao, giảm hơn 70% thời gian nhập liệu.
+* **OCR nhận diện hóa đơn nhập hàng:** Nhập tay một hóa đơn nhập kho nhiều dòng từ nhà bán buôn tốn khá nhiều thời gian. Với công nghệ AI OCR của Novixa, dược sĩ chỉ cần chụp ảnh hoặc tải lên hóa đơn PDF, hệ thống sẽ tự động bóc tách tên thuốc, số lô, hạn dùng, đơn giá và số lượng vào kho để dược sĩ kiểm tra lại, giúp giảm thời gian nhập liệu.
 * **Dự báo nhu cầu nhập hàng thông minh:** Thuật toán AI phân tích xu hướng tiêu thụ theo mùa, diễn biến dịch bệnh tại khu vực và tốc độ bán ra thực tế để đưa ra gợi ý số lượng đặt hàng tối ưu. Điều này giúp nhà thuốc tránh tình trạng đứt hàng (out-of-stock) hoặc đọng vốn do tích trữ quá tay.
 
 ### Kiến trúc Cloud-native hiện đại và an toàn
@@ -77,7 +77,7 @@ Khi đưa phần mềm POS nhà thuốc Novixa vào vận hành thực tế, nh�
 3. **Thanh toán & Xuất hóa đơn:** Hỗ trợ đa dạng phương pháp thanh toán (tiền mặt, chuyển khoản QR tĩnh/động, thẻ). Hệ thống tự động in hóa đơn bán hàng kèm hướng dẫn sử dụng chi tiết cho từng loại thuốc.
 4. **Đồng bộ & Báo cáo tự động:** Ngay khi giao dịch hoàn tất, số lượng tồn kho theo lô tương ứng lập tức giảm xuống, dữ liệu bán hàng tự động đẩy lên Cục Quản lý Dược và hệ thống kế toán nội bộ.
 
-Theo kinh nghiệm triển khai thực tế tại nhiều đơn vị, việc áp dụng quy trình chuẩn hóa cùng POS Novixa giúp các nhà thuốc cắt giảm đến 50% thời gian chờ đợi của khách hàng tại quầy và loại bỏ gần như toàn bộ rủi ro liên quan đến phạt hành chính do không liên thông dữ liệu.
+Áp dụng quy trình chuẩn hóa cùng POS Novixa giúp nhà thuốc giảm thời gian chờ của khách tại quầy và hạn chế rủi ro liên quan đến phạt hành chính do không liên thông dữ liệu.
 
 ## Tiêu chí lựa chọn giải pháp POS nhà thuốc phù hợp cho doanh nghiệp
 

@@ -29,7 +29,7 @@ Một ứng dụng dành cho khách hàng nhà thuốc đạt chuẩn không ch�
 Khách hàng có thể dễ dàng lưu trữ đơn thuốc điện tử, hình ảnh đơn thuốc do bác sĩ kê và xem lại toàn bộ lịch sử các sản phẩm đã mua tại nhà thuốc. Tính năng này giúp người dùng chủ động theo dõi liệu trình sử dụng, đồng thời giúp dược sĩ dễ dàng tra cứu lại lịch sử dùng thuốc của khách để tư vấn chính xác trong những lần mua tiếp theo.
 
 ### 2. Hệ thống nhắc lịch uống thuốc và tái mua thông minh
-Theo kinh nghiệm vận hành thực tế tại các chuỗi nhà thuốc số, việc tuân thủ liệu trình dùng thuốc của bệnh nhân ảnh hưởng trực tiếp đến hiệu quả điều trị và tỷ lệ quay lại của khách hàng. App khách hàng cho phép thiết lập lịch nhắc uống thuốc tự động theo giờ, kèm thông báo tự động tái đặt đơn khi liệu trình sắp hết (đặc biệt hữu ích với các bệnh mãn tính như huyết áp, tiểu đường, tim mạch).
+Việc tuân thủ liệu trình dùng thuốc của bệnh nhân ảnh hưởng trực tiếp đến hiệu quả điều trị và tỷ lệ quay lại của khách hàng. App khách hàng cho phép thiết lập lịch nhắc uống thuốc tự động theo giờ, kèm thông báo tự động tái đặt đơn khi liệu trình sắp hết (đặc biệt hữu ích với các bệnh mãn tính như huyết áp, tiểu đường, tim mạch).
 
 ### 3. Tích điểm, hạng hội viên và ưu đãi cá nhân hóa
 Thay vì sử dụng thẻ cứng dễ thất lạc hoặc dựa vào số điện thoại một cách thụ động, ứng dụng di động hiển thị rõ ràng số điểm tích lũy, hạng hội viên và các voucher ưu đãi dành riêng cho từng khách hàng. Việc minh bạch hóa quyền lợi giúp gia tăng niềm tin và kích thích hành vi tích điểm - đổi thưởng của người tiêu dùng.

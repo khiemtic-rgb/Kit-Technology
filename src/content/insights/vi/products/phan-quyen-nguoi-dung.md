@@ -24,7 +24,7 @@ Phân quyền người dùng (User Access Control / Role-Based Access Control - 
 * **Trập trùng trách nhiệm:** Khi có sự cố sai lệch số liệu hoặc mất mát dữ liệu, việc không phân định rõ quyền hạn khiến ban quản lý không thể truy cứu trách nhiệm cá nhân.
 * **Giảm hiệu suất làm việc:** Giao diện quá nhiều chức năng không liên quan đến công việc hàng ngày dễ gây rối mắt và nhầm lẫn cho nhân viên khi thao tác.
 
-Theo kinh nghiệm vận hành thực tế tại KIT Technology, việc triển khai chính xác cơ chế phân quyền từ ngày đầu tiên giúp doanh nghiệp giảm thiểu tới 80% các rủi ro liên quan đến thao tác nhầm lẫn và vi phạm an toàn dữ liệu nội bộ.
+Triển khai đúng cơ chế phân quyền từ ngày đầu tiên giúp doanh nghiệp giảm các rủi ro liên quan đến thao tác nhầm lẫn và vi phạm an toàn dữ liệu nội bộ.
 
 ## Các nguyên tắc cốt lõi khi thiết lập hệ thống phân quyền
 

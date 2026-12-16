@@ -17,7 +17,7 @@ targetWords: 1300
 
 Đối với các chủ nhà thuốc, việc phát triển từ một điểm bán lẻ ban đầu lên chuỗi 3, 5 hoặc hàng chục chi nhánh là một cột mốc quan trọng. Tuy nhiên, mở rộng quy mô kinh doanh luôn đi kèm với sự gia tăng đột biến về độ phức tạp trong quản lý. Phương pháp quản lý thủ công hoặc sử dụng các phần mềm đơn lẻ tại từng cơ sở nhanh chóng bộc lộ những hạn chế chết người.
 
-Theo kinh nghiệm vận hành thực tế tại nhiều chuỗi bán lẻ dược phẩm, dưới đây là những rào cản phổ biến nhất mà các chủ doanh nghiệp phải đối mặt khi vận hành đa chi nhánh:
+Dưới đây là những rào cản phổ biến nhất mà các chủ doanh nghiệp phải đối mặt khi vận hành đa chi nhánh:
 
 * **Đứt gãy thông tin tồn kho:** Chi nhánh A cháy hàng một loại thuốc kháng sinh phổ biến nhưng không biết chi nhánh B cách đó 2km đang dư thừa và sắp hết hạn sử dụng. Điều này vừa làm mất cơ hội bán hàng, vừa gia tăng tỷ lệ hàng hủy do hết hạn (HSD).
 * **Không đồng bộ danh mục sản phẩm và giá bán:** Mỗi chi nhánh nhập hàng từ các nhà cung cấp khác nhau với mức giá khác nhau, dẫn đến việc quản lý giá niêm yết và chính sách chiết khấu bị đứt gãy. Khách hàng cảm thấy thiếu tin tưởng khi mua cùng một sản phẩm nhưng giá bán lại chênh lệch giữa các cơ sở.
@@ -48,7 +48,7 @@ Sự phát triển của trí tuệ nhân tạo (AI) đang thay đổi hoàn to�
 
 * **Dự báo nhu cầu tiêu dùng theo khu vực:** AI phân tích mô hình bệnh tật theo mùa, lịch sử bán hàng và vị trí địa lý của từng chi nhánh (ví dụ: chi nhánh gần bệnh viện nhi sẽ có nhu cầu thuốc nhóm nhi khoa cao hơn chi nhánh khu dân cư) để đưa ra gợi ý nhập hàng tối ưu.
 * **Gợi ý luân chuyển hàng thông minh:** Dựa trên thuật toán phân tích hạn sử dụng và tốc độ tiêu thụ, hệ thống tự động phát đề xuất luân chuyển các lô thuốc cận date từ chi nhánh bán chậm sang chi nhánh có tốc độ tiêu thụ nhanh hơn trước khi quá muộn.
-* **Tự động hóa báo cáo Dược quốc gia:** Việc liên thông dữ liệu với Cổng dược quốc gia là bắt buộc đối với các nhà thuốc đạt chuẩn GPP. Công nghệ tự động hóa giúp giảm bớt 80% thời gian nhập liệu thủ công của dược sĩ, tránh tình trạng sai lệch dữ liệu do lỗi con người.
+* **Tự động hóa báo cáo Dược quốc gia:** Việc liên thông dữ liệu với Cổng dược quốc gia là bắt buộc đối với các nhà thuốc đạt chuẩn GPP. Công nghệ tự động hóa giúp giảm thời gian nhập liệu thủ công của dược sĩ, tránh tình trạng sai lệch dữ liệu do lỗi con người.
 
 ## Novixa: Giải pháp quản lý đa chi nhánh toàn diện từ KIT Technology
 

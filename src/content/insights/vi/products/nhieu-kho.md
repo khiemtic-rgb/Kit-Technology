@@ -17,7 +17,7 @@ targetWords: 1200
 
 Khi doanh nghiệp mở rộng quy mô từ một điểm bán lẻ lẻ tẻ sang chuỗi chi nhánh hoặc hệ thống nhà thuốc đa điểm, bài toán vận hành lập tức biến đổi về chất. Quản lý một kho đơn lẻ đòi hỏi sự chính xác về nhập - xuất - tồn, nhưng khi số lượng điểm kho tăng lên, độ phức tạp không chỉ tăng theo phép cộng mà tăng theo cấp số nhân.
 
-Theo kinh nghiệm vận hành thực tế tại các chuỗi nhà thuốc và bán lẻ, các doanh nghiệp thường gặp phải ba điểm nghẽn lớn sau đây:
+Các doanh nghiệp thường gặp phải ba điểm nghẽn lớn sau đây:
 
 *   **Sai lệch số liệu giữa các điểm kho:** Dữ liệu tồn kho không được cập nhật theo thời gian thực dẫn đến tình trạng kho tổng báo còn hàng nhưng thực tế đã hết, hoặc cửa hàng nhánh báo thiếu hàng nhưng kho trung tâm lại thừa đọng.
 *   **Rủi ro trượt hạn sử dụng (FEFO/FIFO):** Đặc biệt trong ngành dược phẩm và thực phẩm chức năng, việc quản lý lô (batch) và hạn sử dụng (exp date) trên nhiều điểm kho nếu làm thủ công rất dễ dẫn đến hàng cận hạn bị bỏ quên ở kho này trong khi kho khác lại đang nhập thêm hàng mới.

@@ -37,7 +37,7 @@ So với các hệ thống CRM thông thường trong ngành bán lẻ hay dịc
 
 ## 3. Lợi ích thực tế khi ứng dụng CRM vào vận hành nhà thuốc
 
-Theo kinh nghiệm vận hành và triển khai các giải pháp công nghệ y tế, việc áp dụng CRM mang lại những thay đổi mang tính bước ngoặt cho cả nhà thuốc đơn lẻ lẫn các chuỗi hệ thống lớn.
+Áp dụng CRM có thể mang lại thay đổi rõ rệt cho cả nhà thuốc đơn lẻ lẫn các chuỗi hệ thống lớn.
 
 ### Tăng tỷ lệ khách hàng quay lại (Customer Retention)
 Đối với các bệnh nhân mắc bệnh mãn tính, việc duy trì uống thuốc đều đặn là yếu tố sống còn. Hệ thống CRM tự động tính toán thời gian sử dụng hết một liệu trình thuốc và gửi thông báo nhắc nhở khách hàng mua lại (refill) qua SMS, Zalo hoặc ứng dụng di động. Sự quan tâm chủ động này giúp tăng đáng kể tỷ lệ quay lại mua hàng, đồng thời giúp bệnh nhân tuân thủ phác đồ điều trị tốt hơn.
@@ -69,6 +69,6 @@ Khác biệt với các phần mềm quản lý nhà thuốc truyền thống v�
 *   **Nhận diện và thấu hiểu khách hàng tức thì:** Novixa giúp dược sĩ dễ dàng ghi nhận thông tin khách hàng ngay tại màn hình bán hàng mà không làm gián đoạn tốc độ thanh toán. Hệ thống tự động gợi ý các sản phẩm bổ sung phù hợp dựa trên đơn thuốc hiện tại của khách.
 *   **Chăm sóc khách hàng tự động qua Zalo ZNS:** Tận dụng sự phổ biến của Zalo tại Việt Nam, Novixa hỗ trợ gửi hóa đơn điện tử, hướng dẫn sử dụng thuốc chi tiết và nhắc lịch uống thuốc hoàn toàn tự động trực tiếp vào Zalo của khách hàng.
 *   **Giao diện trực quan, dễ sử dụng:** Chúng tôi hiểu rằng dược sĩ cần tập trung vào chuyên môn y tế chứ không phải thao tác công nghệ phức tạp. Do đó, giao diện CRM của Novixa được tối giản hóa tối đa, giúp mọi nhân viên nhà thuốc có thể làm quen và sử dụng thành thạo chỉ sau vài giờ đào tạo.
-*   **Bảo mật thông tin chuẩn y tế:** Được xây dựng trên nền tảng công nghệ hiện đại của KIT Technology, Novixa cam kết bảo mật tuyệt đối dữ liệu khách hàng và lịch sử y tế, giúp nhà thuốc xây dựng uy tín vững chắc trong lòng người bệnh.
+*   **Bảo mật thông tin chuẩn y tế:** Được xây dựng trên nền tảng công nghệ hiện đại của KIT Technology, Novixa áp dụng các biện pháp bảo vệ dữ liệu khách hàng và lịch sử mua thuốc, giúp nhà thuốc xây dựng uy tín vững chắc trong lòng người bệnh.
 
 Ứng dụng CRM ngành dược không còn là một lựa chọn xa xỉ mà đã trở thành yêu cầu bắt buộc để các nhà thuốc và doanh nghiệp dược phẩm tự chủ động kiến tạo tương lai phát triển bền vững. Đầu tư vào trải nghiệm và sự gắn kết của khách hàng hôm nay chính là chìa khóa vàng bảo vệ doanh số của bạn mai sau.

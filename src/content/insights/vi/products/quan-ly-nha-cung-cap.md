@@ -20,7 +20,7 @@ Trong ngành bán lẻ dược phẩm, việc duy trì một danh mục sản ph
 * **Đơn hàng phân tán và thủ công:** Nhà thuốc thường làm việc với hàng chục nhà phân phối, hãng dược và trình dược viên khác nhau. Việc đặt hàng qua Zalo, điện thoại hay sổ sách thủ công dễ dẫn đến sai sót về số lượng, chủng loại và đơn giá.
 * **Không kiểm soát được biến động giá nhập:** Giá thuốc và các chính sách chiết khấu thay đổi liên tục theo chiến dịch của từng nhà cung cấp. Nếu không ghi chép chính xác, nhà thuốc rất khó đánh giá đâu là đối tác có mức giá tốt nhất tại từng thời điểm.
 * **Rủi ro về hạn dùng và chất lượng:** Việc kiểm tra chứng từ GSP, GDP, hóa đơn VAT cũng như số lô, hạn dùng (LOT/DATE) khi nhập kho nếu làm thủ công sẽ mất nhiều thời gian và dễ bỏ sót.
-* **Khó khăn trong theo dõi công nợ:** Theo kinh nghiệm vận hành thực tế tại nhiều chuỗi nhà thuốc, việc lệch sổ sách công nợ với nhà cung cấp diễn ra khá phổ biến do không đối soát theo từng đơn nhập kho thực tế.
+* **Khó khăn trong theo dõi công nợ:** Việc lệch sổ sách công nợ với nhà cung cấp diễn ra khá phổ biến do không đối soát theo từng đơn nhập kho thực tế.
 
 ## 2. Tiêu chí đánh giá và lựa chọn nhà cung cấp dược phẩm uy tín
 

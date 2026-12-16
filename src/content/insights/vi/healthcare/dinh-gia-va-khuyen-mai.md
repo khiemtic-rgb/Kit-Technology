@@ -22,7 +22,7 @@ Nhà thuốc thường phải đối mặt với hai áp lực song song:
 * **Cạnh tranh gay gắt từ chuỗi và đối thủ truyền thống:** Các chuỗi nhà thuốc lớn có lợi thế về quy mô nhập hàng giá rẻ, thường xuyên tung chiến dịch truyền thông cắt máu giá hớt vọt. Nếu nhà thuốc độc lập chạy theo cuộc đua hạ giá, biên lợi nhuận sẽ bị bào mòn nhanh chóng.
 * **Quy định pháp lý khắt khe:** Theo quy định của Bộ Y tế, giá bán lẻ thuốc phải tuân thủ việc niêm yết công khai và không được vượt quá mức giá kê khai/kê khai lại còn hiệu lực. Ngoài ra, việc khuyến mại thuốc kê đơn (Rx) bị nghiêm cấm hoàn toàn.
 
-Theo kinh nghiệm vận hành từ nhiều chuỗi và nhà thuốc truyền thống, việc không phân loại danh mục sản phẩm đúng cách trước khi định giá khiến hơn 60% Dược sĩ gặp khó khăn trong việc cân bằng giữa doanh thu và lợi nhuận thực tế.
+Nếu không phân loại danh mục sản phẩm đúng cách trước khi định giá, dược sĩ dễ gặp khó khăn trong việc cân bằng giữa doanh thu và lợi nhuận thực tế.
 
 ## 2. 3 Chiến lược định giá cốt lõi giúp tối ưu biên lợi nhuận
 
@@ -72,7 +72,7 @@ Việc thay đổi bảng giá thủ công hoặc kiểm soát khuyến mại b�
 Để giải quyết triệt để vấn đề này, các nhà thuốc hiện đại ứng dụng giải pháp chuyển đổi số như **Novixa** – phần mềm quản lý nhà thuốc chuyên sâu phát triển bởi KIT Technology. Hệ thống hỗ trợ tối ưu công tác định giá và khuyến mại thông qua các tính năng tiên tiến:
 
 * **Cấu hình bảng giá linh hoạt:** Tự động tính toán giá bán đề xuất dựa trên biên lợi nhuận mong muốn cho từng nhóm danh mục (OTC, Rx, TPCN).
-* **Kiểm soát quy tắc khuyến mại tự động:** Tự động chặn áp dụng giảm giá đối với danh mục thuốc kê đơn, loại bỏ hoàn toàn rủi ro vi phạm pháp lý.
+* **Kiểm soát quy tắc khuyến mại tự động:** Tự động chặn áp dụng giảm giá đối với danh mục thuốc kê đơn, giúp giảm rủi ro vi phạm quy định.
 * **Quản lý chương trình Tích điểm & Loyalty:** Tự động ghi nhận điểm thưởng theo số điện thoại khách hàng, hỗ trợ phân hạng thành viên (Vàng, Bạc, Kim cương) để chăm sóc cá nhân hóa.
 * **Báo cáo hiệu quả khuyến mại theo thời gian thực:** Giúp chủ nhà thuốc đánh giá chính xác chương trình khuyến mại nào mang lại lợi nhuận thực tế và chương trình nào đang gây lãng phí ngân sách.
 

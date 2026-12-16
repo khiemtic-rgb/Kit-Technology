@@ -121,7 +121,7 @@ Nên lưu trữ prompt trong cơ sở dữ liệu cấu hình hoặc các nền 
 
 Trong các giải pháp phần mềm chuyên sâu đòi hỏi độ chính xác cao—chẳng hạn như nền tảng quản lý nhà thuốc Novixa của KIT Technology—sai số thông tin không chỉ dừng lại ở trải nghiệm người dùng kém mà còn ảnh hưởng trực tiếp đến an toàn vận hành.
 
-Theo kinh nghiệm vận hành hệ thống AI trong môi trường y tế và SaaS thực tế:
+Một số nguyên tắc khi vận hành AI trong môi trường y tế và SaaS:
 
 1. **Chiến lược "Giới hạn phạm vi tri thức" (Constrained Domain):** Không yêu cầu mô hình đóng vai một chuyên gia bách khoa toàn thư. Hãy buộc mô hình chỉ được phép trả lời dựa trên tài liệu tham khảo được cung cấp trong prompt (Retrieval-Augmented Generation - RAG). Nếu dữ liệu ngữ cảnh không đủ, mô hình bắt buộc phải trả về câu trả lời mặc định chuyển tiếp cho nhân sự chuyên môn.
 2. **Phân rã tác vụ phức tạp thành chuỗi Prompt nhỏ (Chaining):** Thay vì yêu cầu một prompt duy nhất vừa phân tích đơn thuốc, vừa kiểm tra tương tác thuốc, vừa tính toán chi phí; hãy chia thành ba bước tuần tự. Mỗi bước có một prompt chuyên biệt với đầu ra được kiểm duyệt nghiêm ngặt trước khi chuyển sang bước tiếp theo.

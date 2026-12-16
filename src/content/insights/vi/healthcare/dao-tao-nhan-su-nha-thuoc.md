@@ -22,7 +22,7 @@ Ngành bán lẻ dược phẩm tại Việt Nam đang trải qua giai đoạn b
 *   **Thiếu sự đồng đều về chất lượng tư vấn:** Cùng một triệu chứng, mỗi dược sĩ lại kê đơn hoặc tư vấn theo thói quen cá nhân thay vì tuân thủ quy chuẩn chung chuyên môn.
 *   **Sự bùng nổ của quy định pháp lý:** Các quy định về GPP, kê đơn thuốc điện tử, liên thông dữ liệu dược quốc gia liên tục cập nhật khiến việc đào tạo lại (retraining) trở nên tốn kém thời gian.
 
-Theo kinh nghiệm vận hành chuỗi và tư vấn giải pháp cho hàng trăm đơn vị dược phẩm, việc thiếu một hệ thống đào tạo chuẩn hóa không chỉ làm tăng chi phí quản lý mà còn trực tiếp làm giảm trải nghiệm khách hàng, gây rủi ro về uy tín chuyên môn.
+Việc thiếu một hệ thống đào tạo chuẩn hóa không chỉ làm tăng chi phí quản lý mà còn trực tiếp làm giảm trải nghiệm khách hàng, gây rủi ro về uy tín chuyên môn.
 
 ## 4 Bước xây dựng quy trình đào tạo nhân sự nhà thuốc chuẩn hóa
 
@@ -58,7 +58,7 @@ Nhờ sự phát triển của các nền tảng SaaS hiện đại như Novixa 
 
 *   **Trợ lý AI hỗ trợ tra cứu tức thì:** Nhân sự mới không cần phải ghi nhớ thuộc lòng hàng nghìn tương tác thuốc phức tạp. Khi thao tác trên phần mềm, AI có thể tự động cảnh báo chống chỉ định, gợi ý danh mục sản phẩm thay thế hoặc thực phẩm chức năng đi kèm phù hợp với từng đơn thuốc. Điều này đóng vai trò như một "người thầy ảo" đồng hành cùng dược sĩ trong mọi giao dịch.
 *   **Số hóa kho tri thức nhà thuốc:** Toàn bộ thông tin về sản phẩm, liều dùng, hướng dẫn tư vấn chuẩn đều được lưu trữ trung tâm trên mây (Cloud). Nhân sự mới có thể dễ dàng truy cập tra cứu mọi lúc mọi nơi từ máy tính bảng hoặc điện thoại thông minh.
-*   **Rút ngắn 50% thời gian hội nhập:** Theo kinh nghiệm triển khai thực tế, việc sử dụng giao diện phần mềm thông minh cùng gợi ý tư vấn tự động giúp dược sĩ mới giảm thời gian học việc từ 8 tuần xuống còn 3-4 tuần mà vẫn đảm bảo độ an toàn chuyên môn.
+*   **Rút ngắn thời gian hội nhập:** Giao diện phần mềm dễ dùng cùng gợi ý tư vấn có thể giúp dược sĩ mới học việc nhanh hơn, trong khi vẫn cần người có chuyên môn kèm cặp để bảo đảm an toàn.
 
 ## Đánh giá hiệu quả sau đào tạo: Các chỉ số KPI cốt lõi
 

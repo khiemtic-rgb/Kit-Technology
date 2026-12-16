@@ -17,7 +17,7 @@ targetWords: 1200
 
 Trong mô hình bán lẻ dược phẩm, quy trình đặt hàng và nhập kho đóng vai trò là "xương sống" quyết định tính ổn định của chuỗi cung ứng nội bộ. Khác với các mặt hàng tiêu dùng thông thường, dược phẩm chịu sự quản lý nghiêm ngặt về hạn sử dụng, số lô, điều kiện bảo quản và quy định pháp lý từ Bộ Y tế.
 
-Theo kinh nghiệm vận hành tại nhiều chuỗi nhà thuốc và nhà thuốc tư nhân, việc quản lý nhập kho thủ công qua sổ sách hoặc bảng tính Excel thường dẫn đến những rủi ro lớn:
+Việc quản lý nhập kho thủ công qua sổ sách hoặc bảng tính Excel thường dẫn đến những rủi ro lớn:
 
 *   **Thất thoát tài chính do sai lệch giá:** Không cập nhật kịp thời biến động giá nhập, chiết khấu từ nhà cung cấp hoặc tính sai thuế VAT.
 *   **Nhầm lẫn số lô và hạn dùng (Expiry Date):** Dẫn đến tình trạng thuốc hết hạn trước khi kịp bán (FEFO - First Expired, First Out không được áp dụng chuẩn xác), gây lãng phí chi phí đáng kể.
@@ -49,7 +49,7 @@ Khi hàng hóa được giao đến, bước nhập kho là điểm kiểm soát
 
 1.  **Đối soát với Đơn đặt hàng (Purchase Order):** Kiểm tra số lượng, quy cách đóng gói và đơn giá thực tế so với PO đã gửi cho nhà cung cấp.
 2.  **Kiểm tra số lô và hạn sử dụng:** Ghi nhận chính xác số lô (Lot number) và hạn dùng của từng đơn vị sản phẩm. Đây là dữ liệu bắt buộc để hệ thống cảnh báo hàng sắp hết hạn và đẩy hàng theo nguyên tắc FEFO.
-3.  **Quét mã vạch tự động:** Sử dụng máy quét mã vạch hoặc ứng dụng di động để nhập kho nhanh chóng, giảm thiểu 99% sai sót do gõ tay.
+3.  **Quét mã vạch tự động:** Sử dụng máy quét mã vạch hoặc ứng dụng di động để nhập kho nhanh chóng, giảm sai sót do gõ tay.
 4.  **Cập nhật giá vốn và giá bán:** Hệ thống tự động tính toán giá vốn trung bình bình quân hoặc giá nhập gần nhất, đồng thời gợi ý điều chỉnh giá bán lẻ nếu giá nhập có sự thay đổi.
 5.  **Đồng bộ dữ liệu Cơ sở dữ liệu Dược Quốc gia:** Tự động gửi dữ liệu nhập kho lên hệ thống liên thông theo đúng quy định của Cục Quản lý Dược.
 
@@ -62,7 +62,7 @@ Trong phân hệ Đặt hàng & Nhập kho, Novixa mang đến những lợi íc
 *   **Gợi ý đặt hàng thông minh AI:** Novixa không chỉ dựa vào số lượng tồn hiện tại mà còn phân tích yếu tố mùa vụ, xu hướng bệnh lý theo thời gian để đề xuất đơn hàng chính xác nhất.
 *   **Nhập kho siêu tốc qua OCR & Mã vạch:** Tích hợp công nghệ nhận dạng ký tự quang học (OCR) cho phép quét hóa đơn/biên bản giao hàng và tự động điền thông tin lô, hạn dùng, đơn giá vào hệ thống chỉ trong vài giây.
 *   **Cảnh báo tồn kho & Hạn dùng đa tầng:** Tự động gửi thông báo trực quan về các mặt hàng cận date (3 tháng, 6 tháng) hoặc chạm ngưỡng tồn an toàn, giúp chủ nhà thuốc kịp thời đưa ra chương trình xả hàng hoặc đổi trả NCC.
-*   **Liên thông Dược Quốc gia 1-Click:** Đảm bảo toàn bộ dữ liệu nhập kho, xuất kho được đồng bộ chính xác và tức thì lên CSDL Dược Quốc gia, giúp nhà thuốc hoàn toàn yên tâm về mặt pháp lý.
+*   **Liên thông Dược Quốc gia 1-Click:** Hỗ trợ đồng bộ dữ liệu nhập kho, xuất kho lên CSDL Dược Quốc gia, giúp nhà thuốc yên tâm hơn về mặt pháp lý.
 *   **Báo cáo biến động giá nhập:** Theo dõi lịch sử thay đổi giá của từng nhà cung cấp, hỗ trợ nhà thuốc đàm phán giá mua tốt nhất.
 
 ## Lời kết: Chuẩn hóa quy trình vận hành để bứt phá doanh thu

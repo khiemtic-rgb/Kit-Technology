@@ -19,7 +19,7 @@ Trong nhiều thập kỷ, hệ thống POS (Point of Sale) chỉ đơn thuần 
 
 Hệ thống POS hiện đại ngày nay không còn là điểm kết thúc của một giao dịch, mà đã trở thành trung tâm điều phối (hub) của toàn bộ hoạt động kinh doanh bán lẻ. Từ quản lý tồn kho theo thời gian thực, đồng bộ hóa kênh bán hàng đa kênh (omnichannel), chăm sóc khách hàng (CRM) cho đến phân tích dữ liệu chuyên sâu bằng trí tuệ nhân tạo (AI) – tất cả đều được tích hợp đồng nhất trên một nền tảng.
 
-Theo kinh nghiệm vận hành và phát triển giải pháp của KIT Technology, các doanh nghiệp bán lẻ không kịp thời nâng cấp hệ thống POS truyền thống lên các nền tảng thông minh thường gặp khó khăn lớn trong việc tối ưu hóa chi phí vận hành và giữ chân khách hàng. Việc chuyển dịch sang các giải pháp Cloud-POS (POS trên nền tảng đám mây) không còn là một lựa chọn mang tính xu hướng, mà đã trở thành điều kiện tiên quyết để tồn tại trong thị trường cạnh tranh khốc liệt.
+Các doanh nghiệp bán lẻ không kịp thời nâng cấp hệ thống POS truyền thống lên các nền tảng thông minh có thể gặp khó khăn trong việc tối ưu hóa chi phí vận hành và giữ chân khách hàng. Việc chuyển dịch sang các giải pháp Cloud-POS (POS trên nền tảng đám mây) không còn là một lựa chọn mang tính xu hướng, mà đã trở thành điều kiện tiên quyết để tồn tại trong thị trường cạnh tranh khốc liệt.
 
 ## Những Yếu Tố Định Hình Một Hệ Thống POS Hiện Đại
 
@@ -37,7 +37,7 @@ Bán lẻ nói chung đã phức tạp, nhưng bán lẻ trong ngành dược ph
 Nhận thấy khoảng trống lớn trong việc ứng dụng công nghệ vào vận hành nhà thuốc tại Việt Nam, KIT Technology đã phát triển **Novixa** – giải pháp phần mềm SaaS chuyên sâu dành riêng cho ngành dược phẩm. Novixa không chỉ là một POS bán hàng đơn thuần, mà là một hệ sinh thái quản trị nhà thuốc thông minh:
 
 ### 1. Đồng bộ hóa dữ liệu Dược Quốc gia
-Theo quy định, các nhà thuốc phải liên thông dữ liệu đơn thuốc và doanh số lên Cơ sở dữ liệu Dược Quốc gia. Novixa tự động hóa quy trình này chỉ bằng một cú click chuột, giúp chủ nhà thuốc tiết kiệm thời gian, tránh sai sót thủ công và đảm bảo tính pháp lý tuyệt đối.
+Theo quy định, các nhà thuốc phải liên thông dữ liệu đơn thuốc và doanh số lên Cơ sở dữ liệu Dược Quốc gia. Novixa tự động hóa quy trình này, giúp chủ nhà thuốc tiết kiệm thời gian, hạn chế sai sót thủ công và thuận lợi hơn trong việc tuân thủ quy định.
 
 ### 2. Quản lý hạn sử dụng và số lô nghiêm ngặt
 Đối với dược phẩm, việc bán hàng hết hạn là một lỗi nghiêm trọng ảnh hưởng trực tiếp đến sức khỏe người dùng và uy tín nhà thuốc. Novixa sở hữu tính năng cảnh báo sớm các lô hàng sắp hết hạn (FEFO - First Expired, First Out), giúp dược sĩ chủ động lên kế hoạch thanh lý hoặc trả hàng nhà cung cấp.
@@ -50,7 +50,7 @@ Tích hợp cơ sở dữ liệu lớn về các loại hoạt chất, Novixa h�
 Việc đầu tư vào một hệ thống POS hiện đại mang lại những giá trị thực tế có thể đo lường được ngay trong ngắn hạn và dài hạn:
 
 ### Tối ưu hóa chi phí vận hành và giảm thất thoát
-Nhờ cơ chế quản lý tồn kho theo thời gian thực (Real-time Inventory), doanh nghiệp kiểm soát chặt chẽ lượng hàng hóa luân chuyển giữa các kho. Theo kinh nghiệm triển khai thực tế của chúng tôi, việc áp dụng quy trình kiểm kho tự động qua POS giúp giảm thiểu đến 90% sai sót do con người và hạn chế tối đa tình trạng thất thoát hàng hóa không rõ nguyên nhân.
+Nhờ cơ chế quản lý tồn kho theo thời gian thực (Real-time Inventory), doanh nghiệp kiểm soát chặt chẽ lượng hàng hóa luân chuyển giữa các kho. Áp dụng quy trình kiểm kho qua POS giúp giảm sai sót do con người và hạn chế tình trạng thất thoát hàng hóa không rõ nguyên nhân.
 
 ### Tăng tốc độ phục vụ và trải nghiệm khách hàng
 Quy trình thanh toán nhanh gọn, hỗ trợ đa dạng phương thức thanh toán giúp giảm thời gian chờ đợi tại quầy. Ngoài ra, việc tích hợp hệ thống thẻ thành viên điện tử ngay trên POS giúp nhân viên nhận diện khách hàng thân thiết, từ đó đưa ra các ưu đãi cá nhân hóa ngay tại thời điểm thanh toán.

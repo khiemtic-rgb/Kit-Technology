@@ -1,6 +1,6 @@
 ---
 title: 'RAG ứng dụng thực tế'
-description: 'Khám phá kiến trúc RAG ứng dụng thực tế, từ tối ưu pipeline dữ liệu, hybrid search đến kinh nghiệm triển khai RAG production cho doanh nghiệp.'
+description: 'Khám phá kiến trúc RAG ứng dụng thực tế, từ tối ưu pipeline dữ liệu, hybrid search đến những lưu ý khi đưa RAG vào vận hành cho doanh nghiệp.'
 locale: vi
 category: ai
 section: insights
@@ -23,11 +23,11 @@ Trong làn sóng ứng dụng Trí tuệ nhân tạo tạo sinh (Generative AI),
 
 **RAG (Retrieval-Augmented Generation)** ra đời như một giải pháp dung hòa hiệu quả giữa chi phí và độ chính xác. Thay vì phải tái huấn luyện (retrain) hoặc tinh chỉnh (fine-tune) mô hình với chi phí tốn kém, RAG hoạt động theo nguyên lý cấp quyền truy xuất dữ liệu động: khi người dùng đặt câu hỏi, hệ thống sẽ tìm kiếm các đoạn thông tin liên quan nhất từ cơ sở tri thức riêng, sau đó ghép nối ngữ cảnh này vào prompt gửi cho LLM để tổng hợp câu trả lời.
 
-Theo kinh nghiệm kỹ thuật tại KIT Technology, RAG không chỉ là việc gọi API Vector Database và kết nối với LLM. Khoảng cách giữa một bản demo PoC chạy thử và một hệ thống RAG cấp độ production (sẵn sàng chịu tải, độ trễ thấp, độ chính xác cao) đòi hỏi việc tối ưu hóa toàn bộ pipeline từ xử lý dữ liệu đến hậu truy xuất.
+RAG không chỉ là việc gọi API Vector Database và kết nối với LLM. Khoảng cách giữa một bản demo PoC chạy thử và một hệ thống RAG cấp độ production (sẵn sàng chịu tải, độ trễ thấp, độ chính xác cao) đòi hỏi việc tối ưu hóa toàn bộ pipeline từ xử lý dữ liệu đến hậu truy xuất.
 
 ---
 
-## Kiến trúc RAG nâng cao từ kinh nghiệm triển khai Production
+## Kiến trúc RAG nâng cao cho môi trường production
 
 Nhiều dự án RAG giai đoạn đầu áp dụng mô hình **Naive RAG** (cắt nhỏ tài liệu theo số lượng ký tự cố định -> tạo embedding -> lưu vào Vector DB -> cosine similarity search -> gửi tới LLM). Tuy nhiên, cách tiếp cận này thường thất bại trong môi trường thực tế do ngữ cảnh bị phân mảnh hoặc nhiễu dữ liệu. Để giải quyết, kiến trúc **Advanced RAG** tập trung vào ba tầng xử lý then chốt:
 
@@ -47,7 +47,7 @@ Sau khi retrieval trả về top 20-50 ứng viên tiềm năng, một mô hình
 
 ---
 
-## Case Study & Kịch bản ứng dụng thực tiễn
+## Kịch bản ứng dụng thực tiễn
 
 ### 1. Hỗ trợ chuyên môn trong lĩnh vực Y tế & Dược phẩm
 Trong các giải pháp chuyên sâu như hệ thống quản lý nhà thuốc **Novixa** do KIT Technology phát triển, độ chính xác của thông tin là yếu tố mang tính sống còn. Dược sĩ cần tra cứu nhanh chóng hàng chục nghìn danh mục hoạt chất, tương tác thuốc, liều dùng theo từng lứa tuổi và chỉ định lâm sàng.
@@ -92,4 +92,4 @@ Khi đưa RAG vào môi trường vận hành thực tế, đội ngũ kỹ thu�
 2. **Giai đoạn 2 - Xây dựng PoC và tinh chỉnh Pipeline:** Lựa chọn mô hình embedding phù hợp với tiếng Việt (như phobert, vietnamese-bi-encoder hoặc các mô hình đa ngôn ngữ mã nguồn mở), thiết lập Hybrid Search và kiểm thử với tập câu hỏi thực tế từ người dùng cuối.
 3. **Giai đoạn 3 - Productionizing, Bảo mật & Giám sát liên tục:** Tích hợp RBAC, thiết lập logging để phát hiện các truy vấn bị trượt ngữ cảnh (context miss), từ đó liên tục cập nhật và bổ sung tri thức cho hệ thống.
 
-RAG không chỉ là một kỹ thuật lập trình đơn lẻ mà là một giải pháp kiến trúc tổng thể giúp doanh nghiệp khai phóng giá trị của dữ liệu nội bộ trong kỷ nguyên AI. Với cách tiếp cận bài bản, doanh nghiệp có thể xây dựng những trợ lý thông minh vừa am hiểu sâu sắc nghiệp vụ, vừa đảm bảo an toàn và chính xác tuyệt đối.
+RAG không chỉ là một kỹ thuật lập trình đơn lẻ mà là một giải pháp kiến trúc tổng thể giúp doanh nghiệp khai phóng giá trị của dữ liệu nội bộ trong kỷ nguyên AI. Với cách tiếp cận bài bản, doanh nghiệp có thể xây dựng những trợ lý thông minh vừa am hiểu nghiệp vụ, vừa an toàn và chính xác hơn.

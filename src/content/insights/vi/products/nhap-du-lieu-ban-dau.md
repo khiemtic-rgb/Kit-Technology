@@ -17,7 +17,7 @@ targetWords: 1100
 
 Quá trình chuyển đổi từ quản lý sổ sách thủ công hoặc các phần mềm cũ sang một hệ thống quản lý nhà thuốc hiện đại như Novixa là bước ngoặt quan trọng đối với các chuỗi và nhà thuốc lẻ. Tuy nhiên, hiệu quả của một hệ thống quản lý AI-first phụ thuộc rất lớn vào chất lượng của dữ liệu đầu vào. Khái niệm "Garbage in, Garbage out" (Dữ liệu rác vào sẽ cho kết quả rác) phản ánh chính xác rủi ro khi nhà thuốc vội vã đưa dữ liệu chưa qua xử lý vào hệ thống mới.
 
-Theo kinh nghiệm vận hành triển khai phần mềm cho nhiều cơ sở bán lẻ dược phẩm của KIT Technology, việc dành thời gian chuẩn hóa dữ liệu ban đầu giúp giảm đến 80% rủi ro sai sót tồn kho trong 3 tháng đầu vận hành. Nhập dữ liệu ban đầu không đơn thuần là hành động chép lại danh mục sản phẩm, mà là cơ hội để cơ sở kinh doanh rà soát toàn bộ hàng hóa, loại bỏ các mặt hàng không còn kinh doanh, chuẩn hóa lại quy cách đóng gói và khớp nối chính xác mã Dược quốc gia nhằm tuân thủ quy định của Bộ Y tế.
+Dành thời gian chuẩn hóa dữ liệu ban đầu giúp giảm rủi ro sai sót tồn kho trong 3 tháng đầu vận hành. Nhập dữ liệu ban đầu không đơn thuần là hành động chép lại danh mục sản phẩm, mà là cơ hội để cơ sở kinh doanh rà soát toàn bộ hàng hóa, loại bỏ các mặt hàng không còn kinh doanh, chuẩn hóa lại quy cách đóng gói và khớp nối chính xác mã Dược quốc gia nhằm tuân thủ quy định của Bộ Y tế.
 
 Một bộ dữ liệu ban đầu sạch và chuẩn xác sẽ mang lại nhiều lợi ích thiết thực:
 - **Tối ưu thời gian bán hàng:** Dược sĩ tìm kiếm sản phẩm nhanh chóng, chính xác theo tên thương mại, hoạt chất hoặc mã vạch.

@@ -46,7 +46,7 @@ Tích hợp với hệ sinh thái phần mềm quản trị nhà thuốc (như n
 
 ## Giá trị thực tiễn đối với vận hành và trải nghiệm khách hàng
 
-Theo kinh nghiệm vận hành thực tế tại các chuỗi bán lẻ y tế, việc áp dụng công nghệ hỗ trợ theo thời gian thực mang lại lợi ích đa chiều cho cả doanh nghiệp, nhân viên và khách hàng:
+Việc áp dụng công nghệ hỗ trợ theo thời gian thực có thể mang lại lợi ích đa chiều cho cả doanh nghiệp, nhân viên và khách hàng:
 
 *   **Chuẩn hóa chất lượng dịch vụ trên toàn hệ sinh thái:** Đối với các chuỗi nhà thuốc có hàng chục hay hàng trăm điểm bán, khoảng cách trình độ giữa dược sĩ kỳ cựu và nhân viên mới tốt nghiệp là thách thức lớn. Copilot đóng vai trò như một bộ khung chuẩn hóa kiến thức, giúp dược sĩ trẻ tự tin đưa ra lời khuyên chính xác và đúng quy chuẩn chuyên môn.
 *   **Tối ưu thời gian phục vụ mỗi lượt khách:** Nhờ cắt giảm các thao tác tra cứu thủ công qua sách vở hay các cổng thông tin rời rạc, thời gian tư vấn cho mỗi đơn hàng được rút ngắn nhưng chiều sâu thông tin lại được nâng cao.

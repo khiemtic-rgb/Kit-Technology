@@ -24,7 +24,7 @@ Nhiều doanh nghiệp hiện nay vẫn dựa vào các phương pháp quản l�
 *   **Chậm trễ trong khâu xử lý đơn hàng:** Nhân viên kho tốn quá nhiều thời gian để tìm kiếm vị trí hàng hóa hoặc đối soát lại số lượng khi có đơn đặt hàng, ảnh hưởng trực tiếp đến trải nghiệm khách hàng và năng suất chung.
 *   **Đứt gãy chuỗi cung ứng cục bộ:** Không chủ động dự báo được điểm đặt hàng lại (Reorder Point) khiến kho bị rơi vào tình trạng đứt hàng (stockout), mất đi cơ hội kinh doanh vào các thời điểm cầu cao điểm.
 
-Theo kinh nghiệm vận hành và triển khai giải pháp công nghệ tại KIT Technology, việc không kiểm soát tốt kho hàng có thể làm gia tăng từ 15% đến 30% chi phí ẩn trong vận hành doanh nghiệp. Do đó, việc tái cấu trúc và chuẩn hóa quy trình quản lý kho là bước đi bắt buộc.
+Không kiểm soát tốt kho hàng có thể làm tăng chi phí ẩn trong vận hành doanh nghiệp. Do đó, việc tái cấu trúc và chuẩn hóa quy trình quản lý kho là bước đi bắt buộc.
 
 ## 2. Các nguyên tắc và phương pháp quản lý kho chuẩn hóa
 
@@ -53,7 +53,7 @@ Trong kỷ nguyên số, các phương pháp quản lý truyền thống dù chu
 
 ### Tự động hóa định danh bằng Mã vạch (Barcode) và QR Code
 
-Việc gắn mã vạch hoặc mã QR cho từng sản phẩm, lô hàng và vị trí kệ kho giúp số hóa toàn bộ thao tác nhập - xuất - kiểm kê. Nhân viên chỉ cần sử dụng thiết bị quét chuyên dụng hoặc điện thoại thông minh để ghi nhận dữ liệu chính xác theo thời gian thực, loại bỏ hoàn toàn sai sót do nhập liệu tay.
+Việc gắn mã vạch hoặc mã QR cho từng sản phẩm, lô hàng và vị trí kệ kho giúp số hóa toàn bộ thao tác nhập - xuất - kiểm kê. Nhân viên chỉ cần sử dụng thiết bị quét chuyên dụng hoặc điện thoại thông minh để ghi nhận dữ liệu theo thời gian thực, giảm sai sót do nhập liệu tay.
 
 ### AI dự báo nhu cầu tồn kho (Demand Forecasting)
 
@@ -75,7 +75,7 @@ Hệ thống quản lý kho hiện đại không chỉ lưu trữ dữ liệu m�
 
 Quản lý kho trong ngành dược phẩm và chuỗi bán lẻ bán lẻ có những đặc thụ khắt khe hơn rất nhiều so với các ngành hàng thông thường. Một sai sót nhỏ trong quản lý hạn dùng hay số lô thuốc không chỉ gây thiệt hại tài chính mà còn ảnh hưởng trực tiếp đến sức khỏe người tiêu dùng và vi phạm quy định pháp lý.
 
-Theo kinh nghiệm triển khai phần mềm quản lý kho nhà thuốc Novixa – giải pháp SaaS thuộc hệ sinh thái KIT Technology, một hệ thống quản lý kho chuyên biệt cho ngành dược cần giải quyết triệt để các bài toán:
+Một hệ thống quản lý kho chuyên biệt cho ngành dược cần giải quyết triệt để các bài toán:
 
 *   **Quản lý đa đơn vị tính linh hoạt:** Một mặt hàng thuốc có thể được nhập theo Thùng, bán theo Hộp, Vỉ hoặc Viên. Hệ thống phải tự động quy đổi chính xác số lượng tồn kho theo từng đơn vị nhỏ nhất.
 *   **Kiểm soát chặt chẽ Số lô (Batch) & Hạn dùng (Expiry Date):** Cho phép truy xuất nguồn gốc chính xác của từng viên thuốc thuộc lô nào, nhập ngày nào, hạn dùng đến khi nào và đã bán cho những ai.

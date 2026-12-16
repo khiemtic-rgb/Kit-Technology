@@ -57,7 +57,7 @@ Tồn kho là tài sản lớn nhất nhưng cũng là rủi ro cao nhất đố
 
 Điểm khác biệt của Novixa so với các phần mềm quản lý nhà thuốc thông thường nằm ở khả năng ứng dụng Trí tuệ nhân tạo (AI) và Học máy (Machine Learning) vào phân tích dữ liệu.
 
-Theo kinh nghiệm vận hành và triển khai thực tế của KIT Technology tại các hệ thống bán lẻ, việc áp dụng phân tích dữ liệu thông minh giúp nhà thuốc giảm đáng kể tỷ lệ thất thoát và nâng cao hiệu quả sử dụng vốn lưu động.
+Phân tích dữ liệu giúp nhà thuốc phát hiện sớm thất thoát và nâng cao hiệu quả sử dụng vốn lưu động.
 
 AI trong phân hệ Báo cáo Novixa hỗ trợ chủ nhà thuốc qua các cơ chế:
 

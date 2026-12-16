@@ -36,4 +36,4 @@ Tại KIT Technology, Node.js đã được áp dụng trong nhiều ứng dụn
 3. **Phân tích dữ liệu**: Sử dụng Node.js để xử lý và phân tích dữ liệu từ các hệ thống khác nhau.
 
 ## Kết luận
-Node.js đã chứng minh là một công cụ mạnh mẽ trong phát triển phần mềm tại KIT Technology. Từ khả năng xử lý đồng thời cho đến sự phát triển nhanh chóng, Node.js đã giúp KIT xây dựng các giải pháp hiệu suất cao cho thị trường dược phẩm tại Việt Nam. Việc áp dụng Node.js không chỉ mang lại lợi ích về mặt hiệu suất mà còn cải thiện quy trình phát triển phần mềm, từ đó tạo ra giá trị lớn cho khách hàng và người dùng cuối.
+Node.js đã chứng minh là một công cụ mạnh mẽ trong phát triển phần mềm tại KIT Technology. Từ khả năng xử lý đồng thời cho đến sự phát triển nhanh chóng, Node.js là một trong các công nghệ KIT dùng để xây dựng giải pháp cho thị trường dược phẩm tại Việt Nam. Việc áp dụng Node.js không chỉ mang lại lợi ích về mặt hiệu suất mà còn cải thiện quy trình phát triển phần mềm, từ đó tạo ra giá trị lớn cho khách hàng và người dùng cuối.
