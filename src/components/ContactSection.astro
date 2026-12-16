@@ -1,6 +1,5 @@
 ---
 import { t, type Locale } from '../i18n';
-import { absoluteUrl } from '../lib/site';
 import { CONSENT_VERSION, privacyPath } from '../lib/consent';
 
 interface Props {
@@ -15,8 +14,6 @@ const co = m.company;
 // The site is static: ?sent=1 and ?demo=1 are read in the browser (script below),
 // never at build time. The HTML default is the normal contact form.
 const pagePath = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
-// absoluteUrl() appends a slash to anything without a file extension, so add the query after it.
-const nextUrl = `${absoluteUrl(pagePath)}?sent=1#contact-form`;
 const privacyHref = privacyPath(locale);
 
 const telLink = c.phoneTel ? `tel:${c.phoneTel.replace(/\s/g, '')}` : '';
@@ -27,6 +24,10 @@ const hasPhone = Boolean(c.phoneTel?.trim());
   <div class="contact-alert" role="status" data-contact-sent hidden>
     <strong>{c.successTitle}</strong>
     <p>{c.successMessage}</p>
+  </div>
+  <div class="contact-alert contact-alert-error" role="alert" data-contact-error hidden>
+    <strong>{c.errorTitle}</strong>
+    <p data-contact-error-text data-rate-text={c.errorRate}>{c.errorMessage}</p>
   </div>
 
   <div class="contact-grid">
@@ -79,17 +80,14 @@ const hasPhone = Boolean(c.phoneTel?.trim());
       <form
         class="contact-form"
         method="POST"
-        action={`https://formsubmit.co/${encodeURIComponent(c.emailAddress)}`}
+        action="/api/lien-he/"
         data-contact-form
       >
-        <input type="hidden" name="_subject" value={c.formSubject} data-demo-value={c.demoFormSubject} />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value={nextUrl} />
+        <input type="hidden" name="page" value={pagePath} />
         <input type="hidden" name="form_type" value="contact" data-demo-value="demo" />
         <input type="hidden" name="consent_version" value={CONSENT_VERSION} />
         <input type="hidden" name="consent_at" value="" data-consent-at />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <label for="name">{c.name} *</label>
         <input id="name" name="name" type="text" required autocomplete="name" />
@@ -146,6 +144,16 @@ const hasPhone = Boolean(c.phoneTel?.trim());
     if (params.get('sent') === '1') {
       var alertEl = scope.querySelector('[data-contact-sent]');
       if (alertEl) alertEl.hidden = false;
+    }
+
+    var err = params.get('error');
+    if (err) {
+      var errEl = scope.querySelector('[data-contact-error]');
+      if (errEl) {
+        errEl.hidden = false;
+        var errText = errEl.querySelector('[data-contact-error-text]');
+        if (err === 'rate' && errText) errText.textContent = errText.getAttribute('data-rate-text');
+      }
     }
 
     var form = scope.querySelector('[data-contact-form]');

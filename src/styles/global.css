@@ -310,6 +310,15 @@ img {
   margin: 0.35rem 0 0;
   color: #065f46;
 }
+
+.contact-alert-error {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.contact-alert-error p {
+  color: #991b1b;
+}
 
 .hub-grid {
   display: grid;

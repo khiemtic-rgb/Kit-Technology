@@ -11,6 +11,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
+  "send_email": [{ "name": "LEAD_EMAIL" }],
   "triggers": {
     "crons": ["0 22 * * *", "0 23 * * *", "0 0 * * *"]
   }

@@ -177,9 +177,12 @@
     "phoneTel": "+84984660399",
     "emailLabel": "Email",
     "emailAddress": "contact@kittech.vn",
-    "formNote": "Thông tin bạn gửi được chuyển qua dịch vụ formsubmit.co tới email contact@kittech.vn của KIT Technology.",
+    "formNote": "Thông tin bạn gửi được lưu trên hạ tầng Cloudflare của website và gửi thông báo tới hộp thư của Ban Giám đốc KIT Technology.",
     "successTitle": "Đã gửi tin nhắn",
     "successMessage": "Cảm ơn bạn! Chúng tôi sẽ phản hồi qua số điện thoại hoặc email bạn cung cấp.",
+    "errorTitle": "Chưa gửi được",
+    "errorMessage": "Hệ thống chưa nhận được yêu cầu. Vui lòng kiểm tra các ô bắt buộc và thử lại, hoặc gọi 0984.660.399.",
+    "errorRate": "Bạn đã gửi nhiều lần trong thời gian ngắn. Vui lòng thử lại sau ít phút hoặc gọi 0984.660.399.",
     "formSubject": "Liên hệ từ kittech.vn",
     "addressLabel": "Địa chỉ",
     "addressLines": [
