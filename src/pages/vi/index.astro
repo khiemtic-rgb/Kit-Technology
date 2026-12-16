@@ -12,7 +12,6 @@ import { formatPublishDate } from '../../lib/publish';
 import { approvedProjects } from '../../lib/projects';
 import { PROCESS_PATH, REQUEST_PATH, SERVICES_PATH, serviceClusters, serviceHref, clusterHref, processSteps } from '../../lib/services';
 import { shownProducts, productGroups, productHref, ON_REQUEST_LABEL, ON_REQUEST_NOTE } from '../../lib/products';
-import { absoluteUrl, SITE_URL } from '../../lib/site';
 import type { SiteImageKey } from '../../lib/site-images';
 import '../../styles/kit.css';
 
@@ -37,38 +36,15 @@ const models = [
   { title: 'Vận hành định kỳ', body: 'Theo dõi, bảo trì, hỗ trợ theo tháng hoặc năm.' },
 ];
 
-const localBusiness = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  '@id': `${SITE_URL}/#localbusiness`,
-  name: 'KIT Technology',
-  legalName: m.company.legalName,
-  taxID: m.company.taxId,
-  url: absoluteUrl('/vi/'),
-  image: absoluteUrl('/images/logo-kit-header.png'),
-  telephone: '+84984660399',
-  email: m.contact.emailAddress,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'KĐT Hồ Xương Rồng, phường Phan Đình Phùng',
-    addressLocality: 'Thái Nguyên',
-    addressRegion: 'Thái Nguyên',
-    addressCountry: 'VN',
-  },
-  geo: { '@type': 'GeoCoordinates', latitude: 21.5831444, longitude: 105.844119 },
-  areaServed: 'VN',
-  parentOrganization: { '@id': `${SITE_URL}/#organization` },
-};
 ---
 
 <BaseLayout
   title="KIT Technology – Dịch vụ công nghệ thông tin tại Thái Nguyên"
   description="Dịch vụ công nghệ thông tin cho cơ quan và doanh nghiệp tại Thái Nguyên: phần mềm, website, hạ tầng mạng, máy chủ, camera, bảo trì và đào tạo. Một đầu mối tiếp nhận, tư vấn và tổ chức triển khai."
-  keywords="công ty công nghệ thông tin Thái Nguyên, dịch vụ CNTT Thái Nguyên, công ty phần mềm Thái Nguyên, thiết kế website Thái Nguyên, KIT Technology"
+  keywords="công ty công nghệ thông tin Thái Nguyên, dịch vụ CNTT Thái Nguyên, KIT Technology"
   locale="vi"
   canonicalPath="/vi/"
 >
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(localBusiness)} />
   <Header slot="header" locale="vi" />
 
   <!-- 1. Hero -->
