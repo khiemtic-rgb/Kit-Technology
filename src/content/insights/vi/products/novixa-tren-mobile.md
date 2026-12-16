@@ -17,7 +17,7 @@ targetWords: 1200
 
 Trong bối cảnh ngành bán lẻ dược phẩm tại Việt Nam đang phát triển nhanh chóng, việc quản lý nhà thuốc không còn giới hạn ở bàn thu ngân hay máy tính cố định. Các chủ nhà thuốc và chuỗi nhà thuốc hiện đại đòi hỏi khả năng truy cập dữ liệu liên tục để đưa ra quyết định kinh doanh kịp thời. Phiên bản mobile của giải pháp SaaS Novixa ra đời nhằm giải quyết nhu cầu linh hoạt này, đưa toàn bộ quy trình vận hành nhà thuốc vào trong tầm tay người quản lý.
 
-Theo kinh nghiệm vận hành thực tế tại nhiều cơ sở bán lẻ dược phẩm, việc không nắm bắt kịp thời biến động tồn kho hoặc doanh thu trong ngày có thể dẫn đến tình trạng đứt gãy nguồn cung thuốc hoặc thất thoát tài chính. Việc đưa các tính năng quản lý cốt lõi lên nền tảng di động giúp thu hẹp khoảng cách giữa người quản lý và hoạt động thực tế tại điểm bán.
+Việc không nắm bắt kịp thời biến động tồn kho hoặc doanh thu trong ngày có thể dẫn đến tình trạng đứt gãy nguồn cung thuốc hoặc thất thoát tài chính. Việc đưa các tính năng quản lý cốt lõi lên nền tảng di động giúp thu hẹp khoảng cách giữa người quản lý và hoạt động thực tế tại điểm bán.
 
 ## Các tính năng cốt lõi của Novixa trên phiên bản Mobile
 

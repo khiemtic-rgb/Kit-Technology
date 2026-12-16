@@ -36,7 +36,7 @@ Trong một tổ chức AI-First, mọi quyết định từ cấp quản trị 
 | **Trải nghiệm người dùng** | Người dùng chủ động thao tác thủ công, AI chỉ hỗ trợ ở một vài bước nhỏ (như gợi ý tìm kiếm). | Hệ thống chủ động dự đoán nhu cầu, tự động cá nhân hóa giao diện và luồng công việc cho từng người dùng. |
 | **Khả năng mở rộng** | Giới hạn bởi năng lực lập trình và bảo trì mã nguồn thủ công khi hệ thống phình to. | Hệ thống càng vận hành lâu, càng tích lũy nhiều dữ liệu thì hiệu suất và độ chính xác của AI càng cao. |
 
-Theo kinh nghiệm vận hành và phát triển giải pháp của KIT Technology, các doanh nghiệp đi theo hướng AI-Added thường gặp khó khăn trong việc tối ưu hóa hiệu năng dài hạn vì cấu trúc dữ liệu ban đầu không được thiết kế tối ưu cho việc huấn luyện mô hình máy học. Ngược lại, mô hình AI-First giải quyết triệt để bài toán này ngay từ khâu thiết kế cơ sở dữ liệu.
+Các doanh nghiệp đi theo hướng AI-Added có thể gặp khó khăn trong việc tối ưu hóa hiệu năng dài hạn vì cấu trúc dữ liệu ban đầu không được thiết kế tối ưu cho việc huấn luyện mô hình máy học. Ngược lại, mô hình AI-First giải quyết triệt để bài toán này ngay từ khâu thiết kế cơ sở dữ liệu.
 
 ---
 

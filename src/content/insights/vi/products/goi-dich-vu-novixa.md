@@ -79,9 +79,9 @@ Dưới đây là bảng tổng hợp các tính năng nổi bật giữa các g
 
 Việc lựa chọn đúng gói dịch vụ phù hợp không chỉ giúp nhà thuốc tiết kiệm ngân sách vận hành mà còn mang lại nhiều giá trị thiết thực:
 
-* **Giảm thiểu rủi ro hết hạn thuốc:** Theo kinh nghiệm vận hành thực tế tại nhiều nhà thuốc đối tác, việc áp dụng cơ chế cảnh báo FEFO và gợi ý nhập hàng bằng AI của Novixa giúp giảm tới 30-50% lượng hàng hóa bị lãng phí do cận đát.
+* **Giảm thiểu rủi ro hết hạn thuốc:** Cơ chế cảnh báo FEFO và gợi ý nhập hàng của Novixa giúp hạn chế hàng hóa bị lãng phí do cận date.
 * **Tiết kiệm thời gian bán hàng:** Giao diện tra cứu thông tin thuốc thông minh, hỗ trợ quét mã vạch và gợi ý liều dùng chuẩn giúp dược sĩ rút ngắn thời gian xử lý mỗi đơn hàng xuống dưới 1 phút.
-* **Đảm bảo tuân thủ pháp lý 100%:** Dữ liệu bán đơn thuốc được đồng bộ tự động lên hệ thống của Cục Quản lý Dược, loại bỏ hoàn toàn mối lo về việc sót dữ liệu khi cơ quan chức năng kiểm tra GPP định kỳ.
+* **Hỗ trợ tuân thủ pháp lý:** Dữ liệu bán đơn thuốc được đồng bộ tự động lên hệ thống của Cục Quản lý Dược, giảm mối lo về việc sót dữ liệu khi cơ quan chức năng kiểm tra GPP định kỳ.
 * **Nâng cao trải nghiệm người bệnh:** Tính năng lưu trữ tiền sử dùng thuốc và nhắc lịch tự động giúp nhà thuốc xây dựng mối quan hệ tin cậy, bền vững với bệnh nhân.
 
 ## Quy trình triển khai và cam kết đồng hành từ KIT Technology

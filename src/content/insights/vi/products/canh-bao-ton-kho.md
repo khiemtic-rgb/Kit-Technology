@@ -23,7 +23,7 @@ Tại nhiều nhà thuốc vừa và nhỏ tại Việt Nam, chủ nhà thuốc 
 * **Thất thoát do thuốc hết hạn (Expired Stock):** Thuốc cận đát hoặc hết hạn phải hủy bỏ là khoản chi phí chìm rất lớn. Việc thiếu công cụ theo dõi quy tắc FEFO (First Expired, First Out - Hàng hết hạn trước xuất trước) khiến hàng mới nhập lại được bán trước, trong khi hàng cũ nằm sâu trong kệ và hết hạn âm thầm.
 * **Tồn đọng vốn lưu động (Overstocking):** Nhập quá nhiều mặt hàng bán chậm do ước tính cảm tính dẫn đến việc chôn vốn. Dòng tiền bị kẹt trong kho khiến nhà thuốc mất khả năng linh hoạt tài chính khi cần nhập các mặt hàng mới tiềm năng.
 
-Theo kinh nghiệm vận hành thực tế tại nhiều chuỗi và nhà thuốc độc lập, việc không kiểm soát tốt tồn kho có thể làm giảm từ 10% đến 15% biên lợi nhuận ròng hàng năm của doanh nghiệp dược phẩm.
+Không kiểm soát tốt tồn kho có thể làm giảm biên lợi nhuận ròng hàng năm của doanh nghiệp dược phẩm.
 
 ## Cơ chế hoạt động của tính năng cảnh báo tồn kho thông minh
 
@@ -47,7 +47,7 @@ Tại KIT Technology, chúng tôi tin rằng công nghệ AI không chỉ dừng
 
 * **Dự báo nhu cầu theo mùa và xu hướng bệnh học:** AI phân tích lịch sử bán hàng theo từng thời điểm trong năm (ví dụ: mùa cúm, mùa sốt xuất huyết) kết hợp với dữ liệu bán hàng thời gian thực để gợi ý điều chỉnh ngưỡng cảnh báo tồn kho linh hoạt chứ không cố định một con số tĩnh.
 * **Gợi ý đơn đặt hàng tự động (Auto-Reorder Suggestion):** Thay vì chỉ cảnh báo "Sắp hết hàng", hệ thống AI chủ động tạo sẵn dự thảo đơn đặt hàng với số lượng tối ưu, gợi ý nhà cung cấp có giá và thời gian giao hàng tốt nhất, giúp dược sĩ tiết kiệm tối đa thời gian thao tác.
-* **Tự động hóa phân bổ theo quy tắc FEFO:** Khi xuất bán tại điểm bán hàng (POS), hệ thống tự động gợi ý dược sĩ lấy đúng lô thuốc có hạn sử dụng gần nhất, triệt tiêu hoàn toàn rủi ro sót hàng cũ trong kho.
+* **Tự động hóa phân bổ theo quy tắc FEFO:** Khi xuất bán tại điểm bán hàng (POS), hệ thống tự động gợi ý dược sĩ lấy đúng lô thuốc có hạn sử dụng gần nhất, giúp giảm rủi ro sót hàng cũ trong kho.
 
 ## Giải pháp Novixa: Kiểm soát tồn kho toàn diện cho nhà thuốc Việt
 
@@ -59,7 +59,7 @@ Tính năng cảnh báo tồn kho trên Novixa được thiết kế tối ưu c
 * **Thông báo đa kênh:** Cảnh báo không chỉ hiển thị trên màn hình máy tính bán hàng mà còn gửi thông báo trực tiếp qua ứng dụng di động cho chủ nhà thuốc, đảm bảo quản lý từ xa mọi lúc mọi nơi.
 * **Đồng bộ dữ liệu thời gian thực (Real-time Cloud Sync):** Mọi giao dịch bán lẻ, nhập kho hay kiểm kê đều cập nhật ngay lập tức lên hệ thống cloud, loại bỏ độ trễ dữ liệu giữa các ca làm việc hoặc giữa các chi nhánh trong chuỗi nhà thuốc.
 
-Theo kinh nghiệm vận hành thực tế từ các nhà thuốc áp dụng Novixa, việc tự động hóa cảnh báo tồn kho giúp giảm hơn 70% thời gian kiểm kho thủ công hàng tháng, đồng thời giảm tỷ lệ hàng hủy do hết hạn xuống mức dưới 0.5% tổng giá trị kho.
+Tự động hóa cảnh báo tồn kho giúp giảm thời gian kiểm kho thủ công, đồng thời giúp hạn chế hàng phải hủy do hết hạn.
 
 ## Hướng dẫn 4 bước thiết lập hệ thống cảnh báo tồn kho hiệu quả
 

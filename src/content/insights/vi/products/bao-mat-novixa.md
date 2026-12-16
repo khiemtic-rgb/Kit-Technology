@@ -44,25 +44,25 @@ Trong môi trường nhà thuốc, không phải nhân viên nào cũng cần tr
 Cơ chế này giúp hạn chế tối đa nguy cơ rò rỉ dữ liệu xuất phát từ nội bộ hoặc do sự cố nhầm lẫn trong quá trình thao tác của nhân viên.
 
 ### 3. Xác thực an toàn và Nhật ký hệ thống (Audit Trail)
-Novixa tích hợp công nghệ xác thực hai yếu tố (2FA) cho các tài khoản quản trị, đảm bảo rằng ngay cả khi lộ mật khẩu, tài khoản vẫn không bị chiếm đoạt. Đồng thời, mọi thao tác quan trọng trên hệ thống – như thay đổi giá, xuất nhập kho, sửa xóa đơn hàng hay xuất dữ liệu khách hàng – đều được ghi lại trong **Audit Log (Nhật ký hệ thống)** không thể sửa đổi. Theo kinh nghiệm vận hành các hệ thống phần mềm doanh nghiệp, nhật ký chi tiết là công cụ đắc lực nhất giúp chủ nhà thuốc truy vết và xử lý nhanh chóng các bất thường phát sinh.
+Novixa tích hợp công nghệ xác thực hai yếu tố (2FA) cho các tài khoản quản trị, đảm bảo rằng ngay cả khi lộ mật khẩu, tài khoản vẫn không bị chiếm đoạt. Đồng thời, mọi thao tác quan trọng trên hệ thống – như thay đổi giá, xuất nhập kho, sửa xóa đơn hàng hay xuất dữ liệu khách hàng – đều được ghi lại trong **Audit Log (Nhật ký hệ thống)** không thể sửa đổi. Nhật ký chi tiết là công cụ đắc lực giúp chủ nhà thuốc truy vết và xử lý nhanh chóng các bất thường phát sinh.
 
 ## Hạ tầng điện toán đám mây và cơ chế dự phòng dữ liệu
 
 Sự ổn định và khả năng phục hồi dữ liệu là hai yếu tố then chốt xác định chất lượng của một giải pháp SaaS dành cho bán lẻ y tế.
 
 ### Cách ly dữ liệu người dùng (Multi-tenancy Isolation)
-Novixa vận hành trên mô hình SaaS đa người dùng (Multi-tenant) nhưng áp dụng cơ chế cách ly dữ liệu nghiêm ngặt. Dữ liệu của từng nhà thuốc hoặc chuỗi nhà thuốc được phân tách logic rõ ràng bằng các không gian lưu trữ và khóa mã hóa riêng biệt. Một nhà thuốc tuyệt đối không thể truy cập hoặc nhìn thấy dữ liệu của nhà thuốc khác trên cùng hệ thống.
+Novixa vận hành trên mô hình SaaS đa người dùng (Multi-tenant) nhưng áp dụng cơ chế cách ly dữ liệu nghiêm ngặt. Dữ liệu của từng nhà thuốc hoặc chuỗi nhà thuốc được phân tách logic rõ ràng bằng các không gian lưu trữ và khóa mã hóa riêng biệt. Mỗi nhà thuốc chỉ truy cập được dữ liệu của mình trên cùng hệ thống.
 
 ### Sao lưu tự động và Đảm bảo tính liên tục kinh doanh (Disaster Recovery)
 Sự cố phần cứng hay thiên tai là điều không thể lường trước. Để đảm bảo kinh doanh của nhà thuốc không bị gián đoạn, Novixa triển khai:
 *   **Sao lưu dữ liệu tự động (Automated Backups):** Dữ liệu giao dịch được sao lưu liên tục theo thời gian thực (Real-time replication) và sao lưu định kỳ hàng ngày tới các trung tâm dữ liệu độc lập về mặt địa lý.
 *   **Mục tiêu khôi phục tối ưu (RPO & RTO):** Hệ thống được thiết kế để đưa chỉ số RPO (thời gian dữ liệu bị mất tối đa khi có sự cố) và RTO (thời gian khôi phục hệ thống) về mức tối thiểu, giúp nhà thuốc hoạt động trở lại trong thời gian ngắn nhất mà không mất mát dữ liệu giao dịch quan trọng.
 
-Theo kinh nghiệm vận hành hệ thống đám mây của KIT Technology, việc đặt hạ tầng tại các trung tâm dữ liệu đạt chuẩn Tier III quốc tế giúp duy trì chỉ số cam kết chất lượng dịch vụ (SLA) về độ sẵn sàng của hệ thống đạt mức 99.9%.
+Hạ tầng đám mây được chọn theo tiêu chí ổn định và sẵn sàng cao.
 
 ## Tuân thủ quy định pháp lý và tiêu chuẩn dữ liệu y tế
 
-Bảo mật không chỉ là câu chuyện kỹ thuật, mà còn là cam kết pháp lý. KIT Technology phát triển Novixa nhằm giúp các nhà thuốc hoàn toàn yên tâm về mặt tuân thủ:
+Bảo mật không chỉ là câu chuyện kỹ thuật, mà còn là cam kết pháp lý. KIT Technology phát triển Novixa nhằm hỗ trợ các nhà thuốc trong việc tuân thủ:
 
 *   **Tuân thủ Nghị định 13/2023/NĐ-CP:** Novixa hỗ trợ nhà thuốc thu thập, xử lý và lưu trữ dữ liệu người mua thuốc đúng quy trình pháp luật. Các tính năng như xin chấp thuận xử lý dữ liệu, quyền xóa dữ liệu cá nhân hay quyền xuất dữ liệu của khách hàng đều được tích hợp sẵn trong quy trình nghiệp vụ.
 *   **Kết nối an toàn với Cơ sở dữ liệu Dược quốc gia:** Việc liên thông dữ liệu đơn thuốc quốc gia là bắt buộc đối với nhà thuốc GPP. Novixa sử dụng kênh kết nối mã hóa an toàn do Bộ Y tế quy định, đảm bảo dữ liệu gửi đi chính xác, không bị can thiệp hay giả mạo trên đường truyền.

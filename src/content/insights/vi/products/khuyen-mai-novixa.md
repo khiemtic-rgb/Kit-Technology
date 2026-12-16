@@ -64,11 +64,11 @@ Sau khi lưu cấu hình, chương trình sẽ tự động đồng bộ xuống
 
 Điểm khác biệt của Novixa chính là phương châm thiết kế AI-first, lấy dữ liệu làm trung tâm để hỗ trợ ra quyết định kinh doanh.
 
-* **Cảnh báo biên lợi nhuận an toàn:** Theo kinh nghiệm vận hành nhà thuốc, việc giảm giá sâu mà không tính đến giá vốn nhập vào rất dễ dẫn đến bán hàng chịu lỗ. Novixa tự động tính toán biên lợi nhuận dự kiến ngay khi bạn đang thiết lập chương trình. Nếu mức chiết khấu đụng vào ngưỡng chi phí vận hành an toàn, hệ thống sẽ đưa ra cảnh báo cho người quản lý.
+* **Cảnh báo biên lợi nhuận an toàn:** Việc giảm giá sâu mà không tính đến giá vốn nhập vào rất dễ dẫn đến bán hàng chịu lỗ. Novixa tự động tính toán biên lợi nhuận dự kiến ngay khi bạn đang thiết lập chương trình. Nếu mức chiết khấu đụng vào ngưỡng chi phí vận hành an toàn, hệ thống sẽ đưa ra cảnh báo cho người quản lý.
 * **Báo cáo hiệu quả chiến dịch theo thời gian thực:** Hệ thống cung cấp biểu đồ trực quan về doanh thu sinh ra từ chương trình khuyến mại, số lượng quà tặng đã xuất, giá trị chiết khấu đã cấp và tỷ lệ quay lại của khách hàng tham gia chương trình.
 * **Dự báo nhu cầu hàng hóa:** Dựa trên dữ liệu bán hàng lịch sử và kịch bản khuyến mại sắp diễn ra, thuật toán phân tích của Novixa gợi ý lượng hàng cần chuẩn bị, tránh tình trạng đứt gãy hàng hóa mid-campaign (giữa chiến dịch) hoặc tồn kho quá mức sau khi chương trình kết thúc.
 
-## Kinh nghiệm thực tế giúp nhà thuốc tối ưu chiến dịch khuyến mại
+## Lưu ý giúp nhà thuốc tối ưu chiến dịch khuyến mại
 
 Để các chương trình khuyến mại mang lại hiệu quả cao nhất mà vẫn tuân thủ đúng quy định pháp luật ngành dược, các chủ nhà thuốc nên lưu ý một số điểm sau:
 

@@ -23,7 +23,7 @@ Lộ trình phát triển sản phẩm của Novixa được chia thành ba giai
 
 ## 2. Giai đoạn nền tảng: Chuẩn hóa vận hành và tuân thủ GPP
 
-Mục tiêu tiên quyết của Novixa là giúp các nhà thuốc xử lý triệt để các nghiệp vụ phức tạp hàng ngày một cách chính xác, nhanh chóng và tuân thủ tuyệt đối quy định pháp lý.
+Mục tiêu tiên quyết của Novixa là giúp các nhà thuốc xử lý các nghiệp vụ phức tạp hàng ngày chính xác, nhanh chóng và đúng quy định pháp lý.
 
 Các tính năng trọng tâm bao gồm:
 
@@ -32,7 +32,7 @@ Các tính năng trọng tâm bao gồm:
 * **Điểm bán hàng (POS) tối ưu cho dược phẩm:** Giao diện bán hàng thông minh, hỗ trợ tra cứu tương tác thuốc, hoạt chất, quy cách đóng gói linh hoạt (vỉ, viên, hộp, liều điều trị).
 * **Báo cáo doanh thu và công nợ minh bạch:** Cung cấp hệ thống báo cáo tài chính, tồn kho thời gian thực, hỗ trợ phân quyền chi tiết cho nhân viên và quản lý.
 
-Theo kinh nghiệm vận hành tại nhiều nhà thuốc thực tế, việc số hóa chuẩn ngay từ giai đoạn nền tảng giúp giảm thiểu đáng kể thời gian kiểm kho định kỳ và loại bỏ nguy cơ bị phạt hành chính do sai lệch dữ liệu liên thông.
+Số hóa chuẩn ngay từ giai đoạn nền tảng giúp giảm thời gian kiểm kho định kỳ và hạn chế nguy cơ bị phạt hành chính do sai lệch dữ liệu liên thông.
 
 ## 3. Giai đoạn thông minh: Tích hợp AI và tự động hóa quy trình
 

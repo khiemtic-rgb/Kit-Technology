@@ -17,7 +17,7 @@ targetWords: 1500
 
 Mở rộng quy mô từ một nhà thuốc truyền thống sang chuỗi nhiều điểm bán là bước chuyển mình quan trọng của các chủ nhà thuốc và doanh nghiệp bán lẻ dược phẩm. Tuy nhiên, việc gia tăng số lượng chi nhánh cũng đồng nghĩa với độ phức tạp vận hành tăng theo bội số.
 
-Theo kinh nghiệm vận hành thực tế tại nhiều chuỗi dược phẩm tại Việt Nam, các nhà quản lý thường đối mặt với những nhóm thách thức chính sau:
+Các nhà quản lý chuỗi dược phẩm thường đối mặt với những nhóm thách thức chính sau:
 
 * **Thất thoát và lệch kho giữa các chi nhánh:** Quản lý hàng nghìn danh mục thuốc cùng thực phẩm chức năng, mỹ phẩm tại nhiều điểm bán đòi hỏi sự chính xác tuyệt đối. Việc không đồng bộ dữ liệu thời gian thực dễ dẫn đến tình trạng chi nhánh này thiếu hàng nhưng chi nhánh khác lại dư thừa, gây lãng phí vốn lưu động.
 * **Rủi ro hết hạn sử dụng (EXP) và quản lý lô (LOT):** Dược phẩm là ngành hàng đặc thù yêu cầu nghiêm ngặt về quản lý lô sản xuất và hạn dùng. Nếu không áp dụng nguyên tắc FIFO (First In, First Out) hoặc FEFO (First Expired, First Out) hiệu quả, nguy cơ hủy thuốc do hết hạn gây tổn thất tài chính đáng kể.
@@ -52,7 +52,7 @@ Một chuỗi nhà thuốc cần cơ chế phân quyền chi tiết theo vai tr�
 Trong kỷ nguyên số, việc tích hợp Trí tuệ nhân tạo (AI) vào các giải pháp quản lý bán lẻ dược phẩm không còn là xu hướng tương lai mà đã trở thành công cụ cạnh tranh thiết thực.
 
 * **Dự báo nhu cầu hàng hóa (Demand Forecasting):** Thuật toán AI phân tích lịch sử bán hàng, yếu tố mùa vụ, biến động dịch bệnh theo khu vực địa lý để đưa ra gợi ý số lượng đặt hàng tối ưu cho từng chi nhánh, tránh nguy cơ đứt gãy nguồn cung.
-* **Trợ lý AI hỗ trợ Dược sĩ:** AI có khả năng quét đơn thuốc, nhận diện nhanh danh mục, cảnh báo tương tác thuốc nguy hiểm hoặc gợi ý các sản phẩm bổ trợ phù hợp. Theo kinh nghiệm vận hành, ứng dụng trợ lý AI giúp giảm đến 40% thời gian xử lý một đơn hàng phức tạp tại điểm bán.
+* **Trợ lý AI hỗ trợ Dược sĩ:** AI có khả năng quét đơn thuốc, nhận diện nhanh danh mục, cảnh báo tương tác thuốc nguy hiểm hoặc gợi ý các sản phẩm bổ trợ phù hợp. Trợ lý AI có thể giúp rút ngắn thời gian xử lý một đơn hàng phức tạp tại điểm bán.
 * **Phân tích hành vi và cá nhân hóa chăm sóc khách hàng:** AI hỗ trợ phân nhóm khách hàng tự động dựa trên lịch sử mua hàng, từ đó nhắc nhở lịch tái đơn thuốc mãn tính (tiểu đường, huyết áp...) qua SMS hoặc Zalo OA.
 
 ---
@@ -64,7 +64,7 @@ Hiểu rõ những khó khăn đặc thù của thị trường bán lẻ dượ
 ### Các tính năng nổi bật của Novixa dành cho mô hình chuỗi:
 
 * **Bảng điều khiển trung tâm (Centralized Dashboard):** Cung cấp bức tranh toàn cảnh về doanh thu, lợi nhuận ròng, giá trị tồn kho và hiệu suất làm việc của từng chi nhánh theo thời gian thực.
-* **Liên thông Dược Quốc gia tự động:** Tích hợp sẵn cổng kết nối chính thức, tự động hóa 100% quy trình báo cáo dữ liệu theo chuẩn Bộ Y tế.
+* **Liên thông Dược Quốc gia tự động:** Tích hợp sẵn cổng kết nối chính thức, tự động hóa quy trình báo cáo dữ liệu theo chuẩn Bộ Y tế.
 * **Tối ưu luân chuyển tồn kho thông minh:** Hệ thống chủ động phân tích tốc độ bán (Sales Velocity) tại từng điểm bán để đưa ra khuyến nghị chuyển hàng từ kho dư thừa sang kho thiếu hụt trước khi tiến hành đặt hàng mới từ nhà cung cấp.
 * **Hệ sinh thái kết nối đa kênh:** Dễ dàng tích hợp với các hóa đơn điện tử, phần mềm kế toán và các cổng thanh toán phổ biến hiện nay.
 * **Giao diện tối ưu cho người dùng:** Thiết kế thân thiện, dễ sử dụng giúp dược sĩ làm quen và vận hành thành thạo chỉ sau một thời gian ngắn đào tạo.

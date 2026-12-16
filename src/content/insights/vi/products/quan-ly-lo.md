@@ -19,9 +19,9 @@ Trong ngành bán lẻ dược phẩm, thuốc không phải là mặt hàng ti�
 
 Một nhà thuốc vận hành chuyên nghiệp bắt buộc phải nắm rõ chính xác từng hộp thuốc trên kệ thuộc lô sản xuất nào, do ai sản xuất, hạn dùng đến ngày nào và vị trí lưu trữ ở đâu. Điều này mang lại ba giá trị chiến lược:
 
-*   **Đảm bảo an toàn người dùng:** Tránh tuyệt đối việc bán thuốc quá hạn hoặc thuốc nằm trong danh mục bị Cục Quản lý Dược thông báo thu hồi.
+*   **Đảm bảo an toàn người dùng:** Tránh bán nhầm thuốc quá hạn hoặc thuốc nằm trong danh mục bị Cục Quản lý Dược thông báo thu hồi.
 *   **Tuân thủ tiêu chuẩn GPP (Thực hành tốt nhà thuốc):** Đảm bảo tính truy xuất nguồn gốc (Traceability) khi có thanh tra hoặc sự cố y tế liên quan đến chất lượng thuốc.
-*   **Tối ưu hóa dòng tiền và lợi nhuận:** Theo kinh nghiệm vận hành thực tế tại các chuỗi nhà thuốc, chi phí thất thoát do thuốc hết hạn hư hỏng có thể chiếm từ 2% đến 5% tổng doanh thu hàng tháng nếu không có cơ chế kiểm soát lô hạn hiệu quả.
+*   **Tối ưu hóa dòng tiền và lợi nhuận:** Chi phí thất thoát do thuốc hết hạn, hư hỏng có thể đáng kể nếu không có cơ chế kiểm soát lô hạn hiệu quả.
 
 ## Những rủi ro nghiêm trọng khi quản lý lô thuốc bằng phương pháp thủ công
 
@@ -70,7 +70,7 @@ Thiết lập danh mục kiểm tra định kỳ (hàng tuần hoặc hàng thá
 Nhận diện được tầm quan trọng của việc quản lý lô hạn trong ngành Dược, **KIT Technology** đã phát triển **Novixa** – giải pháp SaaS quản lý nhà thuốc toàn diện ứng dụng công nghệ AI tiên tiến, giúp tự động hóa toàn bộ quy trình kiểm soát lô thuốc một cách chuẩn xác.
 
 ### 1. Tự động hóa nhập liệu hóa đơn bằng AI (OCR)
-Thay vì phải gõ tay từng dòng tên thuốc, số lô, ngày sản xuất, hạn sử dụng từ hóa đơn GTGT hoặc phiếu giao hàng của nhà cung cấp, Novixa tích hợp công nghệ AI OCR (Nhận dạng ký tự quang học). Dược sĩ chỉ cần chụp ảnh hoặc tải lên hóa đơn điện tử, hệ thống Novixa sẽ tự động bóc tách chính xác 100% dữ liệu số lô và hạn dùng, rút ngắn 80% thời gian nhập kho.
+Thay vì phải gõ tay từng dòng tên thuốc, số lô, ngày sản xuất, hạn sử dụng từ hóa đơn GTGT hoặc phiếu giao hàng của nhà cung cấp, Novixa tích hợp công nghệ AI OCR (Nhận dạng ký tự quang học). Dược sĩ chỉ cần chụp ảnh hoặc tải lên hóa đơn điện tử, hệ thống Novixa sẽ tự động bóc tách dữ liệu số lô và hạn dùng để dược sĩ kiểm tra lại, giúp rút ngắn thời gian nhập kho.
 
 ### 2. Gợi ý xuất hàng thông minh theo thuật toán FEFO
 Khi dược sĩ gõ tên thuốc tại màn hình bán hàng (POS), Novixa sẽ tự động ưu tiên chọn lô thuốc có hạn sử dụng ngắn nhất để trừ tồn kho. Nếu dược sĩ chọn lấy lô khác, hệ thống sẽ đưa ra cảnh báo để nhân viên cân nhắc, đảm bảo nguyên tắc FEFO luôn được thực thi triệt để.

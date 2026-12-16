@@ -19,7 +19,7 @@ Trong nhiều thập kỷ, tương tác giữa người tiêu dùng, nhân viên
 
 Trong bối cảnh ngành bán lẻ chịu áp lực liên tục về tối ưu chi phí vận hành và nâng cao trải nghiệm khách hàng, AI giọng nói không chỉ dừng lại ở các loa thông minh gia đình mà đã tiến sâu vào toàn bộ chuỗi giá trị bán lẻ. Từ khâu tư vấn tại quầy, tìm kiếm sản phẩm trên ứng dụng thương mại điện tử, đến điều phối hàng hóa trong kho bãi, giọng nói đang trở thành phương thức giao tiếp trực quan và tốc độ nhất.
 
-Theo quan sát từ các dự án triển khai thực tế, việc loại bỏ thao tác nhập liệu thủ công giúp nhân sự tiết kiệm thời gian đáng kể trong mỗi phiên giao dịch, đồng thời giảm thiểu sai sót do thao tác cơ học khi thao tác trên các giao diện phức tạp.
+Việc loại bỏ thao tác nhập liệu thủ công giúp nhân sự tiết kiệm thời gian đáng kể trong mỗi phiên giao dịch, đồng thời giảm thiểu sai sót do thao tác cơ học khi thao tác trên các giao diện phức tạp.
 
 ## Các trường hợp ứng dụng thực tế của AI giọng nói trong bán lẻ
 

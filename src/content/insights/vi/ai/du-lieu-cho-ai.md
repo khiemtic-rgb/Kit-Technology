@@ -55,7 +55,7 @@ Trong các kiến trúc AI hiện đại hỗ trợ mô hình ngôn ngữ lớn,
 
 ## Thách thức dữ liệu thực tế tại doanh nghiệp Việt Nam
 
-Theo kinh nghiệm vận hành và triển khai các giải pháp phần mềm thông minh tại thị trường Việt Nam, các doanh nghiệp thường đối mặt với một số rào cản kỹ thuật đặc thù:
+Khi triển khai AI tại Việt Nam, doanh nghiệp thường đối mặt với một số rào cản kỹ thuật đặc thù:
 
 *   **Hiện tượng Silo dữ liệu:** Dữ liệu bị cô lập giữa các phòng ban hoặc giữa các phần mềm độc lập, không có cơ chế đồng bộ hoặc API kết nối, dẫn đến tình trạng thông tin bị phân mảnh và xung đột dữ liệu.
 *   **Dữ liệu phi cấu trúc chiếm tỷ trọng lớn:** Hóa đơn viết tay, ảnh chụp chứng từ, các đoạn trao đổi qua ứng dụng nhắn tin thường thiếu chuẩn hóa, đòi hỏi chi phí lớn để bóc tách và số hóa chính xác.

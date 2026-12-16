@@ -23,7 +23,7 @@ KIT Technology áp dụng DevOps xuyên suốt: từ commit code đến bài vi�
 
 Phần mềm cài tại khách hàng có thể release vài lần một năm. SaaS phải:
 
-- **Deploy liên tục** — sửa lỗi và tính năng mới đến tay hàng trăm nhà thuốc mà không downtime dài.
+- **Deploy liên tục** — sửa lỗi và tính năng mới đến tay các nhà thuốc mà không downtime dài.
 - **Scale theo tải** — giờ cao điểm bán thuốc, nhiều chi nhánh đồng thời truy cập.
 - **Quan sát 24/7** — phát hiện lỗi trước khi khách hàng gọi hotline.
 - **Rollback nhanh** — khi release có vấn đề, quay lại phiên bản ổn định trong phút.

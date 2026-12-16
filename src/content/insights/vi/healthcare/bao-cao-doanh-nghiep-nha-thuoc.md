@@ -21,7 +21,7 @@ Trong bối cảnh thị trường bán lẻ dược phẩm tại Việt Nam đa
 
 ## Các Loại Báo Cáo Sống Còn Đối Với Doanh Nghiệp Nhà Thuốc
 
-Một hệ thống vận hành nhà thuốc tiêu chuẩn cần được giám sát chặt chẽ qua nhiều khía cạnh khác nhau. Theo kinh nghiệm vận hành từ các chuyên gia y tế và bán lẻ, dưới đây là những nhóm báo cáo cốt lõi mà mọi chủ nhà thuốc cần theo dõi hàng ngày, hàng tuần và hàng tháng:
+Một hệ thống vận hành nhà thuốc tiêu chuẩn cần được giám sát chặt chẽ qua nhiều khía cạnh khác nhau. Dưới đây là những nhóm báo cáo cốt lõi mà mọi chủ nhà thuốc cần theo dõi hàng ngày, hàng tuần và hàng tháng:
 
 ### 1. Báo cáo doanh thu, lợi nhuận và dòng tiền
 Đây là nhóm báo cáo cơ bản nhưng quan trọng nhất để đánh giá sức khỏe tài chính của nhà thuốc.

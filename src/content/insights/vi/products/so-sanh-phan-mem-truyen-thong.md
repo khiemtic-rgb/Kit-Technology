@@ -26,8 +26,8 @@ Bài viết này sẽ phân tích và so sánh chi tiết giữa phần mềm qu
 Để có cái nhìn khách quan, chúng ta hãy cùng phân tích các tiêu chí vận hành cốt lõi tại một nhà thuốc bán lẻ:
 
 ### 1. Nhập liệu và Quản lý Kho hàng
-*   **Phần mềm truyền thống:** Dược sĩ phải gõ tay thủ công từng tên thuốc, số lô, hạn sử dụng, đơn giá và nhà cung cấp. Theo kinh nghiệm vận hành tại nhiều nhà thuốc, quy trình này tiêu tốn từ 2–4 giờ mỗi khi nhập đơn hàng mới, đồng thời tiềm ẩn rủi ro sai lệch thông tin rất cao do lỗi đánh máy.
-*   **Giải pháp AI Novixa:** Sử dụng công nghệ nhận diện hình ảnh và xử lý ngôn ngữ tự động (OCR/AI). Dược sĩ chỉ cần quét hóa đơn hoặc chụp ảnh chứng từ, hệ thống sẽ tự động bóc tách thông tin, khớp nối danh mục và đưa vào kho chỉ trong vài giây. Điều này giúp giảm tới 80% thời gian nhập liệu thủ công.
+*   **Phần mềm truyền thống:** Dược sĩ phải gõ tay thủ công từng tên thuốc, số lô, hạn sử dụng, đơn giá và nhà cung cấp. Quy trình này tốn nhiều thời gian mỗi khi nhập đơn hàng mới, đồng thời tiềm ẩn rủi ro sai lệch thông tin rất cao do lỗi đánh máy.
+*   **Giải pháp AI Novixa:** Sử dụng công nghệ nhận diện hình ảnh và xử lý ngôn ngữ tự động (OCR/AI). Dược sĩ chỉ cần quét hóa đơn hoặc chụp ảnh chứng từ, hệ thống sẽ tự động bóc tách thông tin, khớp nối danh mục và đưa vào kho chỉ trong vài giây. Điều này giúp giảm thời gian nhập liệu thủ công.
 
 ### 2. Bán hàng, Tư vấn và Tra cứu Đơn thuốc
 *   **Phần mềm truyền thống:** Chỉ hoạt động như một máy tính tiền đơn thuần. Khi khách hàng mang đơn thuốc phức tạp hoặc yêu cầu tìm sản phẩm thay thế có cùng hoạt chất, dược sĩ phải dựa hoàn toàn vào trí nhớ hoặc tra cứu thủ công ngoài hệ thống.
@@ -67,7 +67,7 @@ Nhiều chủ nhà thuốc lo ngại việc thay đổi phần mềm sẽ làm g
 
 1.  **Trích xuất dữ liệu cũ:** Hỗ trợ chuẩn hóa và chuyển đổi toàn bộ danh mục thuốc, lịch sử tồn kho từ file Excel hoặc phần mềm cũ sang Novixa.
 2.  **Đào tạo nhân sự nhanh chóng:** Nhờ giao diện trực quan và tính năng AI hỗ trợ, nhân viên nhà thuốc có thể sử dụng thành thạo ngay trong ngày đầu tiên.
-3.  **Vận hành song song và Kiểm tra:** Đảm bảo toàn bộ dữ liệu liên thông Dược Quốc gia hoạt động chính xác tuyệt đối trước khi bàn giao hoàn toàn.
+3.  **Vận hành song song và Kiểm tra:** Kiểm tra dữ liệu liên thông Dược Quốc gia chạy đúng trước khi bàn giao hoàn toàn.
 
 ## Kết luận
 

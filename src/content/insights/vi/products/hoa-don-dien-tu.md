@@ -34,7 +34,7 @@ Nhiều nhà thuốc và doanh nghiệp vừa và nhỏ hiện vẫn duy trì qu
 *   **Khó khăn trong đối soát dữ liệu**: Dữ liệu tồn kho, doanh thu trên phần mềm bán hàng không khớp với dữ liệu trên hệ thống hóa đơn, gây trở ngại lớn cho công tác quyết toán thuế cuối kỳ.
 *   **Chưa đáp ứng trải nghiệm khách hàng**: Khách hàng phải chờ đợi lâu để nhận hóa đơn, ảnh hưởng trực tiếp đến chất lượng dịch vụ.
 
-Theo kinh nghiệm vận hành và tư vấn giải pháp tại KIT Technology, các đơn vị bán lẻ mất trung bình từ 3 đến 5 phút cho mỗi hóa đơn nếu thực hiện bằng thao tác nhập liệu thủ công độc lập.
+Lập hóa đơn bằng thao tác nhập liệu thủ công, tách rời phần mềm bán hàng, tốn thời gian ở mỗi giao dịch.
 
 ## Tự động hóa hóa đơn điện tử qua tích hợp API chuyên sâu
 
@@ -52,13 +52,13 @@ Nền tảng quản lý nhà thuốc **Novixa** của KIT Technology được th
 Khi hóa đơn điện tử được tích hợp mượt mà vào luồng vận hành hàng ngày, doanh nghiệp và nhà thuốc thu được nhiều lợi ích thiết thực:
 
 *   **Tối ưu chi phí vận hành**: Giảm chi phí in ấn, lưu trữ chứng từ giấy và giảm nhân sự chuyên trách công tác nhập liệu hóa đơn.
-*   **Rút ngắn thời gian phục vụ**: Theo ghi nhận thực tế từ các cơ sở sử dụng Novixa, thời gian hoàn tất một giao dịch kèm xuất HĐĐT giảm xuống chỉ còn vài giây.
+*   **Rút ngắn thời gian phục vụ**: Xuất HĐĐT ngay trong giao dịch bán hàng, không phải nhập lại ở phần mềm khác.
 *   **Đảm bảo tính tuân thủ pháp lý**: Hạn chế tối đa rủi ro phạt hành chính do chậm trễ hoặc sai lệch báo cáo thuế.
 *   **Quản trị tài chính minh bạch**: Chủ doanh nghiệp và quản lý chuỗi dễ dàng theo dõi báo cáo doanh thu, thuế GTGT đầu ra - đầu vào theo thời gian thực trên một màn hình duy nhất.
 
 ## Lộ trình triển khai hóa đơn điện tử hiệu quả cho nhà thuốc
 
-Để quá trình chuyển đổi diễn ra suôn sẻ, các nhà thuốc và doanh nghiệp có thể tham khảo lộ trình 4 bước được đúc kết từ kinh nghiệm triển khai của KIT Technology:
+Để quá trình chuyển đổi diễn ra suôn sẻ, các nhà thuốc và doanh nghiệp có thể tham khảo lộ trình 4 bước sau:
 
 1.  **Đánh giá hạ tầng và nhu cầu**: Rà soát lại thiết bị phần cứng (máy in, máy tính tiền), lượng đơn hàng trung bình ngày và lựa chọn nhà cung cấp HĐĐT phù hợp.
 2.  **Đăng ký với cơ quan thuế**: Thực hiện nộp Tờ khai đăng ký sử dụng hóa đơn điện tử (Mẫu 01/ĐKTĐ-HĐĐT) qua cổng thông tin của Tổng cục Thuế.

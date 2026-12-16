@@ -30,7 +30,7 @@ Novixa là giải pháp phần mềm quản lý nhà thuốc chuẩn SaaS tích 
 
 ## Quy trình triển khai và đào tạo nhân sự nhà thuốc
 
-Một trong những thách thức lớn nhất khi áp dụng phần mềm mới tại nhà thuốc là rào cản công nghệ của nhân viên bán hàng và dược sĩ. Theo kinh nghiệm vận hành thực tế tại các nhà thuốc, quy trình hỗ trợ Novixa được chia làm 3 giai đoạn rõ ràng nhằm đảm bảo việc chuyển đổi diễn ra mượt mà nhất:
+Một trong những thách thức lớn nhất khi áp dụng phần mềm mới tại nhà thuốc là rào cản công nghệ của nhân viên bán hàng và dược sĩ. Quy trình hỗ trợ Novixa được chia làm 3 giai đoạn rõ ràng nhằm đảm bảo việc chuyển đổi diễn ra mượt mà nhất:
 
 ### Giai đoạn 1: Khảo sát và chuẩn hóa dữ liệu
 Trước khi đưa phần mềm vào vận hành, đội ngũ chuyên viên triển khai sẽ đồng hành cùng nhà thuốc để:

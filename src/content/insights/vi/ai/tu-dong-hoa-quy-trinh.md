@@ -37,10 +37,10 @@ Sự kết hợp giữa quy trình chuẩn hóa và trí tuệ nhân tạo giúp
 
 ### 2. Những Lợi Ích Thiết Thực Khi Doanh Nghiệp Tự Động Hóa Quy Trình
 
-Theo kinh nghiệm triển khai và vận hành các dự án chuyển đổi số của KIT Technology, việc áp dụng tự động hóa mang lại những thay đổi mang tính bước ngoặt cho doanh nghiệp:
+Áp dụng tự động hóa có thể mang lại những thay đổi lớn cho doanh nghiệp:
 
 #### Giảm thiểu sai sót vận hành
-Con người dù cẩn thận đến đâu cũng khó tránh khỏi những sai sót khi phải nhập liệu hàng trăm hóa đơn hoặc đối soát hàng ngàn đơn hàng mỗi ngày. Hệ thống tự động hóa hoạt động dựa trên các thuật toán chính xác tuyệt đối, giúp giảm tỷ lệ lỗi vận hành xuống mức tiệm cận 0%.
+Con người dù cẩn thận đến đâu cũng khó tránh khỏi những sai sót khi phải nhập liệu hàng trăm hóa đơn hoặc đối soát hàng ngàn đơn hàng mỗi ngày. Hệ thống tự động hóa thực hiện theo quy tắc nhất quán, giúp giảm lỗi vận hành do thao tác thủ công.
 
 #### Tối ưu hóa nguồn lực và chi phí
 Khi các tác vụ lặp đi lặp lại được chuyển giao cho máy móc, doanh nghiệp có thể tiết kiệm đáng kể chi phí nhân sự cho các công việc hành chính. Nhân viên được giải phóng khỏi "bẫy thủ công" để tập trung vào các nhiệm vụ chiến lược như chăm sóc khách hàng, phát triển sản phẩm hay hoạch định kinh doanh.
@@ -67,7 +67,7 @@ Việc vội vàng áp dụng công nghệ khi chưa chuẩn bị kỹ lưỡng 
 
 ### 4. Ứng Dụng Thực Tế: Tự Động Hóa Ngành Bán Lẻ Dược Phẩm Với Novixa
 
-Để hình dung rõ hơn về sức mạnh của tự động hóa, hãy nhìn vào ngành bán lẻ dược phẩm - một lĩnh vực đòi hỏi sự chính xác tuyệt đối và quy trình kiểm soát nghiêm ngặt. Novixa, giải pháp SaaS quản lý nhà thuốc chuyên sâu được phát triển bởi KIT Technology, là một minh chứng điển hình cho việc ứng dụng tự động hóa quy trình vào thực tế.
+Để hình dung rõ hơn về sức mạnh của tự động hóa, hãy nhìn vào ngành bán lẻ dược phẩm - một lĩnh vực đòi hỏi sự chính xác tuyệt đối và quy trình kiểm soát nghiêm ngặt. Novixa, giải pháp SaaS quản lý nhà thuốc chuyên sâu được phát triển bởi KIT Technology, là một ví dụ về việc ứng dụng tự động hóa quy trình vào nghiệp vụ nhà thuốc.
 
 Trong các nhà thuốc truyền thống, dược sĩ thường mất rất nhiều thời gian cho các công việc không trực tiếp tạo ra doanh thu. Novixa đã giải quyết bài toán này bằng cách tự động hóa các mắt xích quan trọng:
 

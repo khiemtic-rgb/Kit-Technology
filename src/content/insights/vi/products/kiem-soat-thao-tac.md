@@ -19,7 +19,7 @@ Trong quản lý nhà thuốc và chuỗi bán lẻ dược phẩm, rủi ro kh�
 
 Đặc thù của ngành bán lẻ dược phẩm đòi hỏi tính chính xác tuyệt đối: mỗi viên thuốc xuất kho không chỉ gắn liền với doanh thu mà còn ảnh hưởng trực tiếp đến an toàn sức khỏe người dùng và uy tín pháp lý của nhà thuốc (tuân thủ tiêu chuẩn GPP). Khi nhà thuốc mở rộng từ 1 điểm bán lên thành chuỗi, chủ doanh nghiệp không thể trực tiếp có mặt tại từng quầy để giám sát mọi giao dịch. Lúc này, công cụ **kiểm soát thao tác** trên phần mềm quản lý đóng vai trò như một "mắt thần", đảm bảo mọi hành động diễn ra đúng quy trình và mọi dữ liệu đều có thể truy vết.
 
-Theo kinh nghiệm vận hành thực tế tại nhiều chuỗi bán lẻ, phần lớn các vụ việc thất thoát hàng hóa hoặc chênh lệch sổ sách không đến từ sự cố kỹ thuật, mà xuất phát từ việc thiếu cơ chế phân quyền rõ ràng và không ghi nhận nhật ký thao tác chi tiết.
+Nhiều vụ việc thất thoát hàng hóa hoặc chênh lệch sổ sách không đến từ sự cố kỹ thuật, mà xuất phát từ việc thiếu cơ chế phân quyền rõ ràng và không ghi nhận nhật ký thao tác chi tiết.
 
 ## Các cấp độ kiểm soát thao tác hiệu quả trong hệ thống phần mềm
 

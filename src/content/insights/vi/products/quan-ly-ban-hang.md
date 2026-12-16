@@ -40,7 +40,7 @@ Giao diện bán hàng của Novixa được tối ưu hóa cho mọi thiết b�
 
 Khi thực hiện thao tác bán hàng trên Novixa, hệ thống tự động gợi ý xuất kho các lô hàng có hạn sử dụng gần nhất (FEFO). Điều này giúp nhà thuốc hạn chế tối đa tình trạng tồn đọng hàng sắp hết hạn.
 
-Theo kinh nghiệm vận hành thực tế tại các đơn vị áp dụng Novixa, việc tự động hóa trừ kho theo số lô giúp giảm tỷ lệ thất thoát và hao hụt hàng hóa do hết hạn xuống mức tối thiểu, đồng thời giúp chủ nhà thuốc nắm bắt chính xác giá trị tồn kho theo thời gian thực.
+Tự động trừ kho theo số lô giúp hạn chế thất thoát và hao hụt hàng hóa do hết hạn, đồng thời giúp chủ nhà thuốc nắm bắt chính xác giá trị tồn kho theo thời gian thực.
 
 ## Các tính năng cốt lõi trong phân hệ Quản lý bán hàng Novixa
 
@@ -67,10 +67,10 @@ Novixa tự động lưu trữ thông tin khách hàng qua số điện thoại.
 
 Việc áp dụng giải pháp quản lý bán hàng Novixa mang lại những chuyển biến rõ rệt trong hoạt động vận hành hằng ngày của chuỗi hoặc nhà thuốc độc lập:
 
-1.  **Tăng tốc độ phục vụ khách hàng:** Theo kinh nghiệm vận hành tại các cơ sở triển khai, Novixa giúp rút ngắn từ 50% đến 70% thời gian xử lý một đơn hàng so với phương pháp truyền thống. Khách hàng không còn phải chờ đợi lâu trong giờ cao điểm.
+1.  **Tăng tốc độ phục vụ khách hàng:** Novixa giúp rút ngắn thời gian xử lý một đơn hàng so với ghi chép thủ công. Khách hàng không còn phải chờ đợi lâu trong giờ cao điểm.
 2.  **Chuẩn hóa quy trình làm việc của nhân sự:** Dược sĩ mới nhận việc có thể nhanh chóng làm quen và thao tác thành thạo chỉ sau 1-2 giờ đào tạo nhờ giao diện trực quan và các cảnh báo tự động thông minh.
 3.  **Báo cáo doanh thu và lợi nhuận thời gian thực:** Chủ nhà thuốc có thể theo dõi chi tiết doanh số bán hàng, lợi nhuận gộp, top sản phẩm bán chạy, hiệu suất làm việc của từng ca trực/nhân viên thông qua hệ thống báo cáo trực quan trên điện thoại thông minh mọi lúc, mọi nơi.
-4.  **Giảm thiểu rủi ro pháp lý:** Nhờ tính năng tự động liên thông Dược quốc gia và quản lý hóa đơn điện tử chuẩn quy định, nhà thuốc hoàn toàn yên tâm trước các đợt kiểm tra định kỳ của cơ quan quản lý.
+4.  **Giảm thiểu rủi ro pháp lý:** Nhờ tính năng tự động liên thông Dược quốc gia và quản lý hóa đơn điện tử chuẩn quy định, nhà thuốc chuẩn bị tốt hơn cho các đợt kiểm tra định kỳ của cơ quan quản lý.
 
 ## Lộ trình chuyển đổi số bán hàng cùng KIT Technology
 

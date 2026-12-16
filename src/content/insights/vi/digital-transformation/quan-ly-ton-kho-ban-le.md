@@ -17,7 +17,7 @@ targetWords: 1300
 
 Trong ngành bán lẻ, tồn kho được ví như dòng máu duy trì hoạt động của doanh nghiệp. Tuy nhiên, quản lý tồn kho hiệu quả chưa bao giờ là bài toán dễ dàng. Doanh nghiệp luôn phải đối mặt với thế tiến thoái lưỡng nan: giữ lượng tồn kho quá lớn để tránh mất cơ hội bán hàng, hoặc giữ lượng tồn kho quá nhỏ để tối ưu hóa dòng tiền và giảm chi phí lưu kho.
 
-Theo kinh nghiệm vận hành và triển khai giải pháp từ KIT Technology, các doanh nghiệp bán lẻ truyền thống và cả các chuỗi cửa hàng hiện đại thường gặp phải ba thách thức lớn sau:
+Các doanh nghiệp bán lẻ truyền thống và cả các chuỗi cửa hàng hiện đại thường gặp phải ba thách thức lớn sau:
 
 *   **Đứt gãy chuỗi cung ứng và lệch pha cung - cầu:** Việc không dự báo chính xác nhu cầu mua sắm của khách hàng dẫn đến tình trạng mặt hàng bán chạy thì hết sạch (out-of-stock), trong khi mặt hàng kém chuộng lại chất đống trong kho (overstock).
 *   **Thất thoát và sai lệch số liệu:** Quá trình kiểm kho thủ công bằng sổ sách hoặc bảng tính Excel rất dễ dẫn đến sai sót. Sự chênh lệch giữa số liệu trên giấy tờ và thực tế tại kho gây ảnh hưởng trực tiếp đến trải nghiệm khách hàng và doanh thu.
@@ -52,8 +52,8 @@ Bằng cách phân tích dữ liệu lịch sử bán hàng, xu hướng mùa v�
 ### Theo dõi thời gian thực (Real-time Tracking)
 Với sự hỗ trợ của mã vạch (Barcode), QR Code và công nghệ RFID, mọi biến động của hàng hóa từ lúc nhập kho, luân chuyển giữa các chi nhánh cho đến khi trao tay khách hàng đều được ghi nhận ngay lập tức trên hệ thống trung tâm. Người quản lý có thể theo dõi sát sao dòng chảy hàng hóa mọi lúc mọi nơi.
 
-### Case study: Tối ưu hóa tồn kho ngành dược với Novixa
-Trong các ngành bán lẻ chuyên biệt như dược phẩm, việc quản lý tồn kho đòi hỏi độ chính xác tuyệt đối do liên quan trực tiếp đến sức khỏe người dùng và các quy định pháp lý nghiêm ngặt. Novixa - giải pháp SaaS chuyên dụng cho nhà thuốc do KIT Technology phát triển - là một minh chứng điển hình cho việc ứng dụng công nghệ vào quản lý kho:
+### Ví dụ: quản lý tồn kho ngành dược với Novixa
+Trong các ngành bán lẻ chuyên biệt như dược phẩm, việc quản lý tồn kho đòi hỏi độ chính xác tuyệt đối do liên quan trực tiếp đến sức khỏe người dùng và các quy định pháp lý nghiêm ngặt. Novixa - giải pháp SaaS chuyên dụng cho nhà thuốc do KIT Technology phát triển - có các chức năng quản lý kho sau:
 *   **Quản lý chi tiết theo số lô (Batch) và hạn sử dụng (Expiry Date):** Hệ thống tự động cảnh báo các mặt hàng sắp hết hạn để nhà thuốc có kế hoạch khuyến mãi hoặc trả hàng nhà cung cấp, tránh lãng phí.
 *   **Liên thông dữ liệu quốc gia:** Tự động đồng bộ thông tin nhập xuất với Cơ sở dữ liệu Dược Quốc gia, giảm thiểu tối đa thao tác thủ công và đảm bảo tính pháp lý.
 *   **Gợi ý nhập hàng thông minh:** Dựa trên tốc độ bán hàng thực tế của từng SKU để đưa ra đề xuất số lượng nhập hàng tối ưu, ngăn ngừa tình trạng thiếu hụt thuốc điều trị.

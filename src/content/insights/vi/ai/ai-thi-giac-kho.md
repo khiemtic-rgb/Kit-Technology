@@ -30,7 +30,7 @@ Việc tích hợp camera thông minh cùng mô hình xử lý hình ảnh tại
 
 ## Lợi ích vận hành và bài toán hiệu quả đầu tư (ROI)
 
-Theo kinh nghiệm vận hành thực tế tại các trung tâm phân phối hiện đại, chi phí nhân công và thời gian xử lý sự cố do nhầm lẫn chiếm tỷ trọng lớn trong chi phí vận hành kho. AI thị giác giải quyết trực diện các điểm nghẽn này:
+Tại các trung tâm phân phối, chi phí nhân công và thời gian xử lý sự cố do nhầm lẫn có thể chiếm tỷ trọng lớn trong chi phí vận hành kho. AI thị giác giải quyết trực diện các điểm nghẽn này:
 
 * **Rút ngắn thời gian xử lý đơn hàng (Cycle Time):** Việc tự động hóa khâu quét và xác thực hàng hóa giúp giảm đáng kể thời gian chờ tại các cửa xuất nhập, tăng năng lực thông quan hàng ngày của kho.
 * **Giảm thiểu tỷ lệ lỗi do con người:** Khi khối lượng công việc tăng cao vào các mùa cao điểm, sự mệt mỏi của nhân sự dễ dẫn đến sai sót trong kiểm kê. Hệ thống thị giác hoạt động liên tục 24/7 với độ chính xác đồng nhất.

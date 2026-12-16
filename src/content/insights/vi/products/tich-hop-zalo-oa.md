@@ -48,7 +48,7 @@ Nhờ sự hỗ trợ của các công cụ phân tích dữ liệu và AI, doan
 Ngành bán lẻ dược phẩm có những đặc thụ rất riêng: tính liên tục trong điều trị, nhu cầu tái mua đơn thuốc mãn tính và yêu cầu cao về độ tin cậy. Dưới đây là các kịch bản thực tế mà phần mềm quản lý nhà thuốc Novixa triển khai khi tích hợp Zalo OA:
 
 ### Tự động nhắc lịch tái mua thuốc mãn tính
-Đối với các bệnh nhân mắc bệnh mãn tính như huyết áp, tiểu đường, tim mạch, việc dùng thuốc đúng và đủ liều là vô cùng quan trọng. Theo kinh nghiệm vận hành triển khai giải pháp SaaS cho các chuỗi nhà thuốc, hệ thống Novixa có thể tự động tính toán ngày khách hàng sắp hết thuốc dựa trên đơn đã bán, từ đó kích hoạt tin nhắn ZNS gửi qua Zalo OA để nhắc nhở khách hàng mua lại đơn thuốc kịp thời.
+Đối với các bệnh nhân mắc bệnh mãn tính như huyết áp, tiểu đường, tim mạch, việc dùng thuốc đúng và đủ liều là vô cùng quan trọng. Hệ thống Novixa có thể tự động tính toán ngày khách hàng sắp hết thuốc dựa trên đơn đã bán, từ đó kích hoạt tin nhắn ZNS gửi qua Zalo OA để nhắc nhở khách hàng mua lại đơn thuốc kịp thời.
 
 ### Gửi hướng dẫn sử dụng và dặn dò của dược sĩ
 Sau khi mua các dòng thuốc đặc trị hoặc thực phẩm bổ sung, khách hàng sẽ nhận được một tin nhắn Zalo chứa đường link xem chi tiết hướng dẫn liều dùng, các lưu ý về tác dụng phụ và chế độ ăn uống đi kèm do chính dược sĩ của nhà thuốc biên soạn.
@@ -77,7 +77,7 @@ Trước khi kích hoạt chính thức, toàn bộ các kịch bản gửi tin 
 Để chiến dịch triển khai Zalo OA đạt hiệu quả cao nhất mà không vượt quá ngân sách dự kiến, các quản lý kỹ thuật và chủ doanh nghiệp cần lưu ý:
 
 1.  **Chỉ gửi tin ZNS đúng mục đích:** Tránh sử dụng mẫu tin nhắn ZNS chăm sóc khách hàng để quảng cáo tràn lan. Zalo có thuật toán kiểm soát chất lượng và có thể khóa tính năng gửi tin nếu tỷ lệ người dùng đánh giá "spam" tăng cao.
-2.  **Tận dụng trợ lý AI trong phản hồi tự động:** Tích hợp các mô hình ngôn ngữ lớn (LLM) hoặc Chatbot AI vào Zalo OA giúp xử lý đến 80% các câu hỏi thường gặp của khách hàng về vị trí nhà thuốc, giá sản phẩm, thời gian mở cửa mà không cần con người can thiệp.
+2.  **Tận dụng trợ lý AI trong phản hồi tự động:** Tích hợp các mô hình ngôn ngữ lớn (LLM) hoặc Chatbot AI vào Zalo OA giúp xử lý phần lớn các câu hỏi thường gặp của khách hàng về vị trí nhà thuốc, giá sản phẩm, thời gian mở cửa mà không cần con người can thiệp.
 3.  **Quản lý Token và Bảo mật dữ liệu:** Cần tuân thủ nghiêm ngặt quy định bảo mật dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP). Dữ liệu y tế và đơn thuốc của người bệnh truyền qua API phải được mã hóa đầu cuối.
 
 ## Kết luận

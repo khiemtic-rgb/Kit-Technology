@@ -17,7 +17,7 @@ targetWords: 1100
 
 Trong mô hình bán lẻ dược phẩm truyền thống, nhân viên nhà thuốc thường mất nhiều thời gian tra cứu tên thuốc thủ công trên phần mềm hoặc ghi chép sổ sách. Việc gõ tên thuốc bằng tay không chỉ làm kéo dài thời gian chờ đợi của khách hàng mà còn ẩn chứa nhiều rủi ro sai sót. Các sản phẩm dược phẩm thường có tên gọi phức tạp, nhiều nồng độ, biệt dược gốc và thuốc generic có tên tương tự nhau, dẫn đến nguy cơ nhầm lẫn mặt hàng, nhầm đơn giá hoặc kê sai số lô và hạn sử dụng.
 
-Ứng dụng công nghệ mã vạch vào quy trình quản lý nhà thuốc là giải pháp căn bản nhưng mang lại hiệu quả vượt trội. Theo kinh nghiệm vận hành tại nhiều chuỗi và nhà thuốc độc lập, việc chuyển sang thao tác bằng mã vạch giúp giảm đến 70% thời gian xử lý đơn hàng tại quầy và hạn chế tối đa tình trạng xuất sai sản phẩm. 
+Ứng dụng công nghệ mã vạch vào quy trình quản lý nhà thuốc là giải pháp căn bản nhưng mang lại hiệu quả vượt trội. Chuyển sang thao tác bằng mã vạch giúp giảm thời gian xử lý đơn hàng tại quầy và hạn chế tình trạng xuất sai sản phẩm. 
 
 Phần mềm chuyên dụng cho nhà thuốc Novixa được thiết kế để tối ưu hóa tối đa quy trình này. Nhờ khả năng tích hợp linh hoạt với mọi thiết bị đầu đọc mã vạch và hệ thống cơ sở dữ liệu dược chuẩn hóa, Novixa biến thao tác quét mã thành một điểm chạm thông minh, giúp đồng bộ hóa dữ liệu từ khâu bán hàng, nhập kho cho đến kiểm kê định kỳ.
 
@@ -53,7 +53,7 @@ Khi tiến hành kiểm kê định kỳ, thay vì phải ghi chép lại từng
 
 ### Bước 3: Nhập kho nhà cung cấp
 * Khi nhận hàng từ nhà phân phối, nhân viên mở phiếu Nhập kho trên Novixa.
-* Quét mã vạch từng mặt hàng để thêm vào phiếu nhập, sau đó điền số lượng nhập, số lô, hạn sử dụng và giá nhập. Việc này loại bỏ hoàn toàn rủi ro nhập sai mã hàng so với hóa đơn.
+* Quét mã vạch từng mặt hàng để thêm vào phiếu nhập, sau đó điền số lượng nhập, số lô, hạn sử dụng và giá nhập. Việc này giúp giảm rủi ro nhập sai mã hàng so với hóa đơn.
 
 ### Bước 4: Kiểm kê và cân bằng kho
 * Mở chức năng Kiểm kê trên Novixa.

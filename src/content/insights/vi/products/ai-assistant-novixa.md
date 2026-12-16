@@ -47,7 +47,7 @@ Safety là ưu tiên hàng đầu trong ngành dược. AI Novixa được trang
 *   **Gợi ý thay thế biệt dược:** Trong trường hợp nhà thuốc hết mặt hàng cụ thể, AI sẽ gợi ý các sản phẩm có cùng hoạt chất, hàm lượng và tác dụng tương đương để tư vấn cho khách hàng.
 
 ### Dự báo tồn kho và tự động hóa nhập hàng
-Theo kinh nghiệm vận hành thực tế tại các cơ sở bán lẻ dược phẩm, kiểm soát tồn kho hiệu quả giúp giảm bớt rủi ro đứt gãy dòng tiền:
+Kiểm soát tồn kho hiệu quả giúp giảm bớt rủi ro đứt gãy dòng tiền:
 *   **Dự báo nhu cầu theo mùa:** AI phân tích xu hướng tiêu dùng theo thời tiết, mùa bệnh (như cúm mùa, sốt xuất huyết) để đề xuất lượng hàng cần chuẩn bị.
 *   **Cảnh báo cận hạn sử dụng (FEFO):** Hệ thống tự động ưu tiên xuất kho các lô hàng có hạn dùng ngắn hơn và đưa ra cảnh báo sớm đối với hàng hóa sắp hết hạn để nhà thuốc có chính sách xả hàng kịp thời.
 *   **Gợi ý đơn đặt hàng tự động:** Khi tồn kho chạm ngưỡng tối thiểu, AI Novixa chủ động tạo gợi ý đơn mua hàng gửi tới nhà cung cấp đã được thiết lập.

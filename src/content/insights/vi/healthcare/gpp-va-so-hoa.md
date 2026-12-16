@@ -30,7 +30,7 @@ Tuy nhiên, việc duy trì các tiêu chuẩn nghiêm ngặt này bằng phươ
 *   **Kiểm soát điều kiện bảo quản:** Nhiệt độ và độ ẩm là hai yếu tố quyết định đến chất lượng dược phẩm. Việc ghi chép nhiệt kế thủ công vài lần một ngày thường mang tính đối phó và không thể cảnh báo kịp thời khi có sự cố mất điện hoặc hỏng hóc thiết bị lưu trữ vào ban đêm.
 *   **Quản lý đơn thuốc và tư vấn:** Việc lưu trữ đơn thuốc bằng giấy tốn nhiều diện tích và khó tra cứu lại lịch sử sử dụng thuốc của bệnh nhân để đưa ra những tư vấn cá nhân hóa hoặc cảnh báo tương tác thuốc kịp thời.
 
-Theo kinh nghiệm vận hành từ nhiều chủ nhà thuốc, các công việc hành chính và kiểm kho thủ công có thể chiếm tới 30% đến 40% thời gian làm việc của dược sĩ, làm giảm đáng kể thời gian họ có thể dành để tư vấn trực tiếp cho người bệnh.
+Các công việc hành chính và kiểm kho thủ công có thể chiếm nhiều thời gian làm việc của dược sĩ, làm giảm đáng kể thời gian họ có thể dành để tư vấn trực tiếp cho người bệnh.
 
 ---
 
@@ -42,7 +42,7 @@ Số hóa không chỉ là việc thay thế sổ giấy bằng máy tính, mà 
 Hệ thống phần mềm tự động phân loại và sắp xếp thứ tự xuất kho theo nguyên tắc "Nhập trước - Xuất trước" (FIFO) hoặc "Hết hạn trước - Xuất trước" (FEFO). Khi có lô thuốc chuẩn bị hết hạn, hệ thống sẽ tự động gửi cảnh báo trước 3-6 tháng, giúp nhà thuốc chủ động lên kế hoạch giải phóng hàng tồn hoặc trả hàng cho nhà cung cấp, giảm thiểu tối đa thiệt hại tài chính.
 
 ### Tự động hóa liên thông dữ liệu Dược quốc gia
-Các phần mềm hiện đại được tích hợp trực tiếp API với Cơ sở dữ liệu Dược quốc gia. Mọi giao dịch nhập kho, bán hàng, kê đơn đều được đồng bộ hóa theo thời gian thực chỉ với một cú nhấp chuột. Điều này giúp loại bỏ hoàn toàn thao tác nhập liệu kép, đảm bảo tính nhất quán và chính xác tuyệt đối của dữ liệu pháp lý.
+Các phần mềm hiện đại được tích hợp trực tiếp API với Cơ sở dữ liệu Dược quốc gia. Mọi giao dịch nhập kho, bán hàng, kê đơn đều được đồng bộ hóa theo thời gian thực chỉ với một cú nhấp chuột. Điều này giúp giảm thao tác nhập liệu kép và giữ dữ liệu pháp lý nhất quán hơn.
 
 ### Số hóa hồ sơ bệnh án và lịch sử dùng thuốc
 Thay vì lưu trữ thủ công, thông tin khách hàng và lịch sử mua thuốc được quản lý tập trung trên hệ thống đám mây. Dược sĩ có thể dễ dàng tra cứu nhanh lịch sử dị ứng, các đơn thuốc cũ của người bệnh để đưa ra lời khuyên an toàn, tránh tình trạng kê trùng thuốc hoặc tương tác thuốc nguy hiểm.

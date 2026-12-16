@@ -17,7 +17,7 @@ targetWords: 1200
 
 Trong bối cảnh thị trường bán lẻ dược phẩm ngày càng cạnh tranh gay gắt giữa các chuỗi nhà thuốc lớn và nhà thuốc truyền thống, việc quản lý dựa trên cảm tính không còn đủ để đảm bảo sự tồn tại và phát triển. Thiết lập bộ chỉ số đo lường hiệu suất (KPI - Key Performance Indicators) đóng vai trò như một "bản đồ chỉ đường", giúp chủ nhà thuốc nắm bắt chính xác sức khỏe tài chính và hiệu quả vận hành hằng ngày.
 
-Theo kinh nghiệm vận hành thực tế, việc theo dõi KPI định kỳ không chỉ giúp phát hiện sớm các điểm nghẽn trong chuỗi cung ứng hay khâu bán hàng, mà còn tạo động lực làm việc rõ ràng cho đội ngũ dược sĩ bán thuốc.
+Việc theo dõi KPI định kỳ không chỉ giúp phát hiện sớm các điểm nghẽn trong chuỗi cung ứng hay khâu bán hàng, mà còn tạo động lực làm việc rõ ràng cho đội ngũ dược sĩ bán thuốc.
 
 ## Top 5 nhóm chỉ số KPI vận hành nhà thuốc cốt lõi
 

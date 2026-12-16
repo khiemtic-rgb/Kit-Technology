@@ -29,7 +29,7 @@ Novixa — giải pháp phần mềm chuyên biệt dành cho ngành dược do 
 - **Không phụ thuộc internet**: File Excel lưu trữ trực tiếp trên máy tính nên có thể thao tác ngay cả khi mất kết nối mạng.
 
 ### Nhược điểm và rủi ro rình rập
-- **Nhập liệu thủ công, dễ sai sót**: Nhân viên phải nhập từng mã thuốc, tên thuốc, số lượng và đơn giá. Theo kinh nghiệm vận hành, chỉ cần gõ nhầm một dấu chấm hay dấu phẩy cũng có thể làm sai lệch toàn bộ báo cáo tài chính.
+- **Nhập liệu thủ công, dễ sai sót**: Nhân viên phải nhập từng mã thuốc, tên thuốc, số lượng và đơn giá. Chỉ cần gõ nhầm một dấu chấm hay dấu phẩy cũng có thể làm sai lệch toàn bộ báo cáo tài chính.
 - **Không kiểm soát được hạn sử dụng (FEFO/FIFO)**: Excel không tự động cảnh báo khi lô thuốc sắp hết hạn trừ khi người dùng tự viết các đoạn code VBA phức tạp.
 - **Rủi ro mất dữ liệu cao**: File Excel dễ bị xóa nhầm, bị ghi đè, hư hỏng do vi-rút hoặc lỗi ổ cứng mà không có cơ chế sao lưu đám mây tự động.
 - **Không đáp ứng quy định Dược Quốc gia**: Excel hoàn toàn độc lập và không có khả năng tự động liên thông dữ liệu lên Cơ sở dữ liệu Dược Quốc gia theo quy định của Bộ Y tế.
@@ -57,7 +57,7 @@ Các tính năng cốt lõi của Novixa bao gồm:
 | **Liên thông Dược Quốc gia** | Không hỗ trợ | Đồng bộ tự động chuẩn quy định Bộ Y tế |
 | **Báo cáo doanh thu & Lãi lỗ** | Phải tự tạo công thức, dễ lỗi file | Báo cáo tự động, trực quan, cập nhật tức thời |
 | **Bảo mật & Phân quyền** | Thấp, dễ bị sao chép hoặc sửa dữ liệu | Phân quyền chi tiết (chủ nhà thuốc, dược sĩ bán hàng) |
-| **Sao lưu dữ liệu** | Phụ thuộc vào thiết bị cá nhân | Đám mây tự động, an toàn tuyệt đối, không sợ mất dữ liệu |
+| **Sao lưu dữ liệu** | Phụ thuộc vào thiết bị cá nhân | Tự động sao lưu trên đám mây |
 
 ## 4. Chi phí và ROI: Đầu tư Novixa có thực sự tốn kém?
 
@@ -69,7 +69,7 @@ Tuy nhiên, nếu phân tích chi tiết về **Chi phí cơ hội** và **Tỷ 
 2. **Tiết kiệm thời gian vận hành**: Thay vì mất 1-2 tiếng mỗi ngày để đối soát sổ sách và nhập dữ liệu Excel, chủ nhà thuốc có thể dành thời gian đó để chăm sóc khách hàng hoặc mở rộng kinh doanh.
 3. **Tránh rủi ro pháp lý**: Việc không liên thông dữ liệu Dược Quốc gia đúng hạn có thể dẫn đến các mức phạt hành chính hoặc rủi ro đình chỉ hoạt động. Novixa đảm bảo nhà thuốc luôn tuân thủ đúng quy định pháp luật.
 
-Theo kinh nghiệm vận hành và triển khai thực tế, khoản chi phí bỏ ra cho Novixa thường được bù đắp hoàn toàn chỉ sau vài tháng nhờ việc cắt giảm thất thoát và tăng hiệu suất bán hàng.
+Khoản chi phí bỏ ra cho Novixa có thể được bù đắp nhờ cắt giảm thất thoát và tăng hiệu suất bán hàng; mức độ tùy từng nhà thuốc.
 
 ## Kết luận: Khi nào nên chuyển từ Excel sang Novixa?
 

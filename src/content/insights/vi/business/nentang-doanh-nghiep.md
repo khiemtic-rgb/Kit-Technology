@@ -35,7 +35,7 @@ Thay vì tiếp tục chắp vá các ứng dụng đơn lẻ (point solutions),
 Sự đầu tư đúng đắn vào nền tảng doanh nghiệp mang lại những lợi thế cạnh tranh rõ rệt trên thị trường:
 
 ### Tối ưu hóa chi phí và hiệu suất vận hành
-Theo kinh nghiệm vận hành và triển khai thực tế tại KIT Technology, việc chuẩn hóa quy trình trên một nền tảng hợp nhất có thể giúp doanh nghiệp giảm đến 35% thời gian xử lý công việc hành chính thủ công, đồng thời hạn chế tối đa sai sót do con người trong quá trình nhập liệu.
+Chuẩn hóa quy trình trên một nền tảng hợp nhất có thể giúp doanh nghiệp giảm thời gian xử lý công việc hành chính thủ công, đồng thời hạn chế tối đa sai sót do con người trong quá trình nhập liệu.
 
 ### Nâng cao năng lực ra quyết định dựa trên dữ liệu
 Khi dữ liệu được kết nối thời gian thực, ban lãnh đạo không còn phải chờ đợi các báo cáo tổng hợp cuối tháng. Hệ thống dashboard thông minh cung cấp bức tranh toàn cảnh về sức khỏe doanh nghiệp, dòng tiền, hiệu suất bán hàng và biến động kho vận, giúp đưa ra phản ứng kịp thời trước các thay đổi của thị trường.
@@ -50,10 +50,10 @@ Một ví dụ điển hình về tính hiệu quả của nền tảng doanh ng
 Trong hệ sinh thái giải pháp của KIT Technology, phần mềm quản lý nhà thuốc **Novixa** được thiết kế như một nền tảng chuyên sâu cho ngành y tế - dược phẩm. Thay vì chỉ ghi nhận giao dịch bán hàng, Novixa đóng vai trò là trung tâm quản trị toàn bộ hoạt động của nhà thuốc và chuỗi nhà thuốc:
 
 *   **Tích hợp quản lý kho & chuỗi cung ứng:** Tự động cảnh báo hàng sắp hết hạn, gợi ý đơn hàng thông minh dựa trên lịch sử tiêu thụ.
-*   **Đồng bộ dữ liệu liên thông:** Đảm bảo 100% giao dịch thuốc kê đơn được liên thông chính xác lên Cơ sở dữ liệu Dược quốc gia theo chuẩn quy định.
+*   **Đồng bộ dữ liệu liên thông:** Hỗ trợ liên thông giao dịch thuốc kê đơn lên Cơ sở dữ liệu Dược quốc gia theo chuẩn quy định.
 *   **Ứng dụng AI hỗ trợ tư vấn:** Tích hợp công nghệ AI trợ lý giúp dược sĩ tra cứu thông tin tương tác thuốc, liều dùng và hỗ trợ chăm sóc khách hàng tự động.
 
-Nhờ tư duy kiến trúc nền tảng, các chuỗi nhà thuốc ứng dụng Novixa có thể dễ dàng quản lý từ 1 đến hàng trăm điểm bán trên cùng một giao diện điều hành tập trung mà vẫn đảm bảo tính tuân thủ pháp lý tối đa.
+Nhờ tư duy kiến trúc nền tảng, các chuỗi nhà thuốc dùng Novixa có thể quản lý nhiều điểm bán trên cùng một giao diện điều hành tập trung, đồng thời được hỗ trợ trong việc tuân thủ quy định.
 
 ## 5. Lộ trình 5 bước xây dựng nền tảng doanh nghiệp thành công
 

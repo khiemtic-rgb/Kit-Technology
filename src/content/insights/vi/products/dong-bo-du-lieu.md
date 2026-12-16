@@ -53,8 +53,8 @@ Sự cố mất kết nối mạng Internet là điều khó tránh khỏi trong
 
 Việc áp dụng cơ chế đồng bộ dữ liệu toàn diện của Novixa mang lại những giá trị thiết thực trong quản trị và vận hành hằng ngày:
 
-- **Tiết kiệm tới 80% thời gian báo cáo:** Theo kinh nghiệm vận hành triển khai tại các nhà thuốc, việc loại bỏ khâu nhập liệu thủ công lên Cổng Dược Quốc Gia giúp dược sĩ tiết kiệm hàng giờ đồng hồ mỗi ngày để tập trung vào chuyên môn tư vấn.
-- **Giảm thiểu tối đa sai sót nhân sự:** Loại bỏ hoàn toàn tình trạng gõ nhầm số lượng, sai lệch giá niêm yết hay quên cập nhật số lô, hạn dùng giữa các ca làm việc.
+- **Tiết kiệm thời gian báo cáo:** Loại bỏ khâu nhập liệu thủ công lên Cổng Dược Quốc Gia giúp dược sĩ có thêm thời gian để tập trung vào chuyên môn tư vấn.
+- **Giảm thiểu tối đa sai sót nhân sự:** Hạn chế tình trạng gõ nhầm số lượng, sai lệch giá niêm yết hay quên cập nhật số lô, hạn dùng giữa các ca làm việc.
 - **Tối ưu hóa quản lý dòng tiền và hàng tồn:** Quản lý có thể theo dõi doanh thu, báo cáo xuất nhập tồn của toàn bộ hệ thống từ bất kỳ đâu thông qua thiết bị di động với dữ liệu chính xác theo thời gian thực.
 - **Đảm bảo tính tuân thủ pháp lý:** Nhà thuốc luôn trong tư thế sẵn sàng đối với các đợt kiểm tra định kỳ của Sở Y tế nhờ dữ liệu liên thông đầy đủ, chuẩn xác.
 

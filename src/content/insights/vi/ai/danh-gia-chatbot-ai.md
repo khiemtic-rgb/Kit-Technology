@@ -58,7 +58,7 @@ Tùy vào bài toán cụ thể, doanh nghiệp có thể lựa chọn các hư�
 | **Fine-tuning LLM** | Định hình phong cách ngôn ngữ sâu, tối ưu định dạng chuyên biệt | Chi phí cao, khó cập nhật kiến thức mới hàng ngày | Các ngành đặc thù cần thuật ngữ chuẩn hóa cao |
 | **Hybrid (RAG + Agent + Fine-tuned Model)** | Cân bằng tối ưu giữa kiến thức động và khả năng thực thi tác vụ | Kiến trúc phức tạp, đòi hỏi đội ngũ AI chuyên sâu | Nền tảng SaaS chuyên ngành, hệ sinh thái quản trị lớn |
 
-Theo kinh nghiệm vận hành thực tế tại KIT Technology, phần lớn doanh nghiệp Việt Nam đạt hiệu quả ROI cao nhất khi bắt đầu với kiến trúc RAG được tối ưu hóa: sử dụng các kỹ thuật Advanced RAG như Hybrid Search (kết hợp Dense Vector và Sparse Keyword Search) cùng lớp Reranker để tăng độ chính xác của tài liệu tham chiếu.
+Với nhiều doanh nghiệp, một điểm khởi đầu hợp lý là kiến trúc RAG được tối ưu hóa: sử dụng các kỹ thuật Advanced RAG như Hybrid Search (kết hợp Dense Vector và Sparse Keyword Search) cùng lớp Reranker để tăng độ chính xác của tài liệu tham chiếu.
 
 ---
 
