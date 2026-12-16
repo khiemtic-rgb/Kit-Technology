@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { t, type Locale } from '../i18n';
 import { getAlternateLocalePath, contactPath, getLocaleFromPath } from '../lib/routes';
 import { mainNav } from '../lib/site-map';
-import { serviceGroups, serviceHref, SERVICES_PATH, REQUEST_PATH } from '../lib/services';
+import { serviceClusters, serviceHref, clusterHref, SERVICES_PATH, REQUEST_PATH } from '../lib/services';
 
 interface Props {
   locale?: Locale;
@@ -35,7 +35,7 @@ function isActive(href: string): boolean {
 <header class="site-header">
   <div class="container header-inner">
     <a href={home} class="logo">
-      <img class="logo-img" src="/images/logo-kit-mark.png" alt={m.meta.siteName} width="200" height="48" decoding="async" />
+      <img class="logo-img" src="/images/logo-kit-header.png" alt={m.meta.siteName} width="225" height="120" decoding="async" />
     </a>
 
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
@@ -61,14 +61,17 @@ function isActive(href: string): boolean {
                 </button>
                 <div class="mega-panel" data-mega-panel>
                   <div class="mega-grid">
-                    {serviceGroups.map((s) => (
-                      <a class:list={['mega-item', { 'is-pending': s.status !== 'live' }]} href={serviceHref(s)}>
-                        <span class="mega-icon"><Icon name={s.icon} size={20} /></span>
-                        <span class="mega-text">
-                          <span class="mega-name"><span class="mega-n">{s.n}</span> {s.name}</span>
-                          <span class="mega-short">{s.short}</span>
-                        </span>
-                      </a>
+                    {serviceClusters.map((c) => (
+                      <div class="mega-col">
+                        <a class="mega-cluster" href={clusterHref(c.key)}>{c.title}</a>
+                        <ul>
+                          {c.services.map((s) => (
+                            <li>
+                              <a class="mega-item" href={serviceHref(s)}>{s.label}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
                   </div>
                   <div class="mega-foot">
@@ -160,6 +163,7 @@ function isActive(href: string): boolean {
   }
 
   .header-inner {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -333,7 +337,8 @@ function isActive(href: string): boolean {
     }
   }
   .nav-mega {
-    position: relative;
+    /* static: the panel is positioned against .header-inner, i.e. the content column */
+    position: static;
     display: flex;
     align-items: center;
   }
@@ -350,10 +355,9 @@ function isActive(href: string): boolean {
 
   .mega-panel {
     position: absolute;
-    top: calc(100% + 0.6rem);
-    left: 50%;
-    transform: translateX(-38%);
-    width: min(940px, 92vw);
+    top: 100%;
+    left: 0;
+    right: 0;
     padding: 1.1rem;
     background: #fff;
     border: 1px solid var(--color-border);
@@ -370,8 +374,8 @@ function isActive(href: string): boolean {
     position: absolute;
     left: 0;
     right: 0;
-    top: -0.8rem;
-    height: 0.8rem;
+    top: -1rem;
+    height: 1rem;
   }
 
   @media (min-width: 981px) {
@@ -384,62 +388,47 @@ function isActive(href: string): boolean {
 
   .mega-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.25rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 1.5rem;
+  }
+
+  .mega-col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mega-cluster {
+    display: block;
+    margin: 0 0 0.35rem;
+    padding: 0.35rem 0.6rem 0.6rem;
+    border-bottom: 2px solid var(--color-primary);
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--color-navy);
+    white-space: nowrap;
+  }
+
+  .mega-cluster:hover {
+    color: var(--color-primary);
+    text-decoration: none;
   }
 
   .mega-item {
-    display: flex;
-    gap: 0.7rem;
-    padding: 0.7rem;
-    border-radius: 12px;
-    color: var(--color-navy);
+    display: block;
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px;
+    color: #3d4f6e;
+    font-weight: 600;
+    font-size: 0.9rem;
     text-decoration: none;
+    white-space: nowrap;
   }
 
   .mega-item:hover {
     background: var(--color-gray);
+    color: var(--color-primary);
     text-decoration: none;
-  }
-
-  .mega-icon {
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    width: 2.3rem;
-    height: 2.3rem;
-    border-radius: 10px;
-    background: var(--color-accent-light);
-    color: var(--color-primary);
-  }
-
-  .mega-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    min-width: 0;
-  }
-
-  .mega-name {
-    font-weight: 700;
-    font-size: 0.9rem;
-    line-height: 1.3;
-  }
-
-  .mega-n {
-    color: var(--color-primary);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .mega-short {
-    font-size: 0.8rem;
-    line-height: 1.4;
-    color: var(--color-muted);
-  }
-
-  .mega-item.is-pending .mega-icon {
-    background: #f1f3f7;
-    color: #8a97ad;
   }
 
   .mega-foot {
@@ -528,11 +517,19 @@ function isActive(href: string): boolean {
     }
 
     .mega-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 1rem;
     }
 
-    .mega-short {
-      display: none;
+    .mega-cluster {
+      white-space: normal;
+      font-size: 0.85rem;
+      padding: 0.3rem 0 0.4rem;
+    }
+
+    .mega-item {
+      white-space: normal;
+      padding: 0.4rem 0;
     }
 
     .mega-foot span {

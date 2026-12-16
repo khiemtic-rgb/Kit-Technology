@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Icon from '../../../components/Icon.astro';
+import CtaBand from '../../../components/kit/CtaBand.astro';
+import Breadcrumbs from '../../../components/kit/Breadcrumbs.astro';
+import { sectors } from '../../../lib/sectors';
+import { getService, serviceHref, REQUEST_PATH, SERVICES_PATH } from '../../../lib/services';
+import '../../../styles/kit.css';
+
+const PATH = '/vi/giai-phap/';
+const rows = sectors.map((s) => ({
+  ...s,
+  links: s.services.map(getService).filter((x) => x && x.status === 'live'),
+}));
+---
+
+<BaseLayout
+  title="Giải pháp CNTT theo ngành"
+  description="Nhu cầu công nghệ thông tin thường gặp của cơ quan, trường học, doanh nghiệp sản xuất, thương mại, y tế, hợp tác xã và doanh nghiệp nhỏ, và dịch vụ KIT có thể giúp."
+  locale="vi"
+  canonicalPath={PATH}
+>
+  <Fragment slot="head">
+    <Breadcrumbs items={[{ label: 'Trang chủ', href: '/vi/' }, { label: 'Giải pháp', href: PATH }]} />
+  </Fragment>
+  <Header slot="header" locale="vi" />
+
+  <section class="gp-hero">
+    <div class="container gp-hero-grid">
+      <div>
+        <nav class="gp-crumbs" aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Giải pháp</span></nav>
+        <h1>Giải pháp theo ngành</h1>
+      </div>
+      <p>
+        Mỗi ngành có những việc CNTT hay gặp. Dưới đây là các nhu cầu thường gặp và dịch vụ phù hợp. Đơn vị của bạn có thể
+        cần nhiều hơn hoặc ít hơn; KIT khảo sát trước khi đề xuất.
+      </p>
+    </div>
+  </section>
+
+  <section class="gp-list" aria-label="Các ngành">
+    <div class="container">
+      <ol>
+        {
+          rows.map((s) => (
+            <li>
+              <span class="gp-icon"><Icon name={s.icon} size={24} /></span>
+              <h2>{s.name}</h2>
+              <p class="gp-needs">{s.needs}</p>
+              <p class="gp-links">
+                {s.links.map((l) => (
+                  <a href={serviceHref(l!)}>{l!.label}</a>
+                ))}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="gp-note">
+    <div class="container gp-note-grid">
+      <h2>Ngành của bạn không có ở đây?</h2>
+      <div>
+        <p>Hãy mô tả việc đang vướng. KIT sẽ hỏi thêm và cho biết việc đó thuộc dịch vụ nào, cần làm gì trước.</p>
+        <p class="gp-note-links">
+          <a href={REQUEST_PATH}>Gửi yêu cầu <Icon name="arrowRight" size={16} /></a>
+          <a href={SERVICES_PATH}>Xem tất cả dịch vụ <Icon name="arrowRight" size={16} /></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand pagePath={PATH} title="Gửi yêu cầu nhanh" />
+  <Footer slot="footer" locale="vi" />
+</BaseLayout>
+
+<style>
+  .gp-hero {
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem);
+    background: var(--color-gray);
+  }
+
+  .gp-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem 3rem;
+    align-items: end;
+  }
+
+  .gp-crumbs {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+  }
+
+  .gp-hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+
+  .gp-hero p {
+    margin: 0;
+    color: #3d4f6e;
+    font-size: 1.05rem;
+  }
+
+  .gp-list {
+    padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3rem, 6vw, 5rem);
+  }
+
+  .gp-list ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gp-list li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 0.9fr) minmax(0, 1.1fr) minmax(0, 0.8fr);
+    gap: 0.5rem 1.75rem;
+    align-items: start;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .gp-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: var(--color-accent-light);
+    color: var(--color-primary);
+  }
+
+  .gp-list h2 {
+    margin: 0.4rem 0 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .gp-needs {
+    margin: 0.4rem 0 0;
+    color: var(--color-muted);
+  }
+
+  .gp-links {
+    margin: 0.3rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .gp-links a {
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .gp-links a::after {
+    content: ' →';
+  }
+
+  .gp-note {
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
+    background: var(--color-navy);
+    color: #c9d6ea;
+  }
+
+  .gp-note-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1.5rem 3rem;
+  }
+
+  .gp-note h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+  }
+
+  .gp-note p {
+    margin: 0 0 1rem;
+  }
+
+  .gp-note-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .gp-note-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  @media (max-width: 900px) {
+    .gp-hero-grid,
+    .gp-note-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .gp-list li {
+      grid-template-columns: 2.75rem 1fr;
+    }
+
+    .gp-needs,
+    .gp-links {
+      grid-column: 2;
+    }
+
+    .gp-links {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.25rem;
+    }
+  }
+</style>

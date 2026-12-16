@@ -3,12 +3,11 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import Icon from '../../../components/Icon.astro';
-import PageHero from '../../../components/kit/PageHero.astro';
-import ServiceGrid from '../../../components/kit/ServiceGrid.astro';
-import ProcessSteps from '../../../components/kit/ProcessSteps.astro';
+import SiteImage from '../../../components/kit/SiteImage.astro';
 import CtaBand from '../../../components/kit/CtaBand.astro';
 import Breadcrumbs from '../../../components/kit/Breadcrumbs.astro';
-import { PROCESS_PATH, REQUEST_PATH, SERVICES_PATH, liveServices } from '../../../lib/services';
+import { PROCESS_PATH, REQUEST_PATH, SERVICES_PATH, liveServices, serviceClusters, serviceHref } from '../../../lib/services';
+import type { SiteImageKey } from '../../../lib/site-images';
 import '../../../styles/kit.css';
 
 const itemList = {
@@ -19,14 +18,14 @@ const itemList = {
     '@type': 'ListItem',
     position: i + 1,
     name: s.name,
-    url: `https://kittech.vn${SERVICES_PATH}${s.slug}/`,
+    url: `https://kittech.vn${serviceHref(s)}`,
   })),
 };
 ---
 
 <BaseLayout
   title="Dịch vụ công nghệ thông tin"
-  description="12 nhóm dịch vụ CNTT của KIT Technology: tư vấn chuyển đổi số, phần mềm, hạ tầng, cloud, AI, số hóa dữ liệu, website, nội dung số, điện nhẹ, bảo trì và đào tạo."
+  description="Dịch vụ CNTT của KIT Technology tại Thái Nguyên: phần mềm và AI, website và nội dung số, thiết bị, mạng, máy chủ, camera, bảo trì, tư vấn chuyển đổi số và đào tạo."
   keywords="dịch vụ CNTT Thái Nguyên, công ty công nghệ thông tin Thái Nguyên, dịch vụ công nghệ thông tin"
   locale="vi"
   canonicalPath={SERVICES_PATH}
@@ -37,55 +36,243 @@ const itemList = {
   </Fragment>
   <Header slot="header" locale="vi" />
 
-  <PageHero
-    eyebrow="Dịch vụ"
-    title="Dịch vụ công nghệ thông tin cho doanh nghiệp và tổ chức"
-    lead="Khách hàng có thể cần website, phần mềm, máy chủ, mạng, thiết bị, AI hay một dự án CNTT tổng thể. KIT tiếp nhận các nhu cầu đó, tư vấn phương án và tổ chức triển khai, trực tiếp hoặc cùng đối tác chuyên môn."
-    crumbs={[{ label: 'Trang chủ', href: '/vi/' }, { label: 'Dịch vụ' }]}
-  >
-    <div class="k-actions">
-      <a class="btn btn-primary" href={REQUEST_PATH}>Yêu cầu tư vấn <Icon name="arrowRight" size={16} /></a>
-      <a class="btn btn-secondary" href={`${REQUEST_PATH}?loai=bao-gia#contact-form`}>Nhận báo giá</a>
-    </div>
-  </PageHero>
-
-  <section class="k-section">
+  <section class="dv-hero">
     <div class="container">
-      <h2 class="k-h2">12 nhóm dịch vụ</h2>
-      <p class="k-lead">Mỗi nhóm có trang riêng giới thiệu các dịch vụ chi tiết, tình huống thường gặp và câu hỏi hay được hỏi.</p>
-      <ServiceGrid />
+      <nav class="dv-crumbs" aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Dịch vụ</span></nav>
+      <h1>Dịch vụ công nghệ thông tin</h1>
+      <p class="dv-lead">
+        Bốn nhóm việc, một đầu mối liên hệ. KIT tư vấn và tổ chức triển khai, trực tiếp hoặc cùng đối tác chuyên môn.
+      </p>
+      <nav class="dv-jump" aria-label="Nhóm dịch vụ">
+        {serviceClusters.map((c) => <a href={`#${c.key}`}>{c.title}</a>)}
+      </nav>
     </div>
   </section>
 
-  <section class="k-section k-section-alt">
-    <div class="container k-split">
+  {
+    serviceClusters.map((c, i) => (
+      <section id={c.key} class:list={['dv-cluster', { 'dv-alt': i % 2 === 1 }]} aria-labelledby={`h-${c.key}`}>
+        <div class="container dv-grid">
+          <div class="dv-media">
+            <SiteImage name={c.image as SiteImageKey} sizes="(min-width: 900px) 40vw, 100vw" />
+          </div>
+          <div class="dv-body">
+            <h2 id={`h-${c.key}`}>{c.title}</h2>
+            <p class="dv-clead">{c.lead}</p>
+            <ul>
+              {c.services.map((s) => (
+                <li>
+                  <a href={serviceHref(s)}>
+                    <strong>{s.label}</strong>
+                    <span>{s.short}</span>
+                    <Icon name="arrowRight" size={18} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="dv-note">
+    <div class="container dv-note-grid">
+      <h2>Chưa biết việc của mình thuộc nhóm nào?</h2>
       <div>
-        <p class="k-eyebrow">Cách KIT làm việc</p>
-        <h2 class="k-h2">Không cần biết trước mình cần dịch vụ nào</h2>
-        <p class="k-lead">
-          Nhiều khách hàng chỉ biết vấn đề đang gặp: mạng chậm, số liệu không khớp, website không ai cập nhật. Hãy mô tả vấn đề.
-          KIT khảo sát, xác định nhóm dịch vụ phù hợp và đề xuất phương án, kể cả khi việc cần làm thuộc nhiều nhóm cùng lúc.
+        <p>
+          Hãy mô tả vấn đề đang gặp: mạng chậm, số liệu không khớp, website không ai cập nhật. KIT khảo sát, chọn nhóm dịch
+          vụ phù hợp và đề xuất phương án, kể cả khi việc cần làm thuộc nhiều nhóm.
         </p>
-        <a class="k-link" href={PROCESS_PATH}>Xem quy trình 6 bước <Icon name="arrowRight" size={16} /></a>
+        <p class="dv-note-links">
+          <a href={REQUEST_PATH}>Gửi yêu cầu <Icon name="arrowRight" size={16} /></a>
+          <a href={PROCESS_PATH}>Quy trình hợp tác <Icon name="arrowRight" size={16} /></a>
+        </p>
       </div>
-      <ul class="k-checks">
-        <li><Icon name="check" size={18} /><span>Một đầu mối liên hệ cho mọi hạng mục, kể cả khi có đối tác cùng tham gia.</span></li>
-        <li><Icon name="check" size={18} /><span>Báo giá theo phạm vi rõ ràng, chia giai đoạn khi dự án lớn.</span></li>
-        <li><Icon name="check" size={18} /><span>Nghiệm thu có biên bản, bàn giao kèm tài liệu hướng dẫn.</span></li>
-        <li><Icon name="check" size={18} /><span>Hỗ trợ sau bàn giao theo cam kết ghi trong hợp đồng.</span></li>
-      </ul>
     </div>
   </section>
 
-  <section class="k-section k-section-dark">
-    <div class="container">
-      <p class="k-eyebrow">How KIT Works</p>
-      <h2 class="k-h2">Quy trình hợp tác</h2>
-      <ProcessSteps />
-      <p class="k-motto">Một đầu mối làm việc – Một quy trình quản lý – Nhiều nguồn lực công nghệ.</p>
-    </div>
-  </section>
-
-  <CtaBand pagePath={SERVICES_PATH} />
+  <CtaBand pagePath={SERVICES_PATH} title="Gửi yêu cầu nhanh" />
   <Footer slot="footer" locale="vi" />
 </BaseLayout>
+
+<style>
+  .dv-hero {
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem);
+    background: var(--color-gray);
+  }
+
+  .dv-crumbs {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+  }
+
+  .dv-hero h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .dv-lead {
+    margin: 0 0 1.75rem;
+    max-width: 60ch;
+    font-size: 1.08rem;
+    color: #3d4f6e;
+  }
+
+  .dv-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .dv-jump a {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-navy);
+    font-weight: 700;
+    font-size: 0.92rem;
+    border: 1px solid #d7e0ee;
+  }
+
+  .dv-jump a:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .dv-cluster {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    scroll-margin-top: 4.5rem;
+  }
+
+  .dv-alt {
+    background: #f6f8fc;
+  }
+
+  .dv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .dv-alt .dv-media {
+    order: 2;
+  }
+
+  .dv-media :global(.si) {
+    border-radius: 14px;
+  }
+
+  .dv-body h2 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: -0.02em;
+  }
+
+  .dv-clead {
+    margin: 0 0 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .dv-body ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .dv-body li a {
+    display: grid;
+    grid-template-columns: 13.5rem 1fr auto;
+    gap: 0.25rem 1.25rem;
+    align-items: center;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-navy);
+  }
+
+  .dv-body li a:hover {
+    text-decoration: none;
+  }
+
+  .dv-body li a:hover strong {
+    color: var(--color-primary);
+  }
+
+  .dv-body li span {
+    color: var(--color-muted);
+    font-size: 0.92rem;
+  }
+
+  .dv-body li :global(svg) {
+    color: var(--color-primary);
+  }
+
+  .dv-note {
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
+    background: var(--color-navy);
+    color: #c9d6ea;
+  }
+
+  .dv-note-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1.5rem 3rem;
+  }
+
+  .dv-note h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .dv-note p {
+    margin: 0 0 1rem;
+  }
+
+  .dv-note-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .dv-note-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  @media (max-width: 860px) {
+    .dv-grid,
+    .dv-note-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dv-alt .dv-media {
+      order: 0;
+    }
+
+    .dv-body li a {
+      grid-template-columns: 1fr auto;
+    }
+
+    .dv-body li span {
+      grid-column: 1;
+    }
+
+    .dv-body li :global(svg) {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+  }
+</style>

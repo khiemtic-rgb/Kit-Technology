@@ -1,12 +1,12 @@
 ---
 import Icon from '../Icon.astro';
-import { serviceGroups, serviceHref, type ServiceGroup } from '../../lib/services';
+import { liveServices, serviceHref, type ServiceGroup } from '../../lib/services';
 
 interface Props {
   items?: ServiceGroup[];
 }
 
-const { items = serviceGroups } = Astro.props;
+const { items = liveServices } = Astro.props;
 ---
 
 <div class="k-svc-grid">

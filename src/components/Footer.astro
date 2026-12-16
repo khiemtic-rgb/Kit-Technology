@@ -4,7 +4,8 @@ import { t, type Locale } from '../i18n';
 import { getAlternateLocalePath, getLocaleFromPath } from '../lib/routes';
 import { pageUrl } from '../lib/site-map';
 import { privacyPath } from '../lib/consent';
-import { serviceGroups, serviceHref, PROCESS_PATH, REQUEST_PATH } from '../lib/services';
+import { serviceClusters, clusterHref, PROCESS_PATH, REQUEST_PATH, SERVICES_PATH } from '../lib/services';
+import { liveProducts, productLabel, productHref } from '../lib/products';
 
 interface Props {
   locale?: Locale;
@@ -22,14 +23,15 @@ const alternatePath = getAlternateLocalePath(Astro.url.pathname);
 const viColumns = [
   {
     title: 'Dịch vụ',
-    links: serviceGroups.map((s) => ({ label: s.name, href: serviceHref(s) })),
+    links: [
+      ...serviceClusters.map((c) => ({ label: c.title, href: clusterHref(c.key) })),
+      { label: 'Tất cả dịch vụ', href: SERVICES_PATH },
+    ],
   },
   {
-    title: 'Sản phẩm do KIT phát triển',
+    title: 'Sản phẩm',
     links: [
-      { label: 'Novixa — quản lý nhà thuốc', href: 'https://novixa.vn/vi', external: true },
-      { label: 'Famixa — ứng dụng gia đình', href: 'https://famixa.vn/vi', external: true },
-      { label: 'Thái Nguyên Life', href: 'https://thainguyenlife.vn', external: true },
+      ...liveProducts.map((p) => ({ label: productLabel(p), href: productHref(p).href, external: productHref(p).external })),
       { label: 'Tất cả sản phẩm', href: pageUrl('vi', 'san-pham') },
     ],
   },
@@ -95,11 +97,10 @@ const social = [
       <a class="footer-logo-link" href={vi ? '/vi/' : '/en/'}>
         <img
           class="footer-logo"
-          src="/images/logo-kit-footer.png"
+          src="/images/logo-kit-footer-clean.png"
           alt={m.meta.siteName}
           width="200"
           height="48"
-          loading="lazy"
           decoding="async"
         />
       </a>
@@ -200,12 +201,12 @@ const social = [
   @media (min-width: 1100px) {
     .footer-top {
       grid-template-columns:
-        minmax(240px, 1.4fr)
-        minmax(100px, 0.7fr)
-        minmax(120px, 0.85fr)
-        minmax(110px, 0.8fr)
-        minmax(240px, 1.25fr);
-      column-gap: 1.75rem;
+        minmax(220px, 1.2fr)
+        max-content
+        max-content
+        max-content
+        minmax(220px, 1.1fr);
+      column-gap: 2.5rem;
       row-gap: 0;
     }
   }
@@ -300,6 +301,12 @@ const social = [
 
 
 
+  @media (min-width: 1100px) {
+    .footer-col:not(.footer-contact) .footer-links a {
+      white-space: nowrap;
+    }
+  }
+
   .footer-legal {
     color: #fff;
     font-weight: 600;
@@ -307,6 +314,40 @@ const social = [
 
   .footer-contact li {
     line-height: 1.45;
+  }
+
+  @media (max-width: 759px) {
+    .site-footer {
+      padding-top: 2.5rem;
+    }
+
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .footer-brand,
+    .footer-contact,
+    .footer-col:first-of-type {
+      grid-column: 1 / -1;
+    }
+
+    .footer-col:first-of-type .footer-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem 1.25rem;
+    }
+
+    .footer-desc,
+    .footer-social {
+      display: none;
+    }
+
+    .footer-links {
+      gap: 0.45rem;
+      font-size: 0.85rem;
+    }
   }
 
   .footer-bottom {

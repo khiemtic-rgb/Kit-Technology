@@ -7,7 +7,7 @@
  * and the HTML default (general consultation, group "Khác") works without JavaScript.
  */
 import { CONSENT_VERSION, privacyPath } from '../../lib/consent';
-import { budgetOptions, requestTypes, serviceGroups } from '../../lib/services';
+import { budgetOptions, requestTypes, serviceClusters } from '../../lib/services';
 
 interface Props {
   variant?: 'full' | 'short';
@@ -22,7 +22,11 @@ const { variant = 'full', pagePath, group, title, intro } = Astro.props;
 const full = variant === 'full';
 const page = pagePath.endsWith('/') ? pagePath : `${pagePath}/`;
 const privacyHref = privacyPath('vi');
-const groupOptions = [...serviceGroups.map((s) => ({ value: s.slug, label: `${s.n}. ${s.name}` })), { value: 'khac', label: 'Khác / chưa rõ nhóm nào' }];
+const groupOptions = serviceClusters.map((c) => ({
+  title: c.title,
+  options: c.services.map((s) => ({ value: s.slug, label: s.label, sent: `${c.title}: ${s.name}` })),
+}));
+const otherOption = { value: 'khac', label: 'Khác / chưa rõ', sent: 'Khác / chưa rõ nhóm nào' };
 const defaultType = requestTypes[0];
 ---
 
@@ -114,12 +118,19 @@ const defaultType = requestTypes[0];
         <label for={`rq-group-${variant}`}>Nhóm nhu cầu *</label>
         <select id={`rq-group-${variant}`} name="service_group" required data-rq-group>
           {
-            groupOptions.map((o) => (
-              <option value={o.label} data-slug={o.value} selected={group ? o.value === group : o.value === 'khac'}>
-                {o.label}
-              </option>
+            groupOptions.map((g) => (
+              <optgroup label={g.title}>
+                {g.options.map((o) => (
+                  <option value={o.sent} data-slug={o.value} selected={o.value === group}>
+                    {o.label}
+                  </option>
+                ))}
+              </optgroup>
             ))
           }
+          <option value={otherOption.sent} data-slug={otherOption.value} selected={!group || group === 'khac'}>
+            {otherOption.label}
+          </option>
         </select>
       </div>
 
@@ -239,6 +250,13 @@ const defaultType = requestTypes[0];
     if (nhom && groupSelect) {
       const opt = Array.from(groupSelect.options).find((o) => o.dataset.slug === nhom);
       if (opt) opt.selected = true;
+    }
+
+    // ?san-pham=KIT Video → start the message so the visitor only adds details.
+    const sanPham = params.get('san-pham');
+    const msg = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    if (sanPham && msg && !msg.value) {
+      msg.value = `Tôi muốn xem thử ${sanPham.slice(0, 60)}. `;
     }
 
     if (params.get('sent') === '1') {
