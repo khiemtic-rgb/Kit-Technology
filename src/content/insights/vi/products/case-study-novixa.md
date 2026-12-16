@@ -5,7 +5,7 @@ locale: vi
 category: products
 section: products
 publishDate: 2026-08-16
-draft: false
+draft: true
 translationId: nv-case
 tags: ['novixa', 'phan-mem-nha-thuoc', 'chuyen-doi-so-y-te', 'case-study']
 keywords: ['case study novixa', 'phần mềm quản lý nhà thuốc novixa', 'quản lý tồn kho dược phẩm', 'liên thông cơ sở dữ liệu dược quốc gia', 'chuyển đổi số nhà thuốc']

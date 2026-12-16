@@ -7,6 +7,15 @@
  */
 import { bumpPageView, handleStatsApi } from './stats-api.mjs';
 
+/**
+ * Temporary (302) redirects for pages that are being updated.
+ * Remove (or change to 301) when the page is back. Keys and values use a trailing slash.
+ */
+const TEMP_REDIRECTS = {
+  // Temporary redirect while the page is being updated.
+  '/vi/blog/products/case-study-novixa/': '/vi/san-pham/novixa/',
+};
+
 async function triggerGithubWorkflow(env) {
   if (!env.GITHUB_PAT) {
     console.warn('GITHUB_PAT not set — skip workflow dispatch');
@@ -46,6 +55,12 @@ export default {
 
     if (url.pathname === '/' || url.pathname === '') {
       return Response.redirect(`${url.origin}/vi/`, 301);
+    }
+
+    const slashPath = url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`;
+    const tempTarget = TEMP_REDIRECTS[slashPath];
+    if (tempTarget) {
+      return Response.redirect(`${url.origin}${tempTarget}`, 302);
     }
 
     // Permanent trailing slash — Cloudflare static dirs return 200 on /path/, 307 without.
