@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PrivacyPolicy from '../../components/PrivacyPolicy.astro';
+import { getPrivacyPolicy } from '../../content/privacy';
+import { PRIVACY_POLICY_DRAFT } from '../../lib/consent';
+import '../../styles/global.css';
+
+const policy = getPrivacyPolicy('vi');
+---
+
+<BaseLayout
+  title={policy.title}
+  description={policy.description}
+  locale="vi"
+  canonicalPath="/vi/chinh-sach-bao-mat-du-lieu"
+  noIndex={PRIVACY_POLICY_DRAFT}
+>
+  <Header slot="header" locale="vi" />
+  <section class="section">
+    <div class="container">
+      <PrivacyPolicy locale="vi" />
+    </div>
+  </section>
+  <Footer slot="footer" locale="vi" />
+</BaseLayout>

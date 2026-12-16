@@ -2,12 +2,20 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kittech",
   "main": "workers/site.mjs",
+  "build": {
+    "command": "node scripts/check-privacy-ready.mjs"
+  },
   "compatibility_date": "2026-07-03",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page"
   },
+  "send_email": [{ "name": "LEAD_EMAIL" }],
+  "kv_namespaces": [{ "binding": "STATS_KV", "id": "92a5d8cb88f149dda0cb76eab14ababd" }],
+  "d1_databases": [
+    { "binding": "LEADS_DB", "database_name": "kittech-leads", "database_id": "426d25ee-cce2-4e6f-b663-604fb1ecbaad" }
+  ],
   "triggers": {
     "crons": ["0 22 * * *", "0 23 * * *", "0 0 * * *"]
   }

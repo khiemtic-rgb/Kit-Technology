@@ -177,9 +177,12 @@
     "phoneTel": "+84984660399",
     "emailLabel": "Email",
     "emailAddress": "contact@kittech.vn",
-    "formNote": "Nội dung form được gửi tới email KIT Technology.",
+    "formNote": "Thông tin bạn gửi được lưu trên hạ tầng Cloudflare của website và gửi thông báo tới hộp thư của Ban Giám đốc KIT Technology.",
     "successTitle": "Đã gửi tin nhắn",
     "successMessage": "Cảm ơn bạn! Chúng tôi sẽ phản hồi qua số điện thoại hoặc email bạn cung cấp.",
+    "errorTitle": "Chưa gửi được",
+    "errorMessage": "Hệ thống chưa nhận được yêu cầu. Vui lòng kiểm tra các ô bắt buộc và thử lại, hoặc gọi 0984.660.399.",
+    "errorRate": "Bạn đã gửi nhiều lần trong thời gian ngắn. Vui lòng thử lại sau ít phút hoặc gọi 0984.660.399.",
     "formSubject": "Liên hệ từ kittech.vn",
     "addressLabel": "Địa chỉ",
     "addressLines": [
@@ -193,7 +196,11 @@
     "demoIntro": "Để lại thông tin — chúng tôi sẽ liên hệ demo Novixa hoặc giải pháp phù hợp.",
     "demoSubmit": "Gửi đăng ký Demo",
     "demoPlaceholder": "Tên doanh nghiệp, nhu cầu demo, sản phẩm quan tâm…",
-    "demoFormSubject": "Đăng ký Demo từ kittech.vn"
+    "demoFormSubject": "Đăng ký Demo từ kittech.vn",
+    "consentBefore": "Tôi đồng ý để KIT Technology xử lý dữ liệu cá nhân tôi cung cấp (họ tên, số điện thoại, email, nội dung) để liên hệ và trả lời yêu cầu này, theo ",
+    "consentLink": "Chính sách bảo vệ dữ liệu cá nhân",
+    "consentAfter": ".",
+    "consentRequired": "Vui lòng tích ô đồng ý để gửi."
   },
   "company": {
     "legalName": "Công ty TNHH Truyền thông và Công nghệ KIT",
@@ -218,18 +225,13 @@
       "solutions": "Giải pháp",
       "company": "Công ty"
     },
-    "newsletter": {
-      "title": "Nhận tin từ KIT",
-      "desc": "Đăng ký để nhận những cập nhật mới nhất về sản phẩm và công nghệ.",
-      "placeholder": "Email của bạn",
-      "cta": "Đăng ký",
-      "subject": "Đăng ký bản tin từ kittech.vn"
-    },
     "social": {
       "linkedin": "LinkedIn",
       "facebook": "Facebook",
       "youtube": "YouTube",
       "github": "GitHub"
-    }
+    },
+    "contactTitle": "Liên hệ",
+    "privacyLink": "Chính sách bảo vệ dữ liệu cá nhân"
   }
 }

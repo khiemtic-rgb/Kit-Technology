@@ -24,6 +24,10 @@ export function getAlternateLocalePath(pathname: string): string {
   const locale = getLocaleFromPath(pathname);
   const slug = getSlugFromPath(pathname);
   if (!slug) return homePath(locale === 'vi' ? 'en' : 'vi');
+  // Standalone privacy policy pages
+  if (slug === 'chinh-sach-bao-mat-du-lieu' || slug === 'privacy-policy') {
+    return locale === 'vi' ? '/en/privacy-policy/' : '/vi/chinh-sach-bao-mat-du-lieu/';
+  }
   // Standalone contact pages ↔ company contact hub aliases
   if (slug === 'lien-he' || slug === 'contact') {
     return locale === 'vi' ? pageUrl('en', 'company/contact') : pageUrl('vi', 'gioi-thieu/lien-he');

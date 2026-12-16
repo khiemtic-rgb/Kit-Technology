@@ -181,9 +181,12 @@
     "phoneTel": "+84984660399",
     "emailLabel": "Email",
     "emailAddress": "contact@kittech.vn",
-    "formNote": "Form submissions are sent to KIT Technology email.",
+    "formNote": "Your submission is stored on the website's Cloudflare infrastructure and a notification is emailed to KIT Technology's Board of Directors.",
     "successTitle": "Message sent",
     "successMessage": "Thank you! We will reply via the phone number or email you provided.",
+    "errorTitle": "Not sent",
+    "errorMessage": "We did not receive your request. Please check the required fields and try again, or call +84 984 660 399.",
+    "errorRate": "Too many submissions in a short time. Please try again in a few minutes or call +84 984 660 399.",
     "formSubject": "Contact from kittech.vn",
     "addressLabel": "Address",
     "addressLines": [
@@ -197,7 +200,11 @@
     "demoIntro": "Leave your details — we will contact you for a Novixa or platform demo.",
     "demoSubmit": "Submit demo request",
     "demoPlaceholder": "Company name, demo needs, products of interest…",
-    "demoFormSubject": "Demo request from kittech.vn"
+    "demoFormSubject": "Demo request from kittech.vn",
+    "consentBefore": "I agree that KIT Technology may process the personal data I provide (name, phone number, email, message) to contact me and answer this request, as described in the ",
+    "consentLink": "Personal Data Protection Policy",
+    "consentAfter": ".",
+    "consentRequired": "Please tick the consent box to send."
   },
   "company": {
     "legalName": "Công ty TNHH Truyền thông và Công nghệ KIT",
@@ -222,18 +229,13 @@
       "solutions": "Solutions",
       "company": "Company"
     },
-    "newsletter": {
-      "title": "News from KIT",
-      "desc": "Subscribe for the latest product and technology updates.",
-      "placeholder": "Your email address",
-      "cta": "Subscribe",
-      "subject": "Newsletter signup from kittech.vn"
-    },
     "social": {
       "linkedin": "LinkedIn",
       "facebook": "Facebook",
       "youtube": "YouTube",
       "github": "GitHub"
-    }
+    },
+    "contactTitle": "Contact",
+    "privacyLink": "Personal Data Protection Policy"
   }
 }

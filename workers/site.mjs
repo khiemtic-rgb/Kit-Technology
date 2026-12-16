@@ -6,6 +6,7 @@
  *   CF_ACCOUNT_ID = Cloudflare account id (optional if token can resolve zone account)
  */
 import { bumpPageView, handleStatsApi } from './stats-api.mjs';
+import { LEAD_PATH, handleLeadPost, leadsMaintenance } from './leads.mjs';
 
 /**
  * Temporary (302) redirects for pages that are being updated.
@@ -58,6 +59,11 @@ export default {
     }
 
     const slashPath = url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`;
+
+    // Before the trailing-slash 301: a redirect would turn the POST into a GET.
+    if (slashPath === LEAD_PATH) {
+      return handleLeadPost(request, env, ctx);
+    }
     const tempTarget = TEMP_REDIRECTS[slashPath];
     if (tempTarget) {
       return Response.redirect(`${url.origin}${tempTarget}`, 302);
@@ -81,5 +87,6 @@ export default {
 
   async scheduled(event, env, ctx) {
     ctx.waitUntil(triggerGithubWorkflow(env));
+    ctx.waitUntil(leadsMaintenance(env).catch((err) => console.error('[leads] maintenance', err)));
   },
 };

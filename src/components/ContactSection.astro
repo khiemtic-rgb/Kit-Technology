@@ -1,5 +1,6 @@
 ---
 import { t, type Locale } from '../i18n';
+import { CONSENT_VERSION, privacyPath } from '../lib/consent';
 
 interface Props {
   locale?: Locale;
@@ -10,27 +11,24 @@ const { locale = 'vi', canonicalPath } = Astro.props;
 const m = t(locale);
 const c = m.contact;
 const co = m.company;
-const sent = Astro.url.searchParams.get('sent') === '1';
-const isDemo = Astro.url.searchParams.get('demo') === '1';
-
-const nextUrl = new URL(Astro.url);
-nextUrl.searchParams.set('sent', '1');
-nextUrl.hash = 'contact-form';
+// The site is static: ?sent=1 and ?demo=1 are read in the browser (script below),
+// never at build time. The HTML default is the normal contact form.
+const pagePath = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
+const privacyHref = privacyPath(locale);
 
 const telLink = c.phoneTel ? `tel:${c.phoneTel.replace(/\s/g, '')}` : '';
 const hasPhone = Boolean(c.phoneTel?.trim());
-const formSubject = isDemo ? c.demoFormSubject : c.formSubject;
 ---
 
 <div class="contact-page">
-  {
-    sent && (
-      <div class="contact-alert" role="status">
-        <strong>{c.successTitle}</strong>
-        <p>{c.successMessage}</p>
-      </div>
-    )
-  }
+  <div class="contact-alert" role="status" data-contact-sent hidden>
+    <strong>{c.successTitle}</strong>
+    <p>{c.successMessage}</p>
+  </div>
+  <div class="contact-alert contact-alert-error" role="alert" data-contact-error hidden>
+    <strong>{c.errorTitle}</strong>
+    <p data-contact-error-text data-rate-text={c.errorRate}>{c.errorMessage}</p>
+  </div>
 
   <div class="contact-grid">
     <aside class="card">
@@ -70,25 +68,26 @@ const formSubject = isDemo ? c.demoFormSubject : c.formSubject;
       </div>
 
       <p style="margin-top: 1rem">
-        <a class="btn btn-secondary" href={`${canonicalPath}?demo=1#contact-form`}>
+        <a class="btn btn-secondary" href={`${pagePath}?demo=1#contact-form`}>
           {c.demoCta}
         </a>
       </p>
     </aside>
 
     <div class="card contact-form-wrap" id="contact-form">
-      <h2 class="contact-block-title">{isDemo ? c.demoFormTitle : c.formTitle}</h2>
-      {isDemo && <p class="contact-form-note" style="margin-top: 0">{c.demoIntro}</p>}
+      <h2 class="contact-block-title" data-contact-title data-demo-text={c.demoFormTitle}>{c.formTitle}</h2>
+      <p class="contact-form-note" style="margin-top: 0" data-contact-demo-intro hidden>{c.demoIntro}</p>
       <form
         class="contact-form"
         method="POST"
-        action={`https://formsubmit.co/${encodeURIComponent(c.emailAddress)}`}
+        action="/api/lien-he/"
+        data-contact-form
       >
-        <input type="hidden" name="_subject" value={formSubject} />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value={nextUrl.toString()} />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+        <input type="hidden" name="page" value={pagePath} />
+        <input type="hidden" name="form_type" value="contact" data-demo-value="demo" />
+        <input type="hidden" name="consent_version" value={CONSENT_VERSION} />
+        <input type="hidden" name="consent_at" value="" data-consent-at />
+        <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <label for="name">{c.name} *</label>
         <input id="name" name="name" type="text" required autocomplete="name" />
@@ -100,9 +99,23 @@ const formSubject = isDemo ? c.demoFormSubject : c.formSubject;
         <input id="email" name="email" type="email" autocomplete="email" />
 
         <label for="message">{c.message} *</label>
-        <textarea id="message" name="message" required placeholder={isDemo ? c.demoPlaceholder : undefined}></textarea>
+        <textarea id="message" name="message" required data-demo-placeholder={c.demoPlaceholder}></textarea>
 
-        <button class="btn btn-primary" type="submit">{isDemo ? c.demoSubmit : c.submit}</button>
+        <label class="contact-consent">
+          <input
+            type="checkbox"
+            name="consent"
+            value="yes"
+            required
+            data-consent-box
+            data-required-msg={c.consentRequired}
+          />
+          <span>
+            {c.consentBefore}<a href={privacyHref} target="_blank" rel="noopener">{c.consentLink}</a>{c.consentAfter} *
+          </span>
+        </label>
+
+        <button class="btn btn-primary" type="submit" data-contact-submit data-demo-text={c.demoSubmit}>{c.submit}</button>
         <p class="contact-form-note">{c.formNote}</p>
       </form>
     </div>
@@ -123,7 +136,90 @@ const formSubject = isDemo ? c.demoFormSubject : c.formSubject;
   </div>
 </div>
 
+<script is:inline>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var scope = document;
+
+    if (params.get('sent') === '1') {
+      var alertEl = scope.querySelector('[data-contact-sent]');
+      if (alertEl) alertEl.hidden = false;
+    }
+
+    var err = params.get('error');
+    if (err) {
+      var errEl = scope.querySelector('[data-contact-error]');
+      if (errEl) {
+        errEl.hidden = false;
+        var errText = errEl.querySelector('[data-contact-error-text]');
+        if (err === 'rate' && errText) errText.textContent = errText.getAttribute('data-rate-text');
+      }
+    }
+
+    var form = scope.querySelector('[data-contact-form]');
+    if (!form) return;
+
+    if (params.get('demo') === '1') {
+      var title = scope.querySelector('[data-contact-title]');
+      if (title) title.textContent = title.getAttribute('data-demo-text');
+      var intro = scope.querySelector('[data-contact-demo-intro]');
+      if (intro) intro.hidden = false;
+      var btn = form.querySelector('[data-contact-submit]');
+      if (btn) btn.textContent = btn.getAttribute('data-demo-text');
+      var msg = form.querySelector('textarea[name="message"]');
+      if (msg) msg.placeholder = msg.getAttribute('data-demo-placeholder') || '';
+      form.querySelectorAll('input[data-demo-value]').forEach(function (el) {
+        el.value = el.getAttribute('data-demo-value');
+      });
+    }
+
+    var box = form.querySelector('[data-consent-box]');
+    if (box) {
+      var requiredMsg = box.getAttribute('data-required-msg') || '';
+      box.addEventListener('invalid', function () {
+        box.setCustomValidity(requiredMsg);
+      });
+      box.addEventListener('change', function () {
+        box.setCustomValidity('');
+      });
+    }
+
+    form.addEventListener('submit', function (event) {
+      if (box && !box.checked) {
+        event.preventDefault();
+        box.reportValidity();
+        return;
+      }
+      var at = form.querySelector('[data-consent-at]');
+      if (at) at.value = new Date().toISOString();
+    });
+  })();
+</script>
+
 <style>
+  /* Overrides the global `.contact-form label` / `.contact-form input` field styles. */
+  .contact-consent {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-muted);
+    cursor: pointer;
+    margin: 0 0 1rem;
+  }
+
+  .contact-consent input[type='checkbox'] {
+    width: 1.05rem;
+    height: 1.05rem;
+    padding: 0;
+    margin: 0.15rem 0 0;
+    border-radius: 4px;
+    flex: 0 0 auto;
+    accent-color: var(--color-primary);
+  }
+
   .contact-page {
     display: grid;
     gap: 1.5rem;

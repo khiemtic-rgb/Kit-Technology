@@ -29,6 +29,15 @@ jobs:
             exit 1
           fi
 
+      - name: Require LEAD_TO secret
+        env:
+          LEAD_TO: ${{ secrets.LEAD_TO }}
+        run: |
+          if [ -z "$LEAD_TO" ]; then
+            echo "::error::Repo secret LEAD_TO (mailbox that receives form notifications) is not set."
+            exit 1
+          fi
+
       - name: Install dependencies
         run: npm ci
 
@@ -44,17 +53,24 @@ jobs:
           PUBLIC_CF_WEB_ANALYTICS_TOKEN: ${{ env.PUBLIC_CF_WEB_ANALYTICS_TOKEN || secrets.PUBLIC_CF_WEB_ANALYTICS_TOKEN }}
         run: npm run build
 
+      - name: Require final privacy policy
+        run: node scripts/check-privacy-ready.mjs
+
       - name: Deploy to Cloudflare Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           STATS_VIEW_KEY: ${{ secrets.STATS_VIEW_KEY }}
+          LEAD_TO: ${{ secrets.LEAD_TO }}
         run: |
           node scripts/ensure-stats-kv.mjs
+          node scripts/ensure-leads-d1.mjs
           npm run cf:deploy
           # Secrets for /api/stats/ (Web Analytics GraphQL + zone fallback)
           printf '%s' "$CLOUDFLARE_API_TOKEN" | npx wrangler secret put CF_API_TOKEN --config wrangler.jsonc
           printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | npx wrangler secret put CF_ACCOUNT_ID --config wrangler.jsonc
           # Stats page password lives only in the Worker secret (checked by /api/stats/).
           printf '%s' "$STATS_VIEW_KEY" | npx wrangler secret put STATS_VIEW_KEY --config wrangler.jsonc
+          # Mailbox for form notifications (kept out of the public repo).
+          printf '%s' "$LEAD_TO" | npx wrangler secret put LEAD_TO --config wrangler.jsonc
 

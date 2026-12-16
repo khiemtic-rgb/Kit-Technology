@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import { t, type Locale } from '../i18n';
 import { getAlternateLocalePath, getLocaleFromPath } from '../lib/routes';
 import { pageUrl } from '../lib/site-map';
-import { absoluteUrl } from '../lib/site';
+import { privacyPath } from '../lib/consent';
 
 interface Props {
   locale?: Locale;
@@ -16,7 +16,6 @@ const m = t(locale);
 const f = m.footer;
 const year = new Date().getFullYear();
 const contactHref = vi ? '/vi/lien-he/' : '/en/contact/';
-const newsletterNext = absoluteUrl(`${contactHref}?sent=1#contact-form`);
 const alternatePath = getAlternateLocalePath(Astro.url.pathname);
 
 const columns = [
@@ -109,34 +108,14 @@ const social = [
       ))
     }
 
-    <div class="footer-col footer-newsletter">
-      <p class="footer-col-title">{f.newsletter.title}</p>
-      <p class="footer-newsletter-desc">{f.newsletter.desc}</p>
-      <form
-        class="footer-newsletter-form"
-        method="POST"
-        action={`https://formsubmit.co/${encodeURIComponent(m.contact.emailAddress)}`}
-      >
-        <input type="hidden" name="_subject" value={f.newsletter.subject} />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value={newsletterNext} />
-        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" />
-        <label class="sr-only" for="newsletter-email">{f.newsletter.placeholder}</label>
-        <div class="footer-newsletter-field">
-          <input
-            id="newsletter-email"
-            name="email"
-            type="email"
-            required
-            autocomplete="email"
-            placeholder={f.newsletter.placeholder}
-          />
-          <button type="submit" aria-label={f.newsletter.cta}>
-            <Icon name="arrowRight" size={18} />
-          </button>
-        </div>
-      </form>
+    <div class="footer-col footer-contact">
+      <p class="footer-col-title">{f.contactTitle}</p>
+      <ul class="footer-links">
+        <li><a href={`tel:${m.contact.phoneTel}`}>{m.contact.phoneDisplay}</a></li>
+        <li><a href={`mailto:${m.contact.emailAddress}`}>{m.contact.emailAddress}</a></li>
+        <li><a href={contactHref}>{m.contact.title}</a></li>
+        <li><a href={privacyPath(locale)}>{f.privacyLink}</a></li>
+      </ul>
     </div>
   </div>
 
@@ -164,7 +143,7 @@ const social = [
     align-items: start;
   }
 
-  /* Tablet: brand full width, 3 nav cols, newsletter full */
+  /* Tablet: brand full width, 3 nav cols, contact full */
   @media (min-width: 760px) and (max-width: 1099px) {
     .footer-top {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -175,9 +154,8 @@ const social = [
       grid-column: 1 / -1;
     }
 
-    .footer-newsletter {
+    .footer-contact {
       grid-column: 1 / -1;
-      max-width: 420px;
     }
   }
 
@@ -279,50 +257,11 @@ const social = [
     color: #fff;
   }
 
-  .footer-newsletter-desc {
-    margin: 0 0 0.95rem;
-    line-height: 1.6;
-    color: #9fb3ce;
-  }
 
-  .footer-newsletter-field {
-    display: flex;
-    align-items: stretch;
-    gap: 0.5rem;
-    width: 100%;
-    max-width: 360px;
-  }
 
-  .footer-newsletter-field input[type='email'] {
-    flex: 1;
-    min-width: 0;
-    padding: 0.8rem 0.95rem;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
-    font: inherit;
-  }
 
-  .footer-newsletter-field input[type='email']::placeholder {
-    color: #7d93ae;
-  }
 
-  .footer-newsletter-field button {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    flex: 0 0 3rem;
-    border: none;
-    border-radius: 12px;
-    background: #0a66ff;
-    color: #fff;
-    cursor: pointer;
-  }
 
-  .footer-newsletter-field button:hover {
-    background: #084ecc;
-  }
 
   .footer-bottom {
     display: flex;

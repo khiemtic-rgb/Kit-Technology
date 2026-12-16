@@ -8,7 +8,6 @@ import {
   insightCategoryMeta,
   insightsHubContent,
 } from '../../lib/insights-hub-content';
-import { absoluteUrl } from '../../lib/site';
 import { t } from '../../i18n';
 import InsightsHeroHub from './InsightsHeroHub.astro';
 
@@ -38,7 +37,6 @@ const featuredTags = featured
     ].slice(0, 2)
   : [...p.featured.fallbackTags];
 
-const newsletterNext = absoluteUrl(p.newsletter.nextPath);
 ---
 
 <div class="khub">
@@ -209,39 +207,6 @@ const newsletterNext = absoluteUrl(p.newsletter.nextPath);
       </ul>
     </section>
 
-    <section class="khub-news">
-      <div class="khub-news-icon" aria-hidden="true">
-        <Icon name="mail" size={34} strokeWidth={1.8} />
-      </div>
-      <div class="khub-news-copy">
-        <h2>{p.newsletter.title}</h2>
-        <p>{p.newsletter.desc}</p>
-      </div>
-      <form
-        class="khub-news-form"
-        method="POST"
-        action={`https://formsubmit.co/${encodeURIComponent(m.contact.emailAddress)}`}
-      >
-        <input type="hidden" name="_subject" value={p.newsletter.subject} />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_next" value={newsletterNext} />
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
-        <label class="sr-only" for="khub-newsletter-email">{p.newsletter.placeholder}</label>
-        <input
-          id="khub-newsletter-email"
-          type="email"
-          name="email"
-          required
-          autocomplete="email"
-          placeholder={p.newsletter.placeholder}
-        />
-        <button type="submit">
-          {p.newsletter.cta}
-          <Icon name="arrowRight" size={15} />
-        </button>
-      </form>
-    </section>
   </div>
 </div>
 
@@ -697,78 +662,13 @@ const newsletterNext = absoluteUrl(p.newsletter.nextPath);
     text-decoration: none;
   }
 
-  .khub-news {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) minmax(16rem, 22rem);
-    gap: 1.25rem;
-    align-items: center;
-    margin-bottom: 3.5rem;
-    padding: 1.4rem 1.5rem;
-    border-radius: 1.25rem;
-    color: #fff;
-    background: linear-gradient(115deg, #0a66ff 0%, #2780ff 48%, #4d9bff 100%);
-    box-shadow: 0 16px 36px rgba(10, 102, 255, 0.28);
-  }
 
-  .khub-news-icon {
-    display: grid;
-    place-items: center;
-    width: 4rem;
-    height: 4rem;
-    border-radius: 1rem;
-    background: rgba(255, 255, 255, 0.16);
-  }
 
-  .khub-news-copy h2 {
-    margin: 0 0 0.35rem;
-    font-size: 1.25rem;
-  }
 
-  .khub-news-copy p {
-    margin: 0;
-    opacity: 0.92;
-    font-size: 0.95rem;
-    line-height: 1.5;
-  }
 
-  .khub-news-form {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.3rem 0.3rem 0.3rem 0.9rem;
-    border-radius: 999px;
-    background: #fff;
-  }
 
-  .khub-news-form input[type='email'] {
-    flex: 1;
-    min-width: 0;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    color: var(--color-navy);
-    font: inherit;
-    font-size: 0.92rem;
-  }
 
-  .khub-news-form button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    border: 0;
-    border-radius: 999px;
-    padding: 0.7rem 1rem;
-    background: var(--color-primary);
-    color: #fff;
-    font: inherit;
-    font-weight: 700;
-    font-size: 0.9rem;
-    cursor: pointer;
-  }
 
-  .khub-news-form button:hover {
-    background: #0854d4;
-  }
 
   @media (max-width: 960px) {
     .khub-hero {
@@ -811,9 +711,6 @@ const newsletterNext = absoluteUrl(p.newsletter.nextPath);
     }
 
     .khub-featured,
-    .khub-news {
-      grid-template-columns: 1fr;
-    }
 
     .khub-grid {
       grid-template-columns: 1fr;
@@ -833,23 +730,8 @@ const newsletterNext = absoluteUrl(p.newsletter.nextPath);
   }
 
   @media (max-width: 640px) {
-    .khub-news {
-      padding: 1.2rem;
-    }
 
-    .khub-news-form {
-      flex-direction: column;
-      align-items: stretch;
-      border-radius: 1rem;
-      padding: 0.55rem;
-    }
 
-    .khub-news-form input[type='email'] {
-      padding: 0.55rem 0.5rem;
-    }
 
-    .khub-news-form button {
-      justify-content: center;
-    }
   }
 </style>
