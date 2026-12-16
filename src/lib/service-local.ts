@@ -4,7 +4,8 @@
  * Quy ước:
  * - Chỉ ghi điều đã được xác nhận (Ban Giám đốc, 16/12/2026):
  *   phục vụ và khảo sát tận nơi trên toàn tỉnh Thái Nguyên, gồm cả vùng Bắc Kạn cũ;
- *   khảo sát tận nơi miễn phí nếu đơn vị ký hợp đồng triển khai với KIT;
+ *   khảo sát tận nơi miễn phí nếu đơn vị ký hợp đồng triển khai với KIT; trường hợp khác KIT báo chi phí
+ *   trước khi đi, đơn vị đồng ý mới khảo sát (câu chốt ngày 16/12/2026, dùng đúng nguyên văn);
  *   KHÔNG ghi con số thời gian có mặt (ghi theo hợp đồng của từng đơn vị);
  *   chưa nêu tên dự án, khách hàng (chờ danh sách đã được đồng ý).
  * - Mỗi trang một đoạn viết riêng cho dịch vụ đó. Không chép một đoạn chung cho 11 trang.
@@ -15,7 +16,7 @@ import type { ServiceFaq } from './services';
 /** Dữ kiện chung, hiện thành một dải ngắn trên mỗi trang (không phải đoạn văn). */
 export const SERVICE_AREA = {
   area: 'Toàn tỉnh Thái Nguyên, gồm cả các xã, phường thuộc Bắc Kạn cũ',
-  survey: 'Miễn phí nếu đơn vị ký hợp đồng triển khai với KIT',
+  survey: 'Miễn phí nếu đơn vị ký hợp đồng triển khai với KIT. Trường hợp khác, KIT báo chi phí trước khi đi, đơn vị đồng ý mới khảo sát.',
   office: 'KĐT Hồ Xương Rồng, phường Phan Đình Phùng, tỉnh Thái Nguyên',
 };
 
@@ -47,7 +48,7 @@ export const serviceLocal: Record<string, ServiceLocal> = {
       },
       {
         q: 'Khảo sát tận nơi có mất phí không?',
-        a: 'Khảo sát tận nơi được miễn phí nếu đơn vị ký hợp đồng triển khai với KIT. Khi hẹn lịch, KIT trao đổi rõ phạm vi khảo sát với đơn vị.',
+        a: 'Khảo sát tận nơi: miễn phí nếu đơn vị ký hợp đồng triển khai với KIT. Trường hợp khác, KIT báo chi phí trước khi đi, đơn vị đồng ý mới khảo sát. Khi hẹn lịch, KIT trao đổi rõ phạm vi khảo sát với đơn vị.',
       },
     ],
   },
@@ -147,8 +148,8 @@ export const serviceLocal: Record<string, ServiceLocal> = {
     ],
     faq: [
       {
-        q: 'Hồ sơ mật hoặc hồ sơ không được mang ra khỏi cơ quan thì số hóa thế nào?',
-        a: 'KIT bố trí scan ngay tại đơn vị, trong phòng do đơn vị chỉ định. Hồ sơ không rời khỏi cơ quan, file số bàn giao trực tiếp cho đơn vị.',
+        q: 'Hồ sơ không được mang ra khỏi cơ quan thì số hóa thế nào?',
+        a: 'KIT bố trí scan ngay tại đơn vị, trong phòng do đơn vị chỉ định. Hồ sơ không rời khỏi cơ quan, file số bàn giao trực tiếp cho đơn vị. KIT không nhận tài liệu thuộc danh mục bí mật nhà nước; loại này đơn vị thực hiện theo quy định riêng.',
       },
       {
         q: 'Số hóa xong thì tìm tài liệu bằng cách nào?',
@@ -242,12 +243,12 @@ export const serviceLocal: Record<string, ServiceLocal> = {
   },
 
   'dao-tao-chuyen-giao': {
-    title: 'Lớp học tại đơn vị, bài tập từ việc thật',
-    body: 'Các lớp đào tạo của KIT được tổ chức ngay tại đơn vị, trên máy tính và phần mềm cán bộ, nhân viên đang dùng hằng ngày. Bài tập lấy từ công việc thật của đơn vị: soạn văn bản, tổng hợp số liệu, trả lời công dân hoặc khách hàng, để học xong dùng được ngay.',
+    title: 'Lớp học tại đơn vị, bài tập theo việc thật',
+    body: 'Các lớp đào tạo của KIT được tổ chức ngay tại đơn vị, trên máy tính và phần mềm cán bộ, nhân viên đang dùng hằng ngày. Bài tập theo tình huống công việc thật, trên dữ liệu mẫu: soạn văn bản, tổng hợp số liệu, trả lời công dân hoặc khách hàng, để học xong dùng được ngay mà không đụng tới dữ liệu thật của đơn vị.',
     survey: [
       'Trao đổi với lãnh đạo về mục tiêu lớp học và nhóm người học: lãnh đạo, chuyên viên, nhân viên mới.',
       'Kiểm tra phòng học: số máy, mạng Internet, máy chiếu, tài khoản phần mềm cần dùng.',
-      'Chọn bài tập từ công việc thật của đơn vị, bỏ qua phần không dùng tới.',
+      'Soạn bài tập theo tình huống công việc thật, trên dữ liệu mẫu; bỏ qua phần không dùng tới.',
       'Gửi đề cương, số buổi và chi phí để đơn vị duyệt trước khi mở lớp.',
     ],
     faq: [

@@ -302,7 +302,7 @@ export const serviceGroups: ServiceGroup[] = [
     faq: [
       {
         q: 'KIT có khảo sát tận nơi trước khi báo giá không?',
-        a: 'Có. Với mạng và phòng máy, báo giá chỉ chính xác khi đã xem mặt bằng thực tế.',
+        a: 'Có. Với mạng và phòng máy, báo giá chỉ chính xác khi đã xem mặt bằng thực tế. Khảo sát miễn phí nếu đơn vị ký hợp đồng triển khai với KIT. Trường hợp khác, KIT báo chi phí trước khi đi, đơn vị đồng ý mới khảo sát.',
       },
       {
         q: 'Thiết bị được bảo hành thế nào?',
@@ -948,7 +948,7 @@ export const serviceGroups: ServiceGroup[] = [
     status: 'live',
     seoTitle: 'Đào tạo AI, chuyển đổi số Thái Nguyên cho cán bộ, nhân viên',
     seoDescription:
-      'Đào tạo AI và chuyển đổi số tại Thái Nguyên: lớp học tại đơn vị cho cán bộ, nhân viên, bài tập từ công việc thật; đào tạo dùng phần mềm, vận hành hệ thống.',
+      'Đào tạo AI và chuyển đổi số tại Thái Nguyên: lớp học tại đơn vị cho cán bộ, nhân viên; bài tập theo tình huống công việc thật, trên dữ liệu mẫu.',
     keyword: 'đào tạo AI, chuyển đổi số Thái Nguyên',
     h1: 'Đào tạo AI và chuyển đổi số tại Thái Nguyên',
     lead: 'Hệ thống tốt đến mấy cũng không hiệu quả nếu người dùng không biết dùng. Đào tạo đúng cách giúp đơn vị tự vận hành, không phụ thuộc mãi vào nhà cung cấp.',
@@ -978,7 +978,7 @@ export const serviceGroups: ServiceGroup[] = [
       {
         id: 'dao-tao-phan-mem',
         title: 'Đào tạo sử dụng phần mềm',
-        body: 'Hướng dẫn theo vai trò của từng nhóm người dùng, thực hành trên dữ liệu mẫu, kèm tài liệu và video để xem lại.',
+        body: 'Hướng dẫn theo vai trò của từng nhóm người dùng, bài tập theo tình huống công việc thật, trên dữ liệu mẫu, kèm tài liệu và video để xem lại.',
       },
       {
         id: 'chuyen-giao-cong-nghe',
@@ -994,13 +994,13 @@ export const serviceGroups: ServiceGroup[] = [
     steps: [
       { title: "Xác định học viên", body: "Ai học, đang biết gì, cần làm được việc gì sau khóa học." },
       { title: "Soạn chương trình", body: "Theo phần mềm, quy trình thật của đơn vị; đơn vị duyệt trước." },
-      { title: "Đào tạo và thực hành", body: "Học trên dữ liệu mẫu, thực hành theo từng vai trò." },
+      { title: "Đào tạo và thực hành", body: "Bài tập theo tình huống công việc thật, trên dữ liệu mẫu, chia theo từng vai trò." },
       { title: "Tài liệu và hỗ trợ", body: "Bàn giao tài liệu, video; giải đáp sau khóa học theo thỏa thuận." },
     ],
     deliverables: [
       "Chương trình đào tạo đã duyệt.",
       "Tài liệu và video để xem lại.",
-      "Bài thực hành trên dữ liệu mẫu.",
+      "Bài tập theo tình huống công việc thật, trên dữ liệu mẫu.",
       "Giấy xác nhận hoàn thành khóa học nội bộ.",
     ],
     related: ['tu-van-chuyen-doi-so', 'ai-tu-dong-hoa', 'phan-mem-ung-dung'],
