@@ -2,10 +2,10 @@ import type { Locale } from '../i18n';
 
 /**
  * Personal data protection policy for kittech.vn forms.
- * DRAFT — every "[KIT xác nhận]" / "[KIT to confirm]" must be filled by KIT before
- * PRIVACY_POLICY_DRAFT (src/lib/consent.ts) is set to false.
- * Only facts that can be checked in this repo are stated as facts:
- *  - forms post to formsubmit.co, which emails contact@kittech.vn;
+ * Data flow described here must match the code:
+ *  - forms post to /api/lien-he/ (workers/leads.mjs): saved in Cloudflare D1, then a
+ *    notification email goes through Cloudflare Email Routing to the Worker secret LEAD_TO;
+ *  - D1 rows are deleted 24 months after submission (daily cron);
  *  - the site runs on Cloudflare (Workers, Web Analytics, a daily page-view counter);
  *  - pages load Google Fonts; the contact page embeds a Google Maps iframe.
  */
@@ -30,7 +30,7 @@ const vi: PolicyContent = {
   description:
     'Cách KIT Technology thu thập, sử dụng, lưu trữ và bảo vệ dữ liệu cá nhân bạn gửi qua các form trên kittech.vn.',
   draftNotice:
-    'Bản nháp — đang chờ KIT Technology xác nhận các mục đánh dấu [KIT xác nhận]. Nội dung có thể thay đổi trước khi áp dụng chính thức.',
+    'Bản nháp — nội dung có thể thay đổi trước khi áp dụng chính thức.',
   versionLabel: 'Phiên bản nội dung đồng ý',
   dateLabel: 'Ngày áp dụng',
   sections: [
@@ -55,6 +55,7 @@ const vi: PolicyContent = {
       items: [
         'Dữ liệu bạn nhập vào form: họ tên, số điện thoại, email (không bắt buộc), nội dung yêu cầu.',
         'Bằng chứng đồng ý: thời điểm bạn bấm gửi và phiên bản nội dung đồng ý bạn đã đọc.',
+        'Khi bạn gửi form, hệ thống lưu thêm trang bạn gửi, loại trình duyệt và một mã băm một chiều của địa chỉ IP (không lưu địa chỉ IP gốc) để chống gửi lặp và thư rác.',
         'Dữ liệu kỹ thuật do hạ tầng xử lý khi bạn truy cập: địa chỉ IP, loại trình duyệt, trang đã xem. Website dùng Cloudflare Web Analytics và một bộ đếm tổng số lượt xem theo ngày; bộ đếm này không lưu dữ liệu nhận diện từng người.',
       ],
       paragraphs: [
@@ -74,17 +75,16 @@ const vi: PolicyContent = {
     {
       heading: '5. Bên thứ ba tham gia xử lý và chuyển dữ liệu ra nước ngoài',
       items: [
-        'formsubmit.co: dịch vụ chuyển nội dung form thành email gửi tới contact@kittech.vn. Dữ liệu form đi qua máy chủ của dịch vụ này ở nước ngoài. [KIT xác nhận: quốc gia đặt máy chủ, điều khoản xử lý dữ liệu của formsubmit.co].',
-        'Cloudflare: hạ tầng lưu trữ và phân phối website, thống kê truy cập. Máy chủ ở nhiều quốc gia.',
+        'Cloudflare: hạ tầng của website. Form được nhận bởi Cloudflare Workers, lưu trong cơ sở dữ liệu Cloudflare D1 và gửi email thông báo qua Cloudflare Email Routing. Cloudflare cũng cung cấp thống kê truy cập. Máy chủ của Cloudflare đặt ở nhiều quốc gia, nên dữ liệu có thể được xử lý ngoài Việt Nam.',
         'Google: phông chữ (Google Fonts) trên mọi trang và bản đồ (Google Maps) trên trang Liên hệ. Khi trang tải các thành phần này, trình duyệt của bạn gửi địa chỉ IP tới Google.',
-        'Nhà cung cấp hộp thư contact@kittech.vn: [KIT xác nhận].',
-        'Hồ sơ đánh giá tác động xử lý dữ liệu và chuyển dữ liệu ra nước ngoài theo quy định: [KIT xác nhận].',
+        'Google Gmail: email thông báo và thư gửi tới contact@kittech.vn được chuyển tới hộp thư Gmail do Giám đốc quản lý. Máy chủ của Google đặt ở nước ngoài.',
+        'KIT Technology đã lập hồ sơ đánh giá tác động xử lý dữ liệu cá nhân và hồ sơ đánh giá tác động chuyển dữ liệu cá nhân ra nước ngoài cho các luồng dữ liệu nêu trên, lưu tại công ty.',
       ],
     },
     {
       heading: '6. Thời hạn lưu trữ',
       paragraphs: [
-        'Dữ liệu gửi qua form được lưu trong 24 tháng kể từ lần trao đổi cuối, sau đó được xóa hoặc ẩn danh, trừ trường hợp pháp luật yêu cầu lưu lâu hơn hoặc bạn đã trở thành khách hàng theo hợp đồng.',
+        'Bản ghi trong cơ sở dữ liệu của website tự động bị xóa sau 24 tháng kể từ ngày gửi. Email thông báo trong hộp thư được lưu không quá 24 tháng kể từ lần trao đổi cuối rồi xóa. Trường hợp pháp luật yêu cầu lưu lâu hơn, hoặc bạn đã trở thành khách hàng theo hợp đồng, dữ liệu được lưu theo yêu cầu đó.',
       ],
     },
     {
@@ -125,7 +125,7 @@ const en: PolicyContent = {
   description:
     'How KIT Technology collects, uses, stores and protects the personal data you send through forms on kittech.vn.',
   draftNotice:
-    'Draft — awaiting confirmation by KIT Technology of the items marked [KIT to confirm]. The content may change before it takes effect. The Vietnamese version prevails.',
+    'Draft — the content may change before it takes effect. The Vietnamese version prevails.',
   versionLabel: 'Consent wording version',
   dateLabel: 'Effective date',
   sections: [
@@ -150,6 +150,7 @@ const en: PolicyContent = {
       items: [
         'What you type into the form: name, phone number, email (optional), message.',
         'Proof of consent: the time you submitted and the version of the consent wording you agreed to.',
+        'When you submit a form we also store the page you used, your browser type and a one-way hash of your IP address (not the IP address itself) to prevent duplicate submissions and spam.',
         'Technical data handled by our infrastructure when you visit: IP address, browser type, pages viewed. The site uses Cloudflare Web Analytics and a daily total page-view counter that does not identify individuals.',
       ],
       paragraphs: [
@@ -169,17 +170,16 @@ const en: PolicyContent = {
     {
       heading: '5. Third-party processors and transfers abroad',
       items: [
-        'formsubmit.co: turns form content into an email sent to contact@kittech.vn. Form data passes through this service’s servers outside Vietnam. [KIT to confirm: server location and formsubmit.co data processing terms].',
-        'Cloudflare: website hosting, delivery and traffic statistics, with servers in many countries.',
+        'Cloudflare: the website infrastructure. Forms are received by Cloudflare Workers, stored in a Cloudflare D1 database and a notification is emailed through Cloudflare Email Routing. Cloudflare also provides traffic statistics. Its servers are in many countries, so data may be processed outside Vietnam.',
         'Google: fonts (Google Fonts) on every page and a map (Google Maps) on the Contact page. Loading these sends your IP address to Google.',
-        'Provider of the contact@kittech.vn mailbox: [KIT to confirm].',
-        'Impact assessment for processing and cross-border transfer as required by law: [KIT to confirm].',
+        'Google Gmail: notification emails and mail sent to contact@kittech.vn are forwarded to a Gmail mailbox managed by the Director. Google’s servers are outside Vietnam.',
+        'KIT Technology has prepared a personal data processing impact assessment and a cross-border transfer impact assessment for the data flows above, kept on file at the company.',
       ],
     },
     {
       heading: '6. Retention',
       paragraphs: [
-        'Form data is kept for 24 months after the last exchange, then deleted or anonymised, unless the law requires longer retention or you become a customer under contract.',
+        'Records in the website database are deleted automatically 24 months after submission. Notification emails are kept for no more than 24 months after the last exchange, then deleted. Where the law requires longer retention, or you become a customer under contract, data is kept as required.',
       ],
     },
     {
