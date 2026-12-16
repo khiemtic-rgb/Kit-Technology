@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kittech",
   "main": "workers/site.mjs",
+  "build": {
+    "command": "node scripts/check-privacy-ready.mjs"
+  },
   "compatibility_date": "2026-07-03",
   "assets": {
     "directory": "./dist",
