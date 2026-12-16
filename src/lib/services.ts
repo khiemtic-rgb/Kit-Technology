@@ -34,6 +34,10 @@ export type ServiceGroup = {
   tools?: string[];
   seoTitle: string;
   seoDescription: string;
+  /** Từ khóa chính của trang (SEO). Mỗi từ khóa chỉ một trang, không để hai trang tranh nhau. */
+  keyword?: string;
+  /** H1 của trang, chứa từ khóa chính. Menu, breadcrumb vẫn dùng `name`. */
+  h1?: string;
   /** Câu mở đầu ở hero: vấn đề khách gặp. */
   lead: string;
   situations: string[];
@@ -58,9 +62,11 @@ export const serviceGroups: ServiceGroup[] = [
     short: 'Khảo sát hiện trạng, lập lộ trình và chọn giải pháp phù hợp',
     icon: 'target',
     status: 'live',
-    seoTitle: 'Tư vấn chuyển đổi số doanh nghiệp tại Thái Nguyên',
+    seoTitle: 'Tư vấn chuyển đổi số Thái Nguyên cho doanh nghiệp, cơ quan',
     seoDescription:
-      'KIT Technology khảo sát hiện trạng CNTT, phân tích nghiệp vụ, tư vấn kiến trúc và lộ trình chuyển đổi số cho doanh nghiệp, cơ quan, tổ chức.',
+      'Tư vấn chuyển đổi số tại Thái Nguyên: KIT khảo sát tận nơi, phân tích nghiệp vụ, lập lộ trình và hồ sơ dự án CNTT cho doanh nghiệp, cơ quan trên toàn tỉnh.',
+    keyword: 'tư vấn chuyển đổi số Thái Nguyên',
+    h1: 'Tư vấn chuyển đổi số tại Thái Nguyên',
     lead: 'Nhiều đơn vị đã mua phần mềm, thiết bị, nhưng dữ liệu vẫn rời rạc và công việc vẫn chạy bằng giấy, Excel, Zalo. Trước khi đầu tư thêm, cần biết rõ mình đang ở đâu và nên làm gì trước.',
     situations: [
       'Lãnh đạo muốn chuyển đổi số nhưng chưa biết bắt đầu từ việc gì.',
@@ -145,7 +151,9 @@ export const serviceGroups: ServiceGroup[] = [
     status: 'live',
     seoTitle: 'Công ty phần mềm Thái Nguyên — phần mềm quản lý theo yêu cầu',
     seoDescription:
-      'KIT Technology phát triển phần mềm quản lý, ERP, CRM, HRM, web app, mobile app và phần mềm theo yêu cầu; nâng cấp, tích hợp và bảo trì phần mềm có sẵn.',
+      'KIT Technology, công ty phần mềm tại Thái Nguyên: viết phần mềm quản lý, web app, mobile app theo yêu cầu; nâng cấp, tích hợp và bảo trì phần mềm đang dùng.',
+    keyword: 'công ty phần mềm Thái Nguyên',
+    h1: 'Công ty phần mềm Thái Nguyên: phần mềm quản lý theo yêu cầu',
     lead: 'Phần mềm đóng gói không khớp cách đơn vị làm việc, còn tự viết thì sợ tốn kém và bỏ dở giữa chừng. KIT giúp chọn đúng: dùng phần mềm có sẵn, tùy chỉnh, hay viết mới.',
     situations: [
       'Đơn vị đang quản lý bằng Excel, nhiều người cùng sửa một tệp và hay sai số liệu.',
@@ -228,9 +236,11 @@ export const serviceGroups: ServiceGroup[] = [
     short: 'Máy chủ, máy trạm, mạng LAN/Wi-Fi, lưu trữ và phòng máy',
     icon: 'server',
     status: 'live',
-    seoTitle: 'Cung cấp và lắp đặt hạ tầng, thiết bị CNTT tại Thái Nguyên',
+    seoTitle: 'Lắp đặt mạng văn phòng Thái Nguyên: LAN, Wi-Fi, máy chủ, thiết bị',
     seoDescription:
-      'KIT Technology tư vấn, cung cấp và lắp đặt máy chủ, máy trạm, thiết bị mạng, mạng LAN, WAN, Wi-Fi, NAS, SAN và thi công phòng máy cho doanh nghiệp, cơ quan, trường học.',
+      'Lắp đặt mạng văn phòng tại Thái Nguyên: khảo sát, đo sóng Wi-Fi, thi công mạng LAN, Wi-Fi, lắp máy chủ, NAS, máy tính cho doanh nghiệp, cơ quan, trường học.',
+    keyword: 'lắp đặt mạng văn phòng Thái Nguyên',
+    h1: 'Lắp đặt mạng văn phòng và thiết bị CNTT tại Thái Nguyên',
     lead: 'Mạng chập chờn, Wi-Fi yếu ở phòng xa, máy chủ đặt dưới gầm bàn không ai trông. Hạ tầng không được thiết kế từ đầu thì càng dùng càng khó sửa.',
     situations: [
       'Văn phòng mới, cần dựng mạng và máy tính từ đầu.',
@@ -292,7 +302,7 @@ export const serviceGroups: ServiceGroup[] = [
     faq: [
       {
         q: 'KIT có khảo sát tận nơi trước khi báo giá không?',
-        a: 'Có. Với mạng và phòng máy, báo giá chỉ chính xác khi đã xem mặt bằng thực tế.',
+        a: 'Có. Với mạng và phòng máy, báo giá chỉ chính xác khi đã xem mặt bằng thực tế. Khảo sát miễn phí nếu đơn vị ký hợp đồng triển khai với KIT. Trường hợp khác, KIT báo chi phí trước khi đi, đơn vị đồng ý mới khảo sát.',
       },
       {
         q: 'Thiết bị được bảo hành thế nào?',
@@ -313,9 +323,11 @@ export const serviceGroups: ServiceGroup[] = [
     short: 'VPS, hosting, email doanh nghiệp, quản trị máy chủ và sao lưu',
     icon: 'cloud',
     status: 'live',
-    seoTitle: 'Dịch vụ máy chủ, VPS và quản trị hệ thống tại Thái Nguyên',
+    seoTitle: 'Quản trị máy chủ Thái Nguyên: VPS, email, sao lưu dữ liệu',
     seoDescription:
-      'KIT Technology cung cấp và quản trị VPS, cloud server, hosting, tên miền, SSL, email doanh nghiệp; sao lưu, phục hồi dữ liệu, giám sát và vận hành hạ tầng.',
+      'Quản trị máy chủ tại Thái Nguyên: máy chủ đặt ở văn phòng và máy chủ thuê ngoài, VPS, tên miền, email doanh nghiệp, sao lưu và khôi phục dữ liệu, giám sát định kỳ.',
+    keyword: 'quản trị máy chủ Thái Nguyên',
+    h1: 'Quản trị máy chủ, cloud và email doanh nghiệp tại Thái Nguyên',
     lead: 'Website, phần mềm và email chạy được là nhờ máy chủ. Khi máy chủ không ai theo dõi, sự cố thường chỉ được phát hiện lúc khách hàng đã báo lỗi.',
     situations: [
       'Website hoặc phần mềm chạy chậm, thỉnh thoảng không truy cập được.',
@@ -414,9 +426,11 @@ export const serviceGroups: ServiceGroup[] = [
     short: 'Trợ lý AI, chatbot, xử lý tài liệu và tự động hóa quy trình',
     icon: 'ai',
     status: 'live',
-    seoTitle: 'Dịch vụ AI doanh nghiệp — trợ lý AI và tự động hóa quy trình',
+    seoTitle: 'Giải pháp AI cho doanh nghiệp Thái Nguyên: trợ lý AI, tự động hóa',
     seoDescription:
-      'KIT Technology tư vấn và triển khai AI cho doanh nghiệp: AI Agent, chatbot, trợ lý AI nội bộ, xử lý tài liệu, tự động hóa quy trình và báo cáo, tích hợp AI vào phần mềm.',
+      'Giải pháp AI cho doanh nghiệp tại Thái Nguyên: trợ lý AI, chatbot, đọc chứng từ, tự động hóa báo cáo; chạy thử trên dữ liệu của đơn vị trước khi triển khai.',
+    keyword: 'giải pháp AI cho doanh nghiệp Thái Nguyên',
+    h1: 'Giải pháp AI cho doanh nghiệp tại Thái Nguyên',
     lead: 'AI hữu ích khi gắn vào một việc cụ thể đang tốn thời gian: trả lời câu hỏi lặp lại, đọc chứng từ, tổng hợp báo cáo. KIT bắt đầu từ việc đó, không bắt đầu từ công nghệ.',
     situations: [
       'Nhân viên mất nhiều giờ mỗi tuần để nhập lại dữ liệu từ hóa đơn, chứng từ.',
@@ -499,9 +513,11 @@ export const serviceGroups: ServiceGroup[] = [
     short: 'Số hóa hồ sơ, xây dựng cơ sở dữ liệu, BI và dashboard',
     icon: 'database',
     status: 'live',
-    seoTitle: 'Số hóa hồ sơ, xây dựng cơ sở dữ liệu và dashboard quản trị',
+    seoTitle: 'Dịch vụ số hóa tài liệu Thái Nguyên: scan hồ sơ, cơ sở dữ liệu',
     seoDescription:
-      'KIT Technology số hóa hồ sơ, chuẩn hóa dữ liệu, xây dựng cơ sở dữ liệu, data warehouse, BI, dashboard quản trị và đồng bộ dữ liệu giữa các hệ thống.',
+      'Dịch vụ số hóa tài liệu tại Thái Nguyên: scan hồ sơ giấy, nhập dữ liệu tra cứu, xây dựng cơ sở dữ liệu và báo cáo cho cơ quan, doanh nghiệp, trường học.',
+    keyword: 'dịch vụ số hóa tài liệu Thái Nguyên',
+    h1: 'Dịch vụ số hóa tài liệu, hồ sơ tại Thái Nguyên',
     lead: 'Hồ sơ giấy chiếm kho, dữ liệu số thì mỗi nơi một kiểu. Muốn có báo cáo đúng, trước hết dữ liệu phải được đưa về một chuẩn chung.',
     situations: [
       'Kho hồ sơ giấy lớn, tra cứu một hồ sơ mất nhiều thời gian.',
@@ -562,10 +578,6 @@ export const serviceGroups: ServiceGroup[] = [
     related: ['tu-van-chuyen-doi-so', 'ai-tu-dong-hoa', 'phan-mem-ung-dung'],
     faq: [
       {
-        q: 'Số hóa hồ sơ có làm tại chỗ được không?',
-        a: 'Với hồ sơ không được mang ra ngoài, việc số hóa có thể làm tại trụ sở của đơn vị. Phương án cụ thể thống nhất khi khảo sát.',
-      },
-      {
         q: 'Dữ liệu cũ trong phần mềm cũ có chuyển sang được không?',
         a: 'Phần lớn là được nếu xuất được dữ liệu. KIT kiểm tra mẫu dữ liệu trước để báo rõ phần nào chuyển được, phần nào cần làm tay.',
       },
@@ -586,7 +598,9 @@ export const serviceGroups: ServiceGroup[] = [
     status: 'live',
     seoTitle: 'Thiết kế website Thái Nguyên — website doanh nghiệp và bán hàng',
     seoDescription:
-      'KIT Technology thiết kế website doanh nghiệp, cổng thông tin điện tử, website bán hàng, sàn thương mại điện tử; SEO, quản trị website, tích hợp thanh toán và vận chuyển.',
+      'Thiết kế website tại Thái Nguyên: website doanh nghiệp, cổng thông tin, website bán hàng; chuẩn SEO, tải nhanh trên điện thoại, hướng dẫn đơn vị tự cập nhật.',
+    keyword: 'thiết kế website Thái Nguyên',
+    h1: 'Thiết kế website tại Thái Nguyên',
     lead: 'Website là nơi khách hàng tìm hiểu trước khi gọi điện. Một website chậm, thông tin cũ hay không có cách liên hệ rõ ràng sẽ làm mất khách mà đơn vị không hề biết.',
     situations: [
       'Website cũ không xem được tốt trên điện thoại.',
@@ -669,9 +683,11 @@ export const serviceGroups: ServiceGroup[] = [
     short: 'Nhận diện thương hiệu số, đồ họa, video, hoạt hình và digital marketing',
     icon: 'vision',
     status: 'live',
-    seoTitle: 'Thiết kế đồ họa, sản xuất video và nội dung số cho doanh nghiệp',
+    seoTitle: 'Làm video quảng cáo Thái Nguyên: quay dựng, đồ họa, nội dung số',
     seoDescription:
-      'KIT Technology thiết kế nhận diện thương hiệu số, đồ họa, sản xuất video, motion graphics, hoạt hình 2D, 2.5D, quản trị nội dung và digital marketing.',
+      'Làm video quảng cáo tại Thái Nguyên: viết kịch bản, quay dựng tại đơn vị, motion graphics, bản cắt ngắn cho Facebook, TikTok, YouTube; thiết kế đồ họa, nội dung số.',
+    keyword: 'làm video quảng cáo Thái Nguyên',
+    h1: 'Làm video quảng cáo và nội dung số tại Thái Nguyên',
     lead: 'Fanpage, website, video đều cần nội dung đều đặn và nhất quán. Làm lẻ tẻ mỗi lúc một kiểu thì khách khó nhận ra thương hiệu của đơn vị.',
     situations: [
       'Logo, màu sắc, ảnh bìa mỗi kênh một kiểu, không thống nhất.',
@@ -755,9 +771,11 @@ export const serviceGroups: ServiceGroup[] = [
     short: 'Camera, kiểm soát ra vào, chấm công, hội nghị trực tuyến, LED, IoT',
     icon: 'monitoring',
     status: 'live',
-    seoTitle: 'Lắp đặt camera, kiểm soát ra vào, hội nghị trực tuyến và hệ thống điện nhẹ',
+    seoTitle: 'Lắp đặt camera Thái Nguyên cho văn phòng, cửa hàng, nhà xưởng',
     seoDescription:
-      'KIT Technology tư vấn và lắp đặt camera giám sát, kiểm soát ra vào, chấm công, âm thanh và hội nghị trực tuyến, màn hình LED, IoT và nhà thông minh.',
+      'Lắp đặt camera tại Thái Nguyên: khảo sát góc quan sát, lắp camera, đầu ghi, xem qua điện thoại; kiểm soát ra vào, chấm công, hội nghị trực tuyến.',
+    keyword: 'lắp đặt camera Thái Nguyên',
+    h1: 'Lắp đặt camera và hệ thống điện nhẹ tại Thái Nguyên',
     lead: 'Camera, máy chấm công, phòng họp trực tuyến thường được lắp riêng lẻ bởi nhiều bên. Khi hỏng thì không biết gọi ai, và thiết bị để mật khẩu mặc định rất dễ bị xâm nhập.',
     situations: [
       'Cần lắp camera cho văn phòng, nhà xưởng, cửa hàng hoặc trường học.',
@@ -841,9 +859,11 @@ export const serviceGroups: ServiceGroup[] = [
     short: 'IT helpdesk, bảo trì máy tính, máy chủ, phần mềm và hỗ trợ người dùng',
     icon: 'workflow',
     status: 'live',
-    seoTitle: 'Bảo trì hệ thống CNTT, bảo trì máy tính doanh nghiệp',
+    seoTitle: 'Bảo trì máy tính doanh nghiệp Thái Nguyên theo hợp đồng',
     seoDescription:
-      'KIT Technology nhận IT helpdesk, bảo trì máy tính, máy chủ, phần mềm, sửa chữa nâng cấp thiết bị, hỗ trợ người dùng và thuê ngoài nhân sự CNTT theo hợp đồng.',
+      'Bảo trì máy tính doanh nghiệp tại Thái Nguyên theo hợp đồng: kiểm tra định kỳ, xử lý sự cố, sửa chữa nâng cấp, IT helpdesk và một đầu mối hỗ trợ.',
+    keyword: 'bảo trì máy tính doanh nghiệp Thái Nguyên',
+    h1: 'Bảo trì máy tính doanh nghiệp tại Thái Nguyên',
     lead: 'Đơn vị không có người CNTT riêng thì mỗi lần máy hỏng, mạng rớt lại phải đi tìm người sửa. Bảo trì định kỳ giúp phát hiện sự cố trước khi công việc bị dừng.',
     situations: [
       'Không có nhân viên CNTT, mỗi lần có sự cố phải gọi người quen.',
@@ -926,9 +946,11 @@ export const serviceGroups: ServiceGroup[] = [
     short: 'Đào tạo CNTT, AI, chuyển đổi số, sử dụng phần mềm và vận hành hệ thống',
     icon: 'education',
     status: 'live',
-    seoTitle: 'Đào tạo CNTT, AI và chuyển đổi số cho doanh nghiệp, cơ quan',
+    seoTitle: 'Đào tạo AI, chuyển đổi số Thái Nguyên cho cán bộ, nhân viên',
     seoDescription:
-      'KIT Technology đào tạo CNTT, AI, chuyển đổi số, sử dụng phần mềm, quản trị và vận hành hệ thống; chuyển giao công nghệ để đơn vị tự chủ vận hành.',
+      'Đào tạo AI và chuyển đổi số tại Thái Nguyên: lớp học tại đơn vị cho cán bộ, nhân viên; bài tập theo tình huống công việc thật, trên dữ liệu mẫu.',
+    keyword: 'đào tạo AI, chuyển đổi số Thái Nguyên',
+    h1: 'Đào tạo AI và chuyển đổi số tại Thái Nguyên',
     lead: 'Hệ thống tốt đến mấy cũng không hiệu quả nếu người dùng không biết dùng. Đào tạo đúng cách giúp đơn vị tự vận hành, không phụ thuộc mãi vào nhà cung cấp.',
     situations: [
       'Vừa đưa phần mềm mới vào dùng, nhân viên còn lúng túng.',
@@ -956,7 +978,7 @@ export const serviceGroups: ServiceGroup[] = [
       {
         id: 'dao-tao-phan-mem',
         title: 'Đào tạo sử dụng phần mềm',
-        body: 'Hướng dẫn theo vai trò của từng nhóm người dùng, thực hành trên dữ liệu mẫu, kèm tài liệu và video để xem lại.',
+        body: 'Hướng dẫn theo vai trò của từng nhóm người dùng, bài tập theo tình huống công việc thật, trên dữ liệu mẫu, kèm tài liệu và video để xem lại.',
       },
       {
         id: 'chuyen-giao-cong-nghe',
@@ -972,13 +994,13 @@ export const serviceGroups: ServiceGroup[] = [
     steps: [
       { title: "Xác định học viên", body: "Ai học, đang biết gì, cần làm được việc gì sau khóa học." },
       { title: "Soạn chương trình", body: "Theo phần mềm, quy trình thật của đơn vị; đơn vị duyệt trước." },
-      { title: "Đào tạo và thực hành", body: "Học trên dữ liệu mẫu, thực hành theo từng vai trò." },
+      { title: "Đào tạo và thực hành", body: "Bài tập theo tình huống công việc thật, trên dữ liệu mẫu, chia theo từng vai trò." },
       { title: "Tài liệu và hỗ trợ", body: "Bàn giao tài liệu, video; giải đáp sau khóa học theo thỏa thuận." },
     ],
     deliverables: [
       "Chương trình đào tạo đã duyệt.",
       "Tài liệu và video để xem lại.",
-      "Bài thực hành trên dữ liệu mẫu.",
+      "Bài tập theo tình huống công việc thật, trên dữ liệu mẫu.",
       "Giấy xác nhận hoàn thành khóa học nội bộ.",
     ],
     related: ['tu-van-chuyen-doi-so', 'ai-tu-dong-hoa', 'phan-mem-ung-dung'],

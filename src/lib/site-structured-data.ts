@@ -1,5 +1,38 @@
 import type { Locale } from '../i18n';
 import { absoluteUrl, LOGO_PATH, SITE_NAME, SITE_URL } from './site';
+import vi from '../i18n/vi.json';
+
+/** Khu vực KIT nhận làm và khảo sát tận nơi (đã xác nhận 16/12/2026): toàn tỉnh Thái Nguyên. */
+export const AREA_SERVED_THAI_NGUYEN = {
+  '@type': 'AdministrativeArea',
+  name: 'Tỉnh Thái Nguyên',
+  address: { '@type': 'PostalAddress', addressRegion: 'Thái Nguyên', addressCountry: 'VN' },
+};
+
+/** Văn phòng KIT. Trang dịch vụ trỏ tới đây qua provider @id. */
+export function buildLocalBusinessStructuredData() {
+  return {
+    '@type': 'ProfessionalService',
+    '@id': `${SITE_URL}/#localbusiness`,
+    name: SITE_NAME,
+    legalName: vi.company.legalName,
+    taxID: vi.company.taxId,
+    url: absoluteUrl('/vi/'),
+    image: absoluteUrl('/images/logo-kit-header.png'),
+    telephone: '+84984660399',
+    email: vi.contact.emailAddress,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'KĐT Hồ Xương Rồng, phường Phan Đình Phùng',
+      addressLocality: 'Thái Nguyên',
+      addressRegion: 'Thái Nguyên',
+      addressCountry: 'VN',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: 21.5831444, longitude: 105.844119 },
+    areaServed: AREA_SERVED_THAI_NGUYEN,
+    parentOrganization: { '@id': `${SITE_URL}/#organization` },
+  };
+}
 
 export function buildOrganizationStructuredData() {
   return {
@@ -39,6 +72,6 @@ export function buildWebSiteStructuredData(locale: Locale = 'vi') {
 export function buildSiteGraphStructuredData(locale: Locale = 'vi'): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
-    '@graph': [buildOrganizationStructuredData(), buildWebSiteStructuredData(locale)],
+    '@graph': [buildOrganizationStructuredData(), buildLocalBusinessStructuredData(), buildWebSiteStructuredData(locale)],
   };
 }
