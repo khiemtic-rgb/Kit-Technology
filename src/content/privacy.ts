@@ -43,11 +43,11 @@ const vi: PolicyContent = {
     {
       heading: '2. Bên kiểm soát và xử lý dữ liệu',
       items: [
-        'Tên doanh nghiệp: [KIT xác nhận tên đúng theo Giấy chứng nhận đăng ký doanh nghiệp].',
+        'Tên doanh nghiệp: Công ty TNHH Truyền thông và Công nghệ KIT (KIT Technology).',
         'Mã số thuế: 4601239671.',
         'Địa chỉ: KĐT Hồ Xương Rồng, phường Phan Đình Phùng, tỉnh Thái Nguyên.',
         'Liên hệ về dữ liệu cá nhân: email contact@kittech.vn, điện thoại 0984.660.399.',
-        'Người hoặc bộ phận phụ trách bảo vệ dữ liệu cá nhân: [KIT xác nhận].',
+        'Người phụ trách bảo vệ dữ liệu cá nhân: ông Nguyễn Hùng Khiêm, Giám đốc.',
       ],
     },
     {
@@ -84,13 +84,13 @@ const vi: PolicyContent = {
     {
       heading: '6. Thời hạn lưu trữ',
       paragraphs: [
-        'Dữ liệu gửi qua form được lưu trong [KIT xác nhận — đề xuất 24 tháng] kể từ lần trao đổi cuối, sau đó được xóa hoặc ẩn danh, trừ trường hợp pháp luật yêu cầu lưu lâu hơn hoặc bạn đã trở thành khách hàng theo hợp đồng.',
+        'Dữ liệu gửi qua form được lưu trong 24 tháng kể từ lần trao đổi cuối, sau đó được xóa hoặc ẩn danh, trừ trường hợp pháp luật yêu cầu lưu lâu hơn hoặc bạn đã trở thành khách hàng theo hợp đồng.',
       ],
     },
     {
       heading: '7. Ai được xem dữ liệu',
       paragraphs: [
-        'Chỉ những người được KIT Technology giao nhiệm vụ trả lời yêu cầu mới được xem dữ liệu: [KIT xác nhận danh sách vai trò, ví dụ: ban giám đốc, nhân viên kinh doanh phụ trách].',
+        'Chỉ Ban Giám đốc KIT Technology được xem dữ liệu gửi qua form.',
       ],
     },
     {
@@ -102,13 +102,13 @@ const vi: PolicyContent = {
         'Khiếu nại, tố cáo theo quy định của pháp luật.',
       ],
       paragraphs: [
-        'Để thực hiện các quyền này, gửi email tới contact@kittech.vn hoặc gọi 0984.660.399, ghi rõ họ tên, số điện thoại đã dùng khi gửi form và yêu cầu của bạn. Chúng tôi phản hồi trong [KIT xác nhận — theo thời hạn luật định].',
+        'Để thực hiện các quyền này, gửi email tới contact@kittech.vn hoặc gọi 0984.660.399, ghi rõ họ tên, số điện thoại đã dùng khi gửi form và yêu cầu của bạn. Chúng tôi xử lý yêu cầu chậm nhất trong 20 ngày kể từ khi nhận đủ thông tin; trường hợp cần bên xử lý dữ liệu thực hiện thì chậm nhất 30 ngày, theo Nghị định 356/2025/NĐ-CP.',
       ],
     },
     {
       heading: '9. Biện pháp bảo vệ',
       paragraphs: [
-        'Website dùng kết nối mã hóa HTTPS. Hộp thư và tài khoản quản trị chỉ cấp cho người có nhiệm vụ. [KIT xác nhận các biện pháp nội bộ khác, ví dụ: xác thực hai lớp cho hộp thư].',
+        'Website dùng kết nối mã hóa HTTPS. Hộp thư nhận yêu cầu và tài khoản quản trị chỉ cấp cho Ban Giám đốc và được bật xác thực hai lớp.',
       ],
     },
     {
@@ -138,11 +138,11 @@ const en: PolicyContent = {
     {
       heading: '2. Data controller',
       items: [
-        'Company name: [KIT to confirm the exact registered name].',
+        'Company name: Công ty TNHH Truyền thông và Công nghệ KIT (KIT Technology).',
         'Tax code: 4601239671.',
         'Address: Ho Xuong Rong Urban Area, Phan Dinh Phung Ward, Thai Nguyen Province, Vietnam.',
         'Data protection contact: contact@kittech.vn, +84 984 660 399.',
-        'Person or team responsible for data protection: [KIT to confirm].',
+        'Person responsible for data protection: Mr Nguyen Hung Khiem, Director.',
       ],
     },
     {
@@ -179,13 +179,13 @@ const en: PolicyContent = {
     {
       heading: '6. Retention',
       paragraphs: [
-        'Form data is kept for [KIT to confirm — proposed 24 months] after the last exchange, then deleted or anonymised, unless the law requires longer retention or you become a customer under contract.',
+        'Form data is kept for 24 months after the last exchange, then deleted or anonymised, unless the law requires longer retention or you become a customer under contract.',
       ],
     },
     {
       heading: '7. Who can see the data',
       paragraphs: [
-        'Only people at KIT Technology assigned to answer your request: [KIT to confirm the roles].',
+        'Only the Board of Directors of KIT Technology can see data sent through the forms.',
       ],
     },
     {
@@ -197,13 +197,13 @@ const en: PolicyContent = {
         'To lodge complaints as provided by law.',
       ],
       paragraphs: [
-        'Email contact@kittech.vn or call +84 984 660 399 with your name, the phone number you used in the form and your request. We reply within [KIT to confirm — the statutory time limit].',
+        'Email contact@kittech.vn or call +84 984 660 399 with your name, the phone number you used in the form and your request. We handle your request within 20 days of receiving complete information, or within 30 days where a processor must act, as set out in Decree 356/2025/ND-CP.',
       ],
     },
     {
       heading: '9. Security',
       paragraphs: [
-        'The site uses encrypted HTTPS connections. Mailbox and admin accounts are given only to people who need them. [KIT to confirm other internal measures, e.g. two-factor authentication on the mailbox].',
+        'The site uses encrypted HTTPS connections. The mailbox that receives requests and the admin accounts are given only to the Board of Directors and use two-factor authentication.',
       ],
     },
     {
