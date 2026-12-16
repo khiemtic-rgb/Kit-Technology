@@ -1,0 +1,438 @@
+---
+/**
+ * Request form posting to the Worker (/api/lien-he/ → D1 → email).
+ * variant 'full': the five request types on /vi/yeu-cau/ (tab chosen by ?loai= in the browser).
+ * variant 'short': name, phone, need, description — used at the bottom of pages.
+ * The site is static, so ?loai=, ?nhom=, ?sent=, ?error= are read by the script below,
+ * and the HTML default (general consultation, group "Khác") works without JavaScript.
+ */
+import { CONSENT_VERSION, privacyPath } from '../../lib/consent';
+import { budgetOptions, requestTypes, serviceGroups } from '../../lib/services';
+
+interface Props {
+  variant?: 'full' | 'short';
+  pagePath: string;
+  /** Preselected service group slug (service pages). */
+  group?: string;
+  title?: string;
+  intro?: string;
+}
+
+const { variant = 'full', pagePath, group, title, intro } = Astro.props;
+const full = variant === 'full';
+const page = pagePath.endsWith('/') ? pagePath : `${pagePath}/`;
+const privacyHref = privacyPath('vi');
+const groupOptions = [...serviceGroups.map((s) => ({ value: s.slug, label: `${s.n}. ${s.name}` })), { value: 'khac', label: 'Khác / chưa rõ nhóm nào' }];
+const defaultType = requestTypes[0];
+---
+
+<div class="rq" id="contact-form" data-rq data-variant={variant}>
+  <div class="rq-alert rq-ok" role="status" data-rq-sent hidden>
+    <strong>Đã gửi yêu cầu</strong>
+    <p>Cảm ơn bạn. KIT đã nhận yêu cầu và sẽ liên hệ lại qua số điện thoại bạn để lại. Cần gấp, vui lòng gọi 0984.660.399.</p>
+  </div>
+  <div class="rq-alert rq-err" role="alert" data-rq-error hidden>
+    <strong>Chưa gửi được</strong>
+    <p data-rq-error-text data-rate-text="Bạn đã gửi nhiều lần trong thời gian ngắn. Vui lòng thử lại sau ít phút hoặc gọi 0984.660.399.">
+      Hệ thống chưa nhận được yêu cầu. Vui lòng kiểm tra các ô bắt buộc và thử lại, hoặc gọi 0984.660.399.
+    </p>
+  </div>
+
+  {
+    full && (
+      <div class="rq-tabs" role="tablist" aria-label="Loại yêu cầu">
+        {requestTypes.map((rt, i) => (
+          <a
+            class:list={['rq-tab', { 'is-active': i === 0 }]}
+            href={`?loai=${rt.key}#contact-form`}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-rq-tab={rt.key}
+            data-title={rt.title}
+            data-intro={rt.intro}
+            data-org-required={rt.orgRequired ? '1' : '0'}
+          >
+            {rt.label}
+          </a>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="rq-head">
+    <h2 class="rq-title" data-rq-title>{title ?? (full ? defaultType.title : 'Bạn có một nhu cầu CNTT?')}</h2>
+    <p class="rq-intro" data-rq-intro>{intro ?? (full ? defaultType.intro : 'Mô tả ngắn, KIT sẽ gọi lại để trao đổi.')}</p>
+  </div>
+
+  <form class="rq-form" method="POST" action="/api/lien-he/" data-rq-form>
+    <input type="hidden" name="page" value={page} />
+    <input type="hidden" name="form_type" value="tu-van" data-rq-type />
+    <input type="hidden" name="consent_version" value={CONSENT_VERSION} />
+    <input type="hidden" name="consent_at" value="" data-rq-consent-at />
+    <input type="text" name="website" class="rq-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <div class="rq-grid">
+      <div class="rq-field">
+        <label for={`rq-name-${variant}`}>Họ tên người liên hệ *</label>
+        <input id={`rq-name-${variant}`} name="name" type="text" required autocomplete="name" maxlength="120" />
+      </div>
+      <div class="rq-field">
+        <label for={`rq-phone-${variant}`}>Số điện thoại *</label>
+        <input
+          id={`rq-phone-${variant}`}
+          name="phone"
+          type="tel"
+          required
+          autocomplete="tel"
+          inputmode="tel"
+          pattern="[0-9+().\s\-]{8,20}"
+          title="Số điện thoại từ 8 đến 20 chữ số"
+          maxlength="20"
+        />
+      </div>
+
+      {
+        full && (
+          <div class="rq-field">
+            <label for="rq-org">
+              Tên đơn vị <span data-rq-org-mark hidden>*</span>
+            </label>
+            <input id="rq-org" name="org" type="text" autocomplete="organization" maxlength="160" data-rq-org />
+          </div>
+        )
+      }
+      {
+        full && (
+          <div class="rq-field">
+            <label for="rq-email">Email</label>
+            <input id="rq-email" name="email" type="email" autocomplete="email" maxlength="160" />
+          </div>
+        )
+      }
+
+      <div class:list={['rq-field', { 'rq-span': !full }]}>
+        <label for={`rq-group-${variant}`}>Nhóm nhu cầu *</label>
+        <select id={`rq-group-${variant}`} name="service_group" required data-rq-group>
+          {
+            groupOptions.map((o) => (
+              <option value={o.label} data-slug={o.value} selected={group ? o.value === group : o.value === 'khac'}>
+                {o.label}
+              </option>
+            ))
+          }
+        </select>
+      </div>
+
+      {
+        full && (
+          <div class="rq-field">
+            <label for="rq-budget">Ngân sách dự kiến</label>
+            <select id="rq-budget" name="budget">
+              {budgetOptions.map((b) => (
+                <option value={b}>{b}</option>
+              ))}
+            </select>
+          </div>
+        )
+      }
+
+      <div class="rq-field rq-span">
+        <label for={`rq-msg-${variant}`}>Mô tả vấn đề hoặc nhu cầu *</label>
+        <textarea
+          id={`rq-msg-${variant}`}
+          name="message"
+          rows={full ? 6 : 4}
+          required
+          maxlength="4000"
+          placeholder="Ví dụ: văn phòng 20 máy, Wi-Fi hay rớt, cần khảo sát và báo giá thay thiết bị mạng."
+        ></textarea>
+      </div>
+
+      {
+        full && (
+          <div class="rq-field">
+            <label for="rq-province">Tỉnh/thành</label>
+            <input id="rq-province" name="province" type="text" maxlength="60" placeholder="Ví dụ: Thái Nguyên" />
+          </div>
+        )
+      }
+      {
+        full && (
+          <div class="rq-field">
+            <label for="rq-link">Link tài liệu (nếu có)</label>
+            <input
+              id="rq-link"
+              name="attachment_url"
+              type="url"
+              maxlength="500"
+              placeholder="https://drive.google.com/…"
+              title="Dán đường dẫn bắt đầu bằng http:// hoặc https://"
+            />
+          </div>
+        )
+      }
+    </div>
+
+    <label class="rq-consent">
+      <input type="checkbox" name="consent" value="yes" required data-rq-consent />
+      <span>
+        Tôi đồng ý để KIT Technology xử lý dữ liệu cá nhân tôi cung cấp để liên hệ và trả lời yêu cầu này, theo
+        <a href={privacyHref} target="_blank" rel="noopener">Chính sách bảo vệ dữ liệu cá nhân</a>.
+      </span>
+    </label>
+
+    <div class="rq-actions">
+      <button class="btn btn-primary" type="submit">Gửi yêu cầu</button>
+      <span class="rq-or">hoặc gọi <a href="tel:+84984660399">0984.660.399</a></span>
+    </div>
+    <p class="rq-note">
+      Yêu cầu được lưu trên hạ tầng Cloudflare của website và gửi thông báo tới Ban Giám đốc KIT Technology. Không gửi
+      dữ liệu sức khỏe, tài chính hay giấy tờ tùy thân qua form này.
+    </p>
+  </form>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rq]').forEach((root) => {
+    const params = new URLSearchParams(location.search);
+    const form = root.querySelector<HTMLFormElement>('[data-rq-form]');
+    if (!form) return;
+    const typeInput = form.querySelector<HTMLInputElement>('[data-rq-type]');
+    const org = form.querySelector<HTMLInputElement>('[data-rq-org]');
+    const orgMark = form.querySelector<HTMLElement>('[data-rq-org-mark]');
+    const titleEl = root.querySelector<HTMLElement>('[data-rq-title]');
+    const introEl = root.querySelector<HTMLElement>('[data-rq-intro]');
+    const tabs = root.querySelectorAll<HTMLAnchorElement>('[data-rq-tab]');
+
+    const selectType = (key: string) => {
+      const tab = Array.from(tabs).find((t) => t.dataset.rqTab === key);
+      if (!tab) return;
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (typeInput) typeInput.value = key;
+      if (titleEl && tab.dataset.title) titleEl.textContent = tab.dataset.title;
+      if (introEl && tab.dataset.intro) introEl.textContent = tab.dataset.intro;
+      const need = tab.dataset.orgRequired === '1';
+      if (org) org.required = need;
+      if (orgMark) orgMark.hidden = !need;
+    };
+
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', (event) => {
+        event.preventDefault();
+        const key = tab.dataset.rqTab || 'tu-van';
+        selectType(key);
+        const url = new URL(location.href);
+        url.searchParams.set('loai', key);
+        history.replaceState(null, '', url.toString());
+      }),
+    );
+
+    const loai = params.get('loai');
+    if (loai) selectType(loai);
+
+    const nhom = params.get('nhom');
+    const groupSelect = form.querySelector<HTMLSelectElement>('[data-rq-group]');
+    if (nhom && groupSelect) {
+      const opt = Array.from(groupSelect.options).find((o) => o.dataset.slug === nhom);
+      if (opt) opt.selected = true;
+    }
+
+    if (params.get('sent') === '1') {
+      const box = root.querySelector<HTMLElement>('[data-rq-sent]');
+      if (box) box.hidden = false;
+    }
+    const err = params.get('error');
+    if (err) {
+      const box = root.querySelector<HTMLElement>('[data-rq-error]');
+      const text = root.querySelector<HTMLElement>('[data-rq-error-text]');
+      if (box) box.hidden = false;
+      if (err === 'rate' && text?.dataset.rateText) text.textContent = text.dataset.rateText;
+    }
+
+    const consent = form.querySelector<HTMLInputElement>('[data-rq-consent]');
+    consent?.addEventListener('invalid', () => consent.setCustomValidity('Vui lòng tích ô đồng ý để gửi.'));
+    consent?.addEventListener('change', () => consent.setCustomValidity(''));
+
+    form.addEventListener('submit', () => {
+      const at = form.querySelector<HTMLInputElement>('[data-rq-consent-at]');
+      if (at) at.value = new Date().toISOString();
+    });
+  });
+</script>
+
+<style>
+  .rq {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    scroll-margin-top: 6rem;
+  }
+
+  .rq-alert {
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .rq-alert p {
+    margin: 0.25rem 0 0;
+  }
+
+  .rq-ok {
+    background: #ecfdf3;
+    border: 1px solid #a6e9c3;
+    color: #0b5132;
+  }
+
+  .rq-err {
+    background: #fff1f0;
+    border: 1px solid #ffc9c4;
+    color: #8a1c12;
+  }
+
+  .rq-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .rq-tab {
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    color: var(--color-navy);
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    background: #fff;
+  }
+
+  .rq-tab:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .rq-tab.is-active {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: #fff;
+  }
+
+  .rq-title {
+    margin: 0 0 0.3rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  }
+
+  .rq-intro {
+    margin: 0 0 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .rq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem 1rem;
+  }
+
+  .rq-span {
+    grid-column: 1 / -1;
+  }
+
+  .rq-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .rq-field label {
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+
+  .rq-field input,
+  .rq-field select,
+  .rq-field textarea {
+    width: 100%;
+    padding: 0.72rem 0.85rem;
+    border: 1px solid #d5dce8;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    background: #fff;
+  }
+
+  .rq-field textarea {
+    resize: vertical;
+  }
+
+  .rq-field input:focus,
+  .rq-field select:focus,
+  .rq-field textarea:focus {
+    outline: 2px solid rgba(10, 102, 255, 0.35);
+    border-color: var(--color-primary);
+  }
+
+  .rq-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .rq-consent {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    margin: 1.1rem 0 1rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  .rq-consent input {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin-top: 0.15rem;
+    flex: 0 0 auto;
+    accent-color: var(--color-primary);
+  }
+
+  .rq-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .rq-or {
+    color: var(--color-muted);
+    font-size: 0.92rem;
+  }
+
+  .rq-or a {
+    font-weight: 700;
+  }
+
+  .rq-note {
+    margin: 1rem 0 0;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 640px) {
+    .rq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

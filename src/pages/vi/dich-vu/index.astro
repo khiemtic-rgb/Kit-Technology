@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Icon from '../../../components/Icon.astro';
+import PageHero from '../../../components/kit/PageHero.astro';
+import ServiceGrid from '../../../components/kit/ServiceGrid.astro';
+import ProcessSteps from '../../../components/kit/ProcessSteps.astro';
+import CtaBand from '../../../components/kit/CtaBand.astro';
+import Breadcrumbs from '../../../components/kit/Breadcrumbs.astro';
+import { PROCESS_PATH, REQUEST_PATH, SERVICES_PATH, liveServices } from '../../../lib/services';
+import '../../../styles/kit.css';
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Dịch vụ của KIT Technology',
+  itemListElement: liveServices.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: s.name,
+    url: `https://kittech.vn${SERVICES_PATH}${s.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Dịch vụ công nghệ thông tin"
+  description="12 nhóm dịch vụ CNTT của KIT Technology: tư vấn chuyển đổi số, phần mềm, hạ tầng, cloud, AI, số hóa dữ liệu, website, nội dung số, điện nhẹ, bảo trì và đào tạo."
+  keywords="dịch vụ CNTT Thái Nguyên, công ty công nghệ thông tin Thái Nguyên, dịch vụ công nghệ thông tin"
+  locale="vi"
+  canonicalPath={SERVICES_PATH}
+>
+  <Fragment slot="head">
+    <Breadcrumbs items={[{ label: 'Trang chủ', href: '/vi/' }, { label: 'Dịch vụ', href: SERVICES_PATH }]} />
+    <script type="application/ld+json" set:html={JSON.stringify(itemList)} />
+  </Fragment>
+  <Header slot="header" locale="vi" />
+
+  <PageHero
+    eyebrow="Dịch vụ"
+    title="Dịch vụ công nghệ thông tin cho doanh nghiệp và tổ chức"
+    lead="Khách hàng có thể cần website, phần mềm, máy chủ, mạng, thiết bị, AI hay một dự án CNTT tổng thể. KIT tiếp nhận các nhu cầu đó, tư vấn phương án và tổ chức triển khai, trực tiếp hoặc cùng đối tác chuyên môn."
+    crumbs={[{ label: 'Trang chủ', href: '/vi/' }, { label: 'Dịch vụ' }]}
+  >
+    <div class="k-actions">
+      <a class="btn btn-primary" href={REQUEST_PATH}>Yêu cầu tư vấn <Icon name="arrowRight" size={16} /></a>
+      <a class="btn btn-secondary" href={`${REQUEST_PATH}?loai=bao-gia#contact-form`}>Nhận báo giá</a>
+    </div>
+  </PageHero>
+
+  <section class="k-section">
+    <div class="container">
+      <h2 class="k-h2">12 nhóm dịch vụ</h2>
+      <p class="k-lead">Mỗi nhóm có trang riêng giới thiệu các dịch vụ chi tiết, tình huống thường gặp và câu hỏi hay được hỏi.</p>
+      <ServiceGrid />
+    </div>
+  </section>
+
+  <section class="k-section k-section-alt">
+    <div class="container k-split">
+      <div>
+        <p class="k-eyebrow">Cách KIT làm việc</p>
+        <h2 class="k-h2">Không cần biết trước mình cần dịch vụ nào</h2>
+        <p class="k-lead">
+          Nhiều khách hàng chỉ biết vấn đề đang gặp: mạng chậm, số liệu không khớp, website không ai cập nhật. Hãy mô tả vấn đề.
+          KIT khảo sát, xác định nhóm dịch vụ phù hợp và đề xuất phương án, kể cả khi việc cần làm thuộc nhiều nhóm cùng lúc.
+        </p>
+        <a class="k-link" href={PROCESS_PATH}>Xem quy trình 6 bước <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <ul class="k-checks">
+        <li><Icon name="check" size={18} /><span>Một đầu mối liên hệ cho mọi hạng mục, kể cả khi có đối tác cùng tham gia.</span></li>
+        <li><Icon name="check" size={18} /><span>Báo giá theo phạm vi rõ ràng, chia giai đoạn khi dự án lớn.</span></li>
+        <li><Icon name="check" size={18} /><span>Nghiệm thu có biên bản, bàn giao kèm tài liệu hướng dẫn.</span></li>
+        <li><Icon name="check" size={18} /><span>Hỗ trợ sau bàn giao theo cam kết ghi trong hợp đồng.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="k-section k-section-dark">
+    <div class="container">
+      <p class="k-eyebrow">How KIT Works</p>
+      <h2 class="k-h2">Quy trình hợp tác</h2>
+      <ProcessSteps />
+      <p class="k-motto">Một đầu mối làm việc – Một quy trình quản lý – Nhiều nguồn lực công nghệ.</p>
+    </div>
+  </section>
+
+  <CtaBand pagePath={SERVICES_PATH} />
+  <Footer slot="footer" locale="vi" />
+</BaseLayout>

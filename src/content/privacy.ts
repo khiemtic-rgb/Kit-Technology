@@ -53,7 +53,7 @@ const vi: PolicyContent = {
     {
       heading: '3. Dữ liệu chúng tôi thu thập',
       items: [
-        'Dữ liệu bạn nhập vào form: họ tên, số điện thoại, email (không bắt buộc), nội dung yêu cầu.',
+        'Dữ liệu bạn nhập vào form: họ tên, số điện thoại, email (không bắt buộc), nội dung yêu cầu; với form gửi yêu cầu còn có tên đơn vị, nhóm nhu cầu, ngân sách dự kiến, tỉnh/thành và đường dẫn tài liệu bạn chọn chia sẻ (các ô này không bắt buộc, trừ tên đơn vị ở một số loại yêu cầu).',
         'Bằng chứng đồng ý: thời điểm bạn bấm gửi và phiên bản nội dung đồng ý bạn đã đọc.',
         'Khi bạn gửi form, hệ thống lưu thêm trang bạn gửi, loại trình duyệt và một mã băm một chiều của địa chỉ IP (không lưu địa chỉ IP gốc) để chống gửi lặp và thư rác.',
         'Dữ liệu kỹ thuật do hạ tầng xử lý khi bạn truy cập: địa chỉ IP, loại trình duyệt, trang đã xem. Website dùng Cloudflare Web Analytics và một bộ đếm tổng số lượt xem theo ngày; bộ đếm này không lưu dữ liệu nhận diện từng người.',
@@ -148,7 +148,7 @@ const en: PolicyContent = {
     {
       heading: '3. Data we collect',
       items: [
-        'What you type into the form: name, phone number, email (optional), message.',
+        'What you type into the form: name, phone number, email (optional), message; the request form also asks for organisation name, type of need, expected budget, province and a link to documents you choose to share (optional, except organisation name for some request types).',
         'Proof of consent: the time you submitted and the version of the consent wording you agreed to.',
         'When you submit a form we also store the page you used, your browser type and a one-way hash of your IP address (not the IP address itself) to prevent duplicate submissions and spam.',
         'Technical data handled by our infrastructure when you visit: IP address, browser type, pages viewed. The site uses Cloudflare Web Analytics and a daily total page-view counter that does not identify individuals.',

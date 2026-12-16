@@ -2,26 +2,363 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import HomeHero from '../../components/home/HomeHero.astro';
-import FlagshipSolutions from '../../components/home/FlagshipSolutions.astro';
-import PlatformArchitecture from '../../components/home/PlatformArchitecture.astro';
-import TechLogos from '../../components/home/TechLogos.astro';
+import Icon from '../../components/Icon.astro';
 import HomeInsights from '../../components/home/HomeInsights.astro';
+import HubDiagram from '../../components/kit/HubDiagram.astro';
+import ServiceGrid from '../../components/kit/ServiceGrid.astro';
+import ProcessSteps from '../../components/kit/ProcessSteps.astro';
+import CtaBand from '../../components/kit/CtaBand.astro';
 import { t } from '../../i18n';
 import { homeContent } from '../../lib/home-content';
+import { PROCESS_PATH, REQUEST_PATH, SERVICES_PATH, getService, serviceHref } from '../../lib/services';
+import type { IconName } from '../../lib/icons';
+import { absoluteUrl, SITE_URL } from '../../lib/site';
+import '../../styles/kit.css';
 
 const m = t('vi');
 const home = homeContent('vi');
+
+const needs: { label: string; slug: string; icon: IconName }[] = [
+  { label: 'Làm website', slug: 'website-thuong-mai-dien-tu', icon: 'globe' },
+  { label: 'Phần mềm quản lý', slug: 'phan-mem-ung-dung', icon: 'code' },
+  { label: 'Máy chủ và mạng', slug: 'cloud-may-chu', icon: 'server' },
+  { label: 'Camera và điện nhẹ', slug: 'dien-nhe-he-thong-thong-minh', icon: 'monitoring' },
+  { label: 'Sao lưu dữ liệu', slug: 'cloud-may-chu', icon: 'database' },
+  { label: 'AI và tự động hóa', slug: 'ai-tu-dong-hoa', icon: 'ai' },
+  { label: 'Bảo trì máy tính', slug: 'bao-tri-ho-tro-ky-thuat', icon: 'workflow' },
+  { label: 'Chuyển đổi số', slug: 'tu-van-chuyen-doi-so', icon: 'target' },
+];
+
+const sectors: { name: string; icon: IconName; needs: string; services: string[] }[] = [
+  { name: 'Cơ quan nhà nước và đơn vị sự nghiệp', icon: 'government', needs: 'Cổng thông tin, số hóa hồ sơ, hội nghị trực tuyến, hạ tầng mạng.', services: ['website-thuong-mai-dien-tu', 'so-hoa-du-lieu', 'dien-nhe-he-thong-thong-minh'] },
+  { name: 'Doanh nghiệp sản xuất và khu công nghiệp', icon: 'manufacturing', needs: 'Camera, chấm công, mạng nhà xưởng, phần mềm kho và sản xuất.', services: ['dien-nhe-he-thong-thong-minh', 'ha-tang-thiet-bi', 'phan-mem-ung-dung'] },
+  { name: 'Thương mại và phân phối', icon: 'retail', needs: 'Phần mềm bán hàng, website bán hàng, báo cáo doanh thu theo chi nhánh.', services: ['phan-mem-ung-dung', 'website-thuong-mai-dien-tu', 'so-hoa-du-lieu'] },
+  { name: 'Trường học và giáo dục', icon: 'education', needs: 'Phòng máy, Wi-Fi, website trường, đào tạo kỹ năng số cho giáo viên.', services: ['ha-tang-thiet-bi', 'website-thuong-mai-dien-tu', 'dao-tao-chuyen-giao'] },
+  { name: 'Y tế và chăm sóc sức khỏe', icon: 'healthcare', needs: 'Phần mềm quản lý nhà thuốc, phòng khám, sao lưu dữ liệu, bảo trì máy tính.', services: ['phan-mem-ung-dung', 'cloud-may-chu', 'bao-tri-ho-tro-ky-thuat'] },
+  { name: 'Nông nghiệp, hợp tác xã và OCOP', icon: 'agriculture', needs: 'Website giới thiệu sản phẩm, bán hàng trực tuyến, nội dung và video.', services: ['website-thuong-mai-dien-tu', 'truyen-thong-noi-dung-so', 'tu-van-chuyen-doi-so'] },
+  { name: 'Tài chính, kế toán và dịch vụ chuyên môn', icon: 'billing', needs: 'Sao lưu dữ liệu, email doanh nghiệp, xử lý chứng từ bằng AI, bảo trì máy trạm.', services: ['cloud-may-chu', 'ai-tu-dong-hoa', 'bao-tri-ho-tro-ky-thuat'] },
+  { name: 'Du lịch, khách sạn và dịch vụ', icon: 'globe', needs: 'Website đặt phòng, Wi-Fi cho khách, camera, nội dung quảng bá.', services: ['website-thuong-mai-dien-tu', 'ha-tang-thiet-bi', 'truyen-thong-noi-dung-so'] },
+  { name: 'Doanh nghiệp vừa và nhỏ', icon: 'enterprise', needs: 'Một đầu mối lo toàn bộ CNTT: máy tính, mạng, email, website, phần mềm.', services: ['bao-tri-ho-tro-ky-thuat', 'cloud-may-chu', 'tu-van-chuyen-doi-so'] },
+];
+
+const models: { title: string; icon: IconName; body: string }[] = [
+  { title: 'Dự án trọn gói', icon: 'layers', body: 'KIT nhận toàn bộ từ khảo sát, thiết kế, triển khai đến nghiệm thu. Đơn vị làm việc với một đầu mối và một hợp đồng.' },
+  { title: 'Theo hạng mục', icon: 'puzzle', body: 'Đơn vị chọn từng phần việc cần làm: một website, một hệ thống camera, một lần khảo sát. Phạm vi và chi phí rõ cho từng hạng mục.' },
+  { title: 'Vận hành và bảo trì định kỳ', icon: 'calendar', body: 'Hợp đồng theo tháng hoặc năm để KIT theo dõi, bảo trì và hỗ trợ hệ thống, thay cho một bộ phận CNTT riêng.' },
+];
+
+const products = [
+  { name: 'Novixa', tag: 'Phần mềm chuyên ngành', body: 'Phần mềm quản lý nhà thuốc: bán hàng, kho theo lô và hạn dùng, khách hàng, báo cáo. Đang được nhà thuốc sử dụng hằng ngày.', href: '/vi/san-pham/novixa/' },
+  { name: 'Famixa', tag: 'Ứng dụng gia đình', body: 'Ứng dụng hỗ trợ gia đình sắp xếp nếp sinh hoạt hằng ngày.', href: 'https://famixa.vn/vi' },
+  { name: 'Thái Nguyên Life', tag: 'Thông tin địa phương', body: 'Trang thông tin việc làm, sự kiện và phòng trọ tại Thái Nguyên; bài đăng được duyệt trước khi hiển thị.', href: 'https://thainguyenlife.vn' },
+];
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#localbusiness`,
+  name: 'KIT Technology',
+  legalName: m.company.legalName,
+  taxID: m.company.taxId,
+  url: absoluteUrl('/vi/'),
+  image: absoluteUrl('/images/logo-kit-mark.png'),
+  telephone: '+84984660399',
+  email: m.contact.emailAddress,
+  slogan: 'Một đối tác công nghệ – Giải quyết đa dạng nhu cầu',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'KĐT Hồ Xương Rồng, phường Phan Đình Phùng',
+    addressLocality: 'Thái Nguyên',
+    addressRegion: 'Thái Nguyên',
+    addressCountry: 'VN',
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 21.5831444, longitude: 105.844119 },
+  areaServed: 'VN',
+  parentOrganization: { '@id': `${SITE_URL}/#organization` },
+};
 ---
 
-<BaseLayout title={m.meta.siteName} description={m.meta.description} locale="vi" canonicalPath="/vi/">
+<BaseLayout
+  title="KIT Technology – Dịch vụ và giải pháp CNTT tại Thái Nguyên"
+  description="KIT Technology tư vấn, cung cấp và tổ chức triển khai giải pháp công nghệ thông tin cho cơ quan, doanh nghiệp và tổ chức: phần mềm, hạ tầng, cloud, AI, website, điện nhẹ, bảo trì và đào tạo."
+  keywords="công ty công nghệ thông tin Thái Nguyên, dịch vụ CNTT Thái Nguyên, công ty phần mềm Thái Nguyên, thiết kế website Thái Nguyên, KIT Technology"
+  locale="vi"
+  canonicalPath="/vi/"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(localBusiness)} />
   <Header slot="header" locale="vi" />
 
-  <HomeHero hero={home.hero} />
-  <FlagshipSolutions flagship={home.flagship} />
-  <PlatformArchitecture platform={home.platform} />
-  <TechLogos technology={home.technology} />
+  <section class="home-hero">
+    <div class="container home-hero-grid">
+      <div>
+        <p class="k-eyebrow">KIT Technology · Technology Solutions &amp; Services</p>
+        <h1 class="home-h1">Một đối tác công nghệ –<br /><span>Giải quyết đa dạng nhu cầu</span></h1>
+        <p class="home-lead">
+          Tư vấn, cung cấp và tổ chức triển khai giải pháp công nghệ thông tin cho cơ quan, doanh nghiệp và tổ chức: từ
+          phần mềm, hạ tầng, an toàn thông tin đến AI và chuyển đổi số.
+        </p>
+        <div class="k-actions">
+          <a class="btn btn-primary" href={REQUEST_PATH}>Yêu cầu tư vấn <Icon name="arrowRight" size={16} /></a>
+          <a class="btn btn-secondary" href={SERVICES_PATH}>Xem dịch vụ</a>
+        </div>
+        <p class="home-call">Hoặc gọi <a href={`tel:${m.contact.phoneTel}`}>{m.contact.phoneDisplay}</a></p>
+        <p class="home-motto">Một đầu mối làm việc – Một quy trình quản lý – Nhiều nguồn lực công nghệ.</p>
+      </div>
+      <HubDiagram />
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="needs-title">
+    <div class="container">
+      <p class="k-eyebrow">Bắt đầu từ vấn đề</p>
+      <h2 class="k-h2" id="needs-title">Bạn đang cần gì?</h2>
+      <p class="k-lead">Chọn việc gần nhất với nhu cầu của bạn. Chưa thấy đúng việc mình cần thì cứ gửi yêu cầu, KIT sẽ tư vấn hướng xử lý.</p>
+      <div class="k-needs">
+        {
+          needs.map((n) => {
+            const svc = getService(n.slug);
+            return (
+              <a class="k-need" href={svc ? serviceHref(svc) : REQUEST_PATH}>
+                <span class="k-need-icon"><Icon name={n.icon} size={20} /></span>
+                {n.label}
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="k-section k-section-alt" aria-labelledby="who-title">
+    <div class="container k-split">
+      <div>
+        <p class="k-eyebrow">KIT là ai</p>
+        <h2 class="k-h2" id="who-title">Một đầu mối cho các nhu cầu công nghệ thông tin</h2>
+        <p class="k-lead" style="margin-bottom:1rem">
+          KIT Technology (Công ty TNHH Truyền thông và Công nghệ KIT) là doanh nghiệp công nghệ thông tin tại Thái Nguyên.
+          KIT tiếp nhận nhu cầu của khách hàng, khảo sát, tư vấn phương án, rồi tổ chức triển khai và hỗ trợ sau bàn giao.
+        </p>
+        <p class="k-lead">
+          Mỗi việc được KIT trực tiếp thực hiện hoặc phối hợp với đối tác chuyên môn phù hợp. Dù làm theo cách nào, khách
+          hàng chỉ cần làm việc với một đầu mối, và KIT chịu trách nhiệm với khách hàng về kết quả.
+        </p>
+        <a class="k-link" href={PROCESS_PATH}>Xem quy trình hợp tác <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <ul class="k-checks">
+        <li><Icon name="check" size={18} /><span><strong>Tiếp nhận</strong> — lắng nghe nhu cầu, kể cả khi bạn chưa biết cần dịch vụ gì.</span></li>
+        <li><Icon name="check" size={18} /><span><strong>Tư vấn</strong> — khảo sát hiện trạng, đưa ra phương án và báo giá rõ ràng.</span></li>
+        <li><Icon name="check" size={18} /><span><strong>Tổ chức</strong> — phân công người của KIT và đối tác cho từng hạng mục.</span></li>
+        <li><Icon name="check" size={18} /><span><strong>Bàn giao</strong> — kiểm thử cùng bạn, nghiệm thu, kèm tài liệu hướng dẫn.</span></li>
+        <li><Icon name="check" size={18} /><span><strong>Hỗ trợ</strong> — bảo hành, bảo trì và hỗ trợ trong quá trình sử dụng.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="svc-title">
+    <div class="container">
+      <div class="k-head-row">
+        <div>
+          <p class="k-eyebrow">Dịch vụ</p>
+          <h2 class="k-h2" id="svc-title">12 nhóm dịch vụ công nghệ thông tin</h2>
+          <p class="k-lead">Từ tư vấn, phần mềm, hạ tầng đến đào tạo, để khách hàng không phải tìm nhiều nhà cung cấp cho từng việc riêng lẻ.</p>
+        </div>
+        <a class="k-link" href={SERVICES_PATH}>Tất cả dịch vụ <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <ServiceGrid />
+    </div>
+  </section>
+
+  <section class="k-section k-section-alt" aria-labelledby="sector-title">
+    <div class="container">
+      <p class="k-eyebrow">Theo loại đơn vị</p>
+      <h2 class="k-h2" id="sector-title">Nhu cầu thường gặp theo ngành</h2>
+      <p class="k-lead">Mỗi loại đơn vị có những nhu cầu CNTT hay gặp riêng. Dưới đây là các nhóm dịch vụ thường liên quan.</p>
+      <div class="k-cards">
+        {
+          sectors.map((s) => (
+            <div class="k-card sector">
+              <span class="k-card-icon"><Icon name={s.icon} size={22} /></span>
+              <h3>{s.name}</h3>
+              <p>{s.needs}</p>
+              <p class="sector-links">
+                {s.services.map((slug) => {
+                  const svc = getService(slug);
+                  return svc ? <a href={serviceHref(svc)}>{svc.name}</a> : null;
+                })}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="k-section k-section-dark" aria-labelledby="proc-title">
+    <div class="container">
+      <div class="k-head-row">
+        <div>
+          <p class="k-eyebrow">How KIT Works</p>
+          <h2 class="k-h2" id="proc-title">Quy trình hợp tác 6 bước</h2>
+          <p class="k-lead">Mỗi yêu cầu đi qua cùng một quy trình, có đầu ra rõ ràng ở từng bước.</p>
+        </div>
+        <a class="k-link proc-link" href={PROCESS_PATH}>Chi tiết quy trình <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <ProcessSteps />
+      <p class="k-motto">Một đầu mối làm việc – Một quy trình quản lý – Nhiều nguồn lực công nghệ.</p>
+    </div>
+  </section>
+
+  <section class="k-section" aria-labelledby="model-title">
+    <div class="container">
+      <p class="k-eyebrow">Mô hình hợp tác</p>
+      <h2 class="k-h2" id="model-title">Ba cách làm việc cùng KIT</h2>
+      <p class="k-lead">Chọn cách phù hợp với quy mô và ngân sách. Có thể bắt đầu bằng một hạng mục nhỏ rồi mở rộng.</p>
+      <div class="k-cards">
+        {
+          models.map((mo) => (
+            <div class="k-card">
+              <span class="k-card-icon"><Icon name={mo.icon} size={22} /></span>
+              <h3>{mo.title}</h3>
+              <p>{mo.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="k-section k-section-alt" aria-labelledby="prod-title">
+    <div class="container">
+      <div class="k-head-row">
+        <div>
+          <p class="k-eyebrow">Năng lực</p>
+          <h2 class="k-h2" id="prod-title">Sản phẩm do KIT tự phát triển</h2>
+          <p class="k-lead">Những sản phẩm KIT tự xây dựng và vận hành, cho thấy cách KIT làm phần mềm, AI và hạ tầng cloud.</p>
+        </div>
+        <a class="k-link" href="/vi/san-pham/">Xem sản phẩm <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <div class="k-cards">
+        {
+          products.map((p) => (
+            <div class="k-card">
+              <span class="k-tag">{p.tag}</span>
+              <h3>{p.name}</h3>
+              <p>{p.body}</p>
+              <p class="prod-link">
+                <a
+                  class="k-link"
+                  href={p.href}
+                  target={p.href.startsWith('http') ? '_blank' : undefined}
+                  rel={p.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  Tìm hiểu thêm <Icon name="arrowRight" size={16} />
+                </a>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <HomeInsights insights={home.insights} locale="vi" />
+
+  <CtaBand pagePath="/vi/" />
 
   <Footer slot="footer" locale="vi" />
 </BaseLayout>
+
+<style>
+  .home-hero {
+    padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+    background:
+      radial-gradient(circle at 80% 20%, rgba(10, 102, 255, 0.1), transparent 50%),
+      linear-gradient(180deg, #f6f8fc 0%, #fff 100%);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .home-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  .home-h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  .home-h1 span {
+    color: var(--color-primary);
+  }
+
+  .home-lead {
+    margin: 0 0 1.75rem;
+    max-width: 58ch;
+    font-size: 1.08rem;
+    color: var(--color-muted);
+  }
+
+  .home-call {
+    margin: 1rem 0 0;
+    color: var(--color-muted);
+  }
+
+  .home-call a {
+    font-weight: 800;
+    color: var(--color-navy);
+  }
+
+  .home-motto {
+    margin: 1.75rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+    font-weight: 700;
+    color: var(--color-navy);
+    max-width: 52ch;
+  }
+
+  .sector h3 {
+    font-size: 1rem;
+  }
+
+  .sector-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.9rem !important;
+  }
+
+  .sector-links a {
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: var(--color-gray);
+    border: 1px solid var(--color-border);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-navy);
+  }
+
+  .sector-links a:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .prod-link {
+    margin-top: 1rem !important;
+  }
+
+  .proc-link {
+    color: #7fb0ff;
+  }
+
+  @media (max-width: 860px) {
+    .home-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

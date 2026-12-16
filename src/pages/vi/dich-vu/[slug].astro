@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Icon from '../../../components/Icon.astro';
+import PageHero from '../../../components/kit/PageHero.astro';
+import ProcessSteps from '../../../components/kit/ProcessSteps.astro';
+import ServiceGrid from '../../../components/kit/ServiceGrid.astro';
+import CtaBand from '../../../components/kit/CtaBand.astro';
+import Breadcrumbs from '../../../components/kit/Breadcrumbs.astro';
+import { liveServices, getService, requestHref, SERVICES_PATH, PROCESS_PATH, type ServiceGroup } from '../../../lib/services';
+import { absoluteUrl } from '../../../lib/site';
+import '../../../styles/kit.css';
+
+export function getStaticPaths() {
+  return liveServices.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props {
+  service: ServiceGroup;
+}
+
+const { service } = Astro.props;
+const path = `${SERVICES_PATH}${service.slug}/`;
+const related = service.related.map(getService).filter((s): s is ServiceGroup => Boolean(s));
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  serviceType: service.name,
+  description: service.seoDescription,
+  url: absoluteUrl(path),
+  areaServed: 'VN',
+  provider: { '@id': 'https://kittech.vn/#localbusiness' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: service.name,
+    itemListElement: service.items.map((item) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: item.title },
+    })),
+  },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: service.faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout title={service.seoTitle} description={service.seoDescription} locale="vi" canonicalPath={path}>
+  <Fragment slot="head">
+    <Breadcrumbs
+      items={[
+        { label: 'Trang chủ', href: '/vi/' },
+        { label: 'Dịch vụ', href: SERVICES_PATH },
+        { label: service.name, href: path },
+      ]}
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  </Fragment>
+  <Header slot="header" locale="vi" />
+
+  <PageHero
+    eyebrow={`Nhóm dịch vụ ${service.n}`}
+    title={service.name}
+    lead={service.lead}
+    crumbs={[{ label: 'Trang chủ', href: '/vi/' }, { label: 'Dịch vụ', href: SERVICES_PATH }, { label: service.name }]}
+  >
+    <div class="k-actions">
+      <a class="btn btn-primary" href={requestHref('tu-van', service.slug)}>Yêu cầu tư vấn <Icon name="arrowRight" size={16} /></a>
+      <a class="btn btn-secondary" href={requestHref('bao-gia', service.slug)}>Nhận báo giá</a>
+      <span class="k-actions-note">hoặc gọi <a href="tel:+84984660399">0984.660.399</a></span>
+    </div>
+  </PageHero>
+
+  <section class="k-section">
+    <div class="container k-split">
+      <div>
+        <p class="k-eyebrow">Khi nào cần</p>
+        <h2 class="k-h2">Khi nào bạn cần dịch vụ này</h2>
+        <p class="k-lead">Nếu đơn vị của bạn đang gặp một trong các tình huống dưới đây, hãy trao đổi với KIT để được tư vấn hướng xử lý.</p>
+        <nav class="svc-toc" aria-label="Dịch vụ chi tiết">
+          <p class="svc-toc-title">Dịch vụ chi tiết</p>
+          <ul>
+            {service.items.map((item) => <li><a href={`#${item.id}`}>{item.title}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+      <ul class="k-checks">
+        {service.situations.map((s) => <li><Icon name="check" size={18} /><span>{s}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="k-section k-section-alt">
+    <div class="container">
+      <p class="k-eyebrow">Dịch vụ chi tiết</p>
+      <h2 class="k-h2">KIT cung cấp gì trong nhóm {service.name.toLowerCase()}</h2>
+      <p class="k-lead">KIT tư vấn và tổ chức triển khai từng hạng mục dưới đây, trực tiếp hoặc cùng đối tác chuyên môn. KIT là đầu mối chịu trách nhiệm với khách hàng.</p>
+      <div class="k-items">
+        {
+          service.items.map((item) => (
+            <article class="k-item" id={item.id}>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      {service.note && <p class="k-note">{service.note}</p>}
+    </div>
+  </section>
+
+  <section class="k-section k-section-dark">
+    <div class="container">
+      <div class="k-head-row">
+        <div>
+          <p class="k-eyebrow">Cách triển khai</p>
+          <h2 class="k-h2">KIT làm như thế nào</h2>
+          <p class="k-lead">KIT trực tiếp thực hiện hoặc phối hợp đối tác chuyên môn, một đầu mối chịu trách nhiệm với khách hàng.</p>
+        </div>
+        <a class="k-link svc-proc-link" href={PROCESS_PATH}>Chi tiết quy trình <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <ProcessSteps />
+    </div>
+  </section>
+
+  <section class="k-section">
+    <div class="container">
+      <p class="k-eyebrow">Hỏi đáp</p>
+      <h2 class="k-h2">Câu hỏi thường gặp</h2>
+      <div class="k-faq">
+        {
+          service.faq.map((f, i) => (
+            <details open={i === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    related.length > 0 && (
+      <section class="k-section k-section-alt">
+        <div class="container">
+          <p class="k-eyebrow">Thường đi cùng</p>
+          <h2 class="k-h2">Dịch vụ liên quan</h2>
+          <ServiceGrid items={related} />
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand
+    pagePath={path}
+    group={service.slug}
+    title={`Cần tư vấn về ${service.name.toLowerCase()}?`}
+    lead="Mô tả ngắn tình trạng hiện tại và điều bạn muốn đạt được. KIT sẽ gọi lại để hỏi thêm và đề xuất bước tiếp theo."
+  />
+  <Footer slot="footer" locale="vi" />
+</BaseLayout>
+
+<style>
+  .svc-toc {
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-gray);
+  }
+
+  .svc-toc-title {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+  }
+
+  .svc-toc ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.93rem;
+  }
+
+  .svc-proc-link {
+    color: #7fb0ff;
+  }
+</style>

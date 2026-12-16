@@ -1,0 +1,122 @@
+---
+/** Hero visual: KIT as the single point of contact, technology areas around it (replaces AI 3D art). */
+import Icon from '../Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+const nodes: { label: string; icon: IconName }[] = [
+  { label: 'Phần mềm', icon: 'code' },
+  { label: 'Hạ tầng', icon: 'server' },
+  { label: 'Cloud', icon: 'cloud' },
+  { label: 'AI', icon: 'ai' },
+  { label: 'Dữ liệu', icon: 'database' },
+  { label: 'Website', icon: 'globe' },
+  { label: 'Điện nhẹ', icon: 'monitoring' },
+  { label: 'Bảo trì', icon: 'workflow' },
+];
+
+const R = 39; // radius in % of the box
+const placed = nodes.map((n, i) => {
+  const a = (i / nodes.length) * Math.PI * 2 - Math.PI / 2;
+  return { ...n, x: 50 + R * Math.cos(a), y: 50 + R * Math.sin(a) };
+});
+---
+
+<div class="hub" role="img" aria-label="KIT là đầu mối kết nối phần mềm, hạ tầng, cloud, AI, dữ liệu, website, điện nhẹ và bảo trì">
+  <svg class="hub-lines" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">
+    <circle cx="50" cy="50" r={R} fill="none" stroke="#cfdcf2" stroke-width="0.3" stroke-dasharray="1 1.2" />
+    {placed.map((p) => <line x1="50" y1="50" x2={p.x} y2={p.y} stroke="#cfdcf2" stroke-width="0.35" />)}
+  </svg>
+  <div class="hub-core" aria-hidden="true">
+    <span class="hub-core-kit">KIT</span>
+    <span class="hub-core-sub">Một đầu mối</span>
+  </div>
+  {
+    placed.map((p) => (
+      <div class="hub-node" style={`left:${p.x.toFixed(2)}%;top:${p.y.toFixed(2)}%`} aria-hidden="true">
+        <span class="hub-node-icon">
+          <Icon name={p.icon} size={20} />
+        </span>
+        <span class="hub-node-label">{p.label}</span>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .hub {
+    position: relative;
+    width: min(100%, 460px);
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+
+  .hub-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hub-core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    align-content: center;
+    width: 32%;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    background: linear-gradient(145deg, #0a66ff, #084ecc);
+    color: #fff;
+    box-shadow:
+      0 0 0 10px rgba(10, 102, 255, 0.1),
+      0 18px 40px rgba(10, 102, 255, 0.3);
+  }
+
+  .hub-core-kit {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .hub-core-sub {
+    margin-top: 0.3rem;
+    font-size: clamp(0.62rem, 1.4vw, 0.75rem);
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  .hub-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .hub-node-icon {
+    display: grid;
+    place-items: center;
+    width: clamp(2.5rem, 7vw, 3.1rem);
+    aspect-ratio: 1;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .hub-node-label {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: #fff;
+    font-size: clamp(0.68rem, 1.5vw, 0.78rem);
+    font-weight: 700;
+    color: var(--color-navy);
+    white-space: nowrap;
+  }
+</style>

@@ -4,6 +4,7 @@ import { t, type Locale } from '../i18n';
 import { getAlternateLocalePath, getLocaleFromPath } from '../lib/routes';
 import { pageUrl } from '../lib/site-map';
 import { privacyPath } from '../lib/consent';
+import { serviceGroups, serviceHref, PROCESS_PATH, REQUEST_PATH } from '../lib/services';
 
 interface Props {
   locale?: Locale;
@@ -18,7 +19,34 @@ const year = new Date().getFullYear();
 const contactHref = vi ? '/vi/lien-he/' : '/en/contact/';
 const alternatePath = getAlternateLocalePath(Astro.url.pathname);
 
-const columns = [
+const viColumns = [
+  {
+    title: 'Dịch vụ',
+    links: serviceGroups.map((s) => ({ label: s.name, href: serviceHref(s) })),
+  },
+  {
+    title: 'Sản phẩm do KIT phát triển',
+    links: [
+      { label: 'Novixa — quản lý nhà thuốc', href: 'https://novixa.vn/vi', external: true },
+      { label: 'Famixa — ứng dụng gia đình', href: 'https://famixa.vn/vi', external: true },
+      { label: 'Thái Nguyên Life', href: 'https://thainguyenlife.vn', external: true },
+      { label: 'Tất cả sản phẩm', href: pageUrl('vi', 'san-pham') },
+    ],
+  },
+  {
+    title: 'Công ty',
+    links: [
+      { label: 'Giới thiệu', href: pageUrl('vi', 'gioi-thieu') },
+      { label: 'Quy trình hợp tác', href: PROCESS_PATH },
+      { label: 'Giải pháp', href: pageUrl('vi', 'giai-phap') },
+      { label: 'Hợp tác với KIT', href: `${REQUEST_PATH}?loai=hop-tac#contact-form` },
+      { label: 'Kiến thức', href: pageUrl('vi', 'blog') },
+      { label: 'Tuyển dụng', href: pageUrl('vi', 'tuyen-dung') },
+    ],
+  },
+];
+
+const enColumns = [
   {
     title: f.columns.solutions,
     links: [
@@ -49,6 +77,12 @@ const columns = [
   },
 ];
 
+const columns = vi ? viColumns : enColumns;
+const tagline = vi ? 'One Partner. Multiple Technology Solutions.' : f.tagline;
+const desc = vi
+  ? 'Một đối tác công nghệ – Giải quyết đa dạng nhu cầu. KIT tư vấn, cung cấp và tổ chức triển khai giải pháp CNTT cho cơ quan, doanh nghiệp và tổ chức.'
+  : f.desc;
+
 const social = [
   { label: f.social.facebook, href: 'https://www.facebook.com/kitplatform', icon: 'facebook' as const },
   { label: 'Email', href: `mailto:${m.contact.emailAddress}`, icon: 'mail' as const },
@@ -69,8 +103,8 @@ const social = [
           decoding="async"
         />
       </a>
-      <p class="footer-tagline">{f.tagline}</p>
-      <p class="footer-desc">{f.desc}</p>
+      <p class="footer-tagline">{tagline}</p>
+      <p class="footer-desc">{desc}</p>
       <div class="footer-social" aria-label="Social">
         {
           social.map((item) => (
@@ -111,6 +145,9 @@ const social = [
     <div class="footer-col footer-contact">
       <p class="footer-col-title">{f.contactTitle}</p>
       <ul class="footer-links">
+        {vi && <li class="footer-legal">{m.company.legalName}</li>}
+        {vi && <li>MST: {m.company.taxId}</li>}
+        {vi && <li>{m.company.address}</li>}
         <li><a href={`tel:${m.contact.phoneTel}`}>{m.contact.phoneDisplay}</a></li>
         <li><a href={`mailto:${m.contact.emailAddress}`}>{m.contact.emailAddress}</a></li>
         <li><a href={contactHref}>{m.contact.title}</a></li>
@@ -262,6 +299,15 @@ const social = [
 
 
 
+
+  .footer-legal {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .footer-contact li {
+    line-height: 1.45;
+  }
 
   .footer-bottom {
     display: flex;

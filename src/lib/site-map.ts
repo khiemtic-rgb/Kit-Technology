@@ -10,6 +10,8 @@ export type NavGroup = {
   label: string;
   href: string;
   items?: NavItem[];
+  /** Dropdown panel rendered by Header.astro. */
+  mega?: 'services';
 };
 
 export type PageEntry = {
@@ -201,12 +203,12 @@ export function getAlternatePath(locale: Locale, slug: string): string {
 /** Flat top nav — homepage IA. */
 export const mainNav: Record<Locale, NavGroup[]> = {
   vi: [
-    { label: 'Trang chủ', href: '/vi/' },
-    { label: 'Kit Platform', href: pageUrl('vi', 'nen-tang') },
+    { label: 'Dịch vụ', href: '/vi/dich-vu/', mega: 'services' },
+    { label: 'Giải pháp', href: pageUrl('vi', 'giai-phap') },
+    { label: 'Quy trình', href: '/vi/quy-trinh-hop-tac/' },
     { label: 'Sản phẩm', href: pageUrl('vi', 'san-pham') },
-    { label: 'Công nghệ', href: pageUrl('vi', 'cong-nghe') },
     { label: 'Kiến thức', href: pageUrl('vi', 'blog') },
-    { label: 'Công ty', href: pageUrl('vi', 'gioi-thieu') },
+    { label: 'Giới thiệu', href: pageUrl('vi', 'gioi-thieu') },
   ],
   en: [
     { label: 'Home', href: '/en/' },

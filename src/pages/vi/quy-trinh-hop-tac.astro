@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/kit/PageHero.astro';
+import ProcessSteps from '../../components/kit/ProcessSteps.astro';
+import CtaBand from '../../components/kit/CtaBand.astro';
+import Breadcrumbs from '../../components/kit/Breadcrumbs.astro';
+import { PROCESS_PATH, REQUEST_PATH, SERVICES_PATH } from '../../lib/services';
+import '../../styles/kit.css';
+
+const roles = [
+  { title: 'Khách hàng', icon: 'users' as const, body: 'Nêu nhu cầu, cung cấp thông tin hiện trạng, duyệt phương án và nghiệm thu kết quả.' },
+  { title: 'KIT — đầu mối', icon: 'target' as const, body: 'Khảo sát, tư vấn, lập kế hoạch, quản lý tiến độ và chất lượng, chịu trách nhiệm với khách hàng.' },
+  { title: 'Nhân sự KIT, chuyên gia và đối tác', icon: 'layers' as const, body: 'Thực hiện từng hạng mục theo phân công của KIT, dưới cùng một kế hoạch và tiêu chuẩn nghiệm thu.' },
+];
+---
+
+<BaseLayout
+  title="Quy trình hợp tác — How KIT Works"
+  description="Quy trình hợp tác 6 bước của KIT Technology: tiếp nhận, khảo sát, đề xuất giải pháp, tổ chức nguồn lực, triển khai nghiệm thu, bảo hành và hỗ trợ."
+  locale="vi"
+  canonicalPath={PROCESS_PATH}
+>
+  <Breadcrumbs slot="head" items={[{ label: 'Trang chủ', href: '/vi/' }, { label: 'Quy trình hợp tác', href: PROCESS_PATH }]} />
+  <Header slot="header" locale="vi" />
+
+  <PageHero
+    eyebrow="How KIT Works"
+    title="Quy trình hợp tác 6 bước"
+    lead="Khách hàng không cần lo việc nào KIT tự làm, việc nào cần đối tác. Mỗi yêu cầu đi qua cùng một quy trình, có một đầu mối và có đầu ra rõ ràng ở từng bước."
+    crumbs={[{ label: 'Trang chủ', href: '/vi/' }, { label: 'Quy trình hợp tác' }]}
+  >
+    <div class="k-actions">
+      <a class="btn btn-primary" href={REQUEST_PATH}>Bắt đầu: gửi yêu cầu <Icon name="arrowRight" size={16} /></a>
+      <a class="btn btn-secondary" href={`${REQUEST_PATH}?loai=khao-sat#contact-form`}>Đăng ký khảo sát</a>
+    </div>
+  </PageHero>
+
+  <section class="k-section">
+    <div class="container">
+      <p class="k-eyebrow">Sáu bước</p>
+      <h2 class="k-h2">KIT làm gì, đơn vị nhận được gì</h2>
+      <p class="k-lead">Thời gian của từng bước phụ thuộc quy mô yêu cầu và được thống nhất với đơn vị trong kế hoạch triển khai.</p>
+      <ProcessSteps detail />
+    </div>
+  </section>
+
+  <section class="k-section k-section-dark">
+    <div class="container">
+      <p class="k-eyebrow">Mô hình tổ chức triển khai</p>
+      <h2 class="k-h2">Một đầu mối làm việc – Một quy trình quản lý – Nhiều nguồn lực công nghệ</h2>
+      <p class="k-lead">Thị trường CNTT có nhu cầu rất đa dạng. Thay vì khách hàng phải tự tìm và điều phối nhiều nhà cung cấp, KIT đứng ở giữa để tổ chức nguồn lực phù hợp cho từng việc.</p>
+      <div class="k-cards">
+        {
+          roles.map((r) => (
+            <div class="k-card role">
+              <span class="k-card-icon"><Icon name={r.icon} size={22} /></span>
+              <h3>{r.title}</h3>
+              <p>{r.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="k-section">
+    <div class="container k-split">
+      <div>
+        <p class="k-eyebrow">Cam kết làm việc</p>
+        <h2 class="k-h2">Những điều đơn vị có thể yêu cầu ở KIT</h2>
+        <p class="k-lead">Các mục này được ghi vào báo giá, hợp đồng hoặc biên bản của từng dự án.</p>
+        <a class="k-link" href={SERVICES_PATH}>Xem 12 nhóm dịch vụ <Icon name="arrowRight" size={16} /></a>
+      </div>
+      <ul class="k-checks">
+        <li><Icon name="check" size={18} /><span>Phạm vi công việc, sản phẩm bàn giao và chi phí được nêu rõ trước khi bắt đầu.</span></li>
+        <li><Icon name="check" size={18} /><span>Biết ai phụ trách từng hạng mục, kể cả phần do đối tác thực hiện.</span></li>
+        <li><Icon name="check" size={18} /><span>Được xem và góp ý kết quả ở các mốc trung gian, không chỉ lúc nghiệm thu.</span></li>
+        <li><Icon name="check" size={18} /><span>Nhận tài liệu hướng dẫn, tài khoản quản trị và thông tin bảo hành khi bàn giao.</span></li>
+        <li><Icon name="check" size={18} /><span>Có kênh tiếp nhận sự cố sau bàn giao theo thời hạn ghi trong hợp đồng.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand pagePath={PROCESS_PATH} title="Bắt đầu từ bước 1" lead="Gửi yêu cầu hoặc gọi điện. KIT sẽ liên hệ lại để trao đổi và hẹn lịch khảo sát nếu cần." />
+  <Footer slot="footer" locale="vi" />
+</BaseLayout>
+
+<style>
+  .role {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .role h3 {
+    color: #fff;
+  }
+
+  .role p {
+    color: #a9bbd4;
+  }
+</style>
