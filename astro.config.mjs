@@ -47,8 +47,12 @@ export default defineConfig({
   integrations: [
     sitemap({
       // EN pages are noindex — keep them out of the sitemap.
-      filter: (page) =>
-        !page.includes('/en') && !page.includes('/thong-ke') && !page.includes('/stats'),
+      // Match path prefixes only: a bare '/en' substring also hits /vi/blog/engineering/
+      // and /vi/giai-phap/enterprise-platform/.
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        return !path.startsWith('/en/') && path !== '/en' && !path.startsWith('/vi/thong-ke');
+      },
       serialize: (item) => sitemapItem(item.url),
     }),
   ],
