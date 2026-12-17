@@ -1,7 +1,7 @@
 ---
 /**
  * Request form posting to the Worker (/api/lien-he/ → D1 → email).
- * variant 'full': the five request types on /vi/yeu-cau/ (tab chosen by ?loai= in the browser).
+ * variant 'full': the request types on /vi/yeu-cau/ (tab chosen by ?loai= in the browser).
  * variant 'short': name, phone, need, description — used at the bottom of pages.
  * The site is static, so ?loai=, ?nhom=, ?sent=, ?error= are read by the script below,
  * and the HTML default (general consultation, group "Khác") works without JavaScript.
@@ -55,6 +55,7 @@ const defaultType = requestTypes[0];
             data-title={rt.title}
             data-intro={rt.intro}
             data-org-required={rt.orgRequired ? '1' : '0'}
+            data-placeholder={'placeholder' in rt ? rt.placeholder : undefined}
           >
             {rt.label}
           </a>
@@ -155,6 +156,7 @@ const defaultType = requestTypes[0];
           rows={full ? 6 : 4}
           required
           maxlength="4000"
+          data-rq-msg
           placeholder="Ví dụ: phần mềm quản lý đang dùng hay lỗi, nhà cung cấp cũ không còn hỗ trợ, cần khảo sát và báo giá bảo trì."
         ></textarea>
       </div>
@@ -210,6 +212,8 @@ const defaultType = requestTypes[0];
     if (!form) return;
     const typeInput = form.querySelector<HTMLInputElement>('[data-rq-type]');
     const org = form.querySelector<HTMLInputElement>('[data-rq-org]');
+    const msgBox = form.querySelector<HTMLTextAreaElement>('[data-rq-msg]');
+    const msgPlaceholder = msgBox?.placeholder ?? '';
     const orgMark = form.querySelector<HTMLElement>('[data-rq-org-mark]');
     const titleEl = root.querySelector<HTMLElement>('[data-rq-title]');
     const introEl = root.querySelector<HTMLElement>('[data-rq-intro]');
@@ -229,6 +233,8 @@ const defaultType = requestTypes[0];
       const need = tab.dataset.orgRequired === '1';
       if (org) org.required = need;
       if (orgMark) orgMark.hidden = !need;
+      // Câu gợi ý riêng cho loại có placeholder; các loại khác giữ câu mặc định.
+      if (msgBox) msgBox.placeholder = tab.dataset.placeholder || msgPlaceholder;
     };
 
     tabs.forEach((tab) =>
@@ -254,9 +260,8 @@ const defaultType = requestTypes[0];
 
     // ?san-pham=KIT Video → start the message so the visitor only adds details.
     const sanPham = params.get('san-pham');
-    const msg = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
-    if (sanPham && msg && !msg.value) {
-      msg.value = `Tôi muốn xem demo ${sanPham.slice(0, 60)}. `;
+    if (sanPham && msgBox && !msgBox.value) {
+      msgBox.value = `Tôi muốn xem demo ${sanPham.slice(0, 60)}. `;
     }
 
     if (params.get('sent') === '1') {

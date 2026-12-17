@@ -207,15 +207,12 @@
     "consentRequired": "Please tick the consent box to send."
   },
   "company": {
-    "legalName": "Công ty TNHH Truyền thông và Công nghệ KIT",
     "legalNameLabel": "Legal entity",
     "address": "Ho Xhuong Rong Urban Area, Phan Dinh Phung Ward, Thai Nguyen Province",
     "addressShort": "Ho Xhuong Rong Urban Area, Phan Dinh Phung Ward, Thai Nguyen",
-    "taxId": "4601239671",
     "taxIdLabel": "Tax ID"
   },
   "footer": {
-    "since": "Since 2015",
     "tagline": "AI Platform & Digital Solutions",
     "desc": "KIT Technology partners with businesses and families on their digital transformation journey.",
     "locations": [

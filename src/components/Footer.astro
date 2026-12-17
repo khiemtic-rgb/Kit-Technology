@@ -4,6 +4,7 @@ import { t, type Locale } from '../i18n';
 import { getAlternateLocalePath, getLocaleFromPath } from '../lib/routes';
 import { pageUrl } from '../lib/site-map';
 import { privacyPath } from '../lib/consent';
+import { company, copyrightYears } from '../lib/company';
 import { serviceClusters, clusterHref, PROCESS_PATH, REQUEST_PATH, SERVICES_PATH } from '../lib/services';
 import { liveProducts, productLabel, productHref } from '../lib/products';
 
@@ -16,7 +17,8 @@ const locale = localeProp ?? getLocaleFromPath(Astro.url.pathname);
 const vi = locale === 'vi';
 const m = t(locale);
 const f = m.footer;
-const year = new Date().getFullYear();
+// Năm cuối lấy theo năm lúc build.
+const years = copyrightYears();
 const contactHref = vi ? '/vi/lien-he/' : '/en/contact/';
 const alternatePath = getAlternateLocalePath(Astro.url.pathname);
 
@@ -146,8 +148,9 @@ const social = [
     <div class="footer-col footer-contact">
       <p class="footer-col-title">{f.contactTitle}</p>
       <ul class="footer-links">
-        {vi && <li class="footer-legal">{m.company.legalName}</li>}
-        {vi && <li>MST: {m.company.taxId}</li>}
+        {vi && <li class="footer-legal">{company.legalName}</li>}
+        <li>{vi ? 'MST' : 'Tax ID'}: {company.taxCode}</li>
+        {company.foundedYear && <li>{vi ? `Thành lập năm ${company.foundedYear}` : `Founded in ${company.foundedYear}`}</li>}
         {vi && <li>{m.company.address}</li>}
         <li><a href={`tel:${m.contact.phoneTel}`}>{m.contact.phoneDisplay}</a></li>
         <li><a href={`mailto:${m.contact.emailAddress}`}>{m.contact.emailAddress}</a></li>
@@ -158,7 +161,7 @@ const social = [
   </div>
 
   <div class="container footer-bottom">
-    <p>© {year} {f.rights}</p>
+    <p>© {years} {f.rights}</p>
     <div class="footer-bottom-links">
       {/* English hidden on Vietnamese pages until the English site is redone. */}
       {!vi && <a href={alternatePath} hreflang="vi">Tiếng Việt</a>}

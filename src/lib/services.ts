@@ -49,6 +49,14 @@ export type ServiceGroup = {
   /** Câu mở đầu ở hero: vấn đề khách gặp. */
   lead: string;
   situations: string[];
+  /** Mục "KIT làm cho ai" ngay sau "Khi nào bạn cần dịch vụ này": nhóm khách KIT phục vụ, không phải danh sách khách đã làm. */
+  audiences?: {
+    title: string;
+    heading: string;
+    groups: { name: string; body: string }[];
+    /** Một dòng dưới các khối, có link (ví dụ sang hồ sơ năng lực). */
+    note?: { text: string; linkLabel: string; href: string };
+  };
   items: ServiceItem[];
   /** Ghi chú riêng của nhóm (ví dụ quy chuẩn bắt buộc). */
   note?: string;
@@ -174,12 +182,12 @@ export const serviceGroups: ServiceGroup[] = [
     short: 'Khảo sát nhu cầu, báo cáo chủ trương, báo cáo khả thi, thiết kế, khái toán và dự toán',
     icon: 'document',
     status: 'live',
-    seoTitle: 'Tư vấn lập dự án CNTT Thái Nguyên: hồ sơ, dự toán',
+    seoTitle: 'Tư vấn lập dự án CNTT Thái Nguyên cho sở ngành, bệnh viện',
     seoDescription:
-      'Tư vấn lập dự án CNTT tại Thái Nguyên: khảo sát, báo cáo chủ trương đầu tư, báo cáo khả thi hoặc kinh tế - kỹ thuật, thiết kế, khái toán, dự toán.',
+      'Tư vấn lập dự án CNTT tại Thái Nguyên cho sở, ngành, cơ quan nhà nước, bệnh viện: khảo sát, báo cáo chủ trương, báo cáo khả thi, thiết kế, dự toán.',
     keyword: 'tư vấn lập dự án CNTT Thái Nguyên',
     h1: 'Tư vấn lập dự án CNTT tại Thái Nguyên',
-    lead: 'Dự án CNTT dùng vốn nhà nước phải qua nhiều bước hồ sơ trước khi được triển khai. Hồ sơ thiếu căn cứ hoặc viết chung chung thường bị yêu cầu sửa khi thẩm định, làm chậm cả kế hoạch của đơn vị.',
+    lead: 'Dành cho các sở, ngành, cơ quan, đơn vị quản lý nhà nước, bệnh viện và đơn vị sự nghiệp công lập trong tỉnh. KIT khảo sát tại đơn vị, lập báo cáo, thiết kế, dự toán và cùng đơn vị giải trình ý kiến thẩm định.',
     situations: [
       'Đơn vị được giao chuẩn bị dự án CNTT nhưng không có người viết hồ sơ kỹ thuật.',
       'Có ý tưởng đầu tư nhưng chưa rõ quy mô, phạm vi và mức kinh phí.',
@@ -187,6 +195,34 @@ export const serviceGroups: ServiceGroup[] = [
       'Hồ sơ đã nộp nhận ý kiến thẩm định, cần chỉnh sửa và giải trình.',
       'Cần khái toán, dự toán có căn cứ, không chỉ là bảng báo giá của nhà cung cấp.',
     ],
+    // Nhóm đơn vị KIT phục vụ. Không ghi KIT đã làm cho đơn vị nào, không dùng logo cơ quan.
+    audiences: {
+      title: 'KIT lập dự án cho ai',
+      heading: 'h-audiences',
+      groups: [
+        {
+          name: 'Sở, ngành của tỉnh',
+          body: 'Phần mềm chuyên ngành, cơ sở dữ liệu, kết nối với các hệ thống dùng chung của tỉnh. Hồ sơ được đối chiếu với kế hoạch chuyển đổi số của tỉnh và của ngành để tránh đầu tư trùng.',
+        },
+        {
+          name: 'Cơ quan, đơn vị quản lý nhà nước, UBND xã, phường',
+          body: 'Số hóa hồ sơ, phần mềm quản lý, cổng thông tin. KIT giúp xác định đúng phạm vi và bước hồ sơ cần lập theo quy mô dự án.',
+        },
+        {
+          name: 'Bệnh viện, cơ sở y tế',
+          body: 'Phần mềm quản lý bệnh viện, bệnh án điện tử, hệ thống xét nghiệm, lưu trữ hình ảnh y khoa và kết nối giữa các phần mềm. KIT sắp lịch khảo sát từng khoa, phòng để không ảnh hưởng việc khám chữa bệnh.',
+        },
+        {
+          name: 'Trường học, đơn vị sự nghiệp công lập khác',
+          body: 'Phần mềm quản lý, cơ sở dữ liệu, số hóa tài liệu và cổng thông tin, lập theo nhu cầu và nguồn vốn của từng đơn vị.',
+        },
+      ],
+      note: {
+        text: 'Đơn vị cần hồ sơ năng lực của KIT để xem xét?',
+        linkLabel: 'Gửi yêu cầu hồ sơ',
+        href: requestHref('ho-so-nang-luc'),
+      },
+    },
     items: [
       {
         id: 'khao-sat-nhu-cau',
@@ -243,6 +279,14 @@ export const serviceGroups: ServiceGroup[] = [
         q: 'Doanh nghiệp tự bỏ vốn có cần làm đủ các bước hồ sơ này không?',
         a: 'Thường không. Doanh nghiệp tự bỏ vốn có thể chỉ dùng phần khảo sát, thiết kế và dự toán để tự quyết định đầu tư. Các bước trình duyệt áp dụng cho dự án dùng vốn nhà nước theo quy định hiện hành.',
       },
+      {
+        q: 'Lập dự án cho bệnh viện có cần cung cấp dữ liệu bệnh nhân không?',
+        a: 'Không. KIT khảo sát quy trình, phần mềm và khối lượng dữ liệu, không cần hồ sơ của từng người bệnh. Khi cần ví dụ, KIT dùng dữ liệu mẫu.',
+      },
+      {
+        q: 'Đơn vị cần chuẩn bị gì để bắt đầu?',
+        a: 'Văn bản giao nhiệm vụ hoặc chủ trương (nếu có), danh sách phần mềm đang dùng, nguồn vốn dự kiến và một cán bộ đầu mối. Thiếu phần nào, KIT cùng đơn vị làm rõ khi khảo sát.',
+      },
     ],
   },
   {
@@ -258,7 +302,7 @@ export const serviceGroups: ServiceGroup[] = [
       'Tư vấn giám sát dự án CNTT tại Thái Nguyên: kế hoạch giám sát, đối chiếu với hợp đồng và thiết kế, theo dõi tiến độ, khối lượng, hỗ trợ nghiệm thu.',
     keyword: 'tư vấn giám sát dự án CNTT Thái Nguyên',
     h1: 'Tư vấn giám sát dự án CNTT tại Thái Nguyên',
-    lead: 'Chủ đầu tư thường không có người chuyên môn để theo dõi nhà thầu CNTT hằng ngày. Đến lúc nghiệm thu mới thấy phần mềm thiếu chức năng, dữ liệu chưa chuyển đủ hoặc hồ sơ không khớp hợp đồng.',
+    lead: 'Chủ đầu tư thường không có người chuyên môn để theo dõi nhà thầu CNTT hằng ngày. Đến lúc nghiệm thu mới thấy phần mềm thiếu chức năng, dữ liệu chưa chuyển đủ hoặc hồ sơ không khớp hợp đồng. Dành cho chủ đầu tư là sở, ngành, cơ quan, đơn vị quản lý nhà nước, bệnh viện, đơn vị sự nghiệp công lập và doanh nghiệp trong tỉnh.',
     situations: [
       'Dự án CNTT đã chọn được nhà thầu, chủ đầu tư cần đơn vị giám sát độc lập.',
       'Không có cán bộ đủ chuyên môn để kiểm tra việc nhà thầu làm có đúng thiết kế không.',
@@ -338,7 +382,7 @@ export const serviceGroups: ServiceGroup[] = [
       'Kiểm thử phần mềm tại Thái Nguyên: kế hoạch, kịch bản, kiểm thử chức năng, tích hợp, dữ liệu, hiệu năng, kiểm thử chấp nhận cùng người dùng.',
     keyword: 'kiểm thử phần mềm Thái Nguyên',
     h1: 'Kiểm thử phần mềm tại Thái Nguyên',
-    lead: 'Phần mềm được báo là xong nhưng người dùng vừa dùng đã gặp lỗi, số liệu báo cáo không khớp. Kiểm thử theo kịch bản trước khi nghiệm thu cho chủ đầu tư biết phần mềm đạt đến đâu, lỗi nào phải sửa trước khi dùng thật.',
+    lead: 'Phần mềm được báo là xong nhưng người dùng vừa dùng đã gặp lỗi, số liệu báo cáo không khớp. Kiểm thử theo kịch bản trước khi nghiệm thu cho chủ đầu tư biết phần mềm đạt đến đâu, lỗi nào phải sửa trước khi dùng thật. Dành cho chủ đầu tư là sở, ngành, cơ quan, đơn vị quản lý nhà nước, bệnh viện, đơn vị sự nghiệp công lập và doanh nghiệp trong tỉnh.',
     situations: [
       'Sắp nghiệm thu phần mềm, cần kiểm tra độc lập trước khi ký.',
       'Phần mềm kết nối với nhiều hệ thống khác, dữ liệu qua lại hay sai.',
@@ -1386,12 +1430,13 @@ export const processSteps = [
   },
 ];
 
-/** Các loại yêu cầu trên /vi/yeu-cau/ (Master Requirement, mục IX). */
+/** Các loại yêu cầu trên /vi/yeu-cau/ (Master Requirement, mục IX). Thêm loại mới thì thêm cả FORM_TYPES trong workers/leads.mjs. */
 export const requestTypes = [
   { key: 'tu-van', label: 'Yêu cầu tư vấn', title: 'Yêu cầu tư vấn', intro: 'Mô tả ngắn nhu cầu, KIT sẽ liên hệ lại để trao đổi.', orgRequired: false },
   { key: 'bao-gia', label: 'Nhận báo giá', title: 'Yêu cầu báo giá dịch vụ', intro: 'Cho KIT biết hạng mục, số lượng hoặc phạm vi cần báo giá.', orgRequired: true },
   { key: 'khao-sat', label: 'Đăng ký khảo sát', title: 'Đăng ký khảo sát CNTT', intro: 'KIT hẹn lịch khảo sát hiện trạng tại đơn vị.', orgRequired: true },
   { key: 'du-an', label: 'Gửi yêu cầu dự án', title: 'Gửi yêu cầu dự án', intro: 'Mô tả mục tiêu, phạm vi và thời gian mong muốn của dự án.', orgRequired: true },
+  { key: 'ho-so-nang-luc', label: 'Yêu cầu hồ sơ năng lực', title: 'Yêu cầu hồ sơ năng lực', intro: 'Cho KIT biết tên đơn vị, dự án hoặc gói việc đang xem xét và giấy tờ cần có. KIT gửi hồ sơ pháp lý và năng lực qua email hoặc liên hệ lại.', orgRequired: true, placeholder: 'Ví dụ: đơn vị đang chuẩn bị dự án phần mềm quản lý, cần hồ sơ pháp lý và hồ sơ năng lực của KIT để xem xét.' },
   { key: 'hop-tac', label: 'Đăng ký hợp tác', title: 'Đăng ký hợp tác đối tác', intro: 'Dành cho đơn vị triển khai, chuyên gia và đối tác thương mại muốn hợp tác với KIT.', orgRequired: true },
 ] as const;
 

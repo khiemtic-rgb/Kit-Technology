@@ -6,6 +6,7 @@ import Icon from '../../components/Icon.astro';
 import SiteImage from '../../components/kit/SiteImage.astro';
 import RequestForm from '../../components/kit/RequestForm.astro';
 import { t } from '../../i18n';
+import { company } from '../../lib/company';
 import { HOME_NEWS_VI } from '../../lib/home-news';
 import { getInsightSlug, getPublishedInsightsForLocale, insightPostPath } from '../../lib/insights';
 import { formatPublishDate } from '../../lib/publish';
@@ -217,8 +218,8 @@ const models = [
           triển khai và hỗ trợ sau bàn giao.
         </p>
         <dl class="ha-facts">
-          <div><dt>Pháp nhân</dt><dd>{m.company.legalName}</dd></div>
-          <div><dt>Mã số thuế</dt><dd>{m.company.taxId}</dd></div>
+          <div><dt>Pháp nhân</dt><dd>{company.legalName}</dd></div>
+          <div><dt>Mã số thuế</dt><dd>{company.taxCode}</dd></div>
           <div><dt>Địa chỉ</dt><dd>{m.company.address}</dd></div>
           <div><dt>Điện thoại</dt><dd><a href={`tel:${m.contact.phoneTel}`}>{m.contact.phoneDisplay}</a></dd></div>
           <div><dt>Email</dt><dd><a href={`mailto:${m.contact.emailAddress}`}>{m.contact.emailAddress}</a></dd></div>

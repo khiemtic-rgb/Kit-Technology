@@ -7,12 +7,27 @@ import CtaBand from '../../../components/kit/CtaBand.astro';
 import Breadcrumbs from '../../../components/kit/Breadcrumbs.astro';
 import { t } from '../../../i18n';
 import { company } from '../../../lib/company';
-import { serviceClusters, clusterHref, PROCESS_PATH } from '../../../lib/services';
+import { serviceClusters, clusterHref, PROCESS_PATH, requestHref } from '../../../lib/services';
 import { shownProducts } from '../../../lib/products';
 import '../../../styles/kit.css';
 
 const PATH = '/vi/gioi-thieu/';
 const m = t('vi');
+
+// Hồ sơ pháp lý và năng lực: phần nào rỗng thì ẩn cả tiêu đề, không ghi "Đang cập nhật".
+const legalRows = [
+  { label: 'Tên công ty', value: company.legalName },
+  { label: 'Mã số thuế', value: company.taxCode },
+  { label: 'Ngày đăng ký', value: company.registeredDate },
+  { label: 'Địa chỉ', value: m.company.address },
+  { label: 'Mã nhà thầu', value: company.bidderCode, hint: 'Trên Hệ thống mạng đấu thầu quốc gia' },
+].filter((r) => r.value);
+// Tối đa 6 ngành liên quan.
+const businessLines = company.businessLines.slice(0, 6);
+const contracts = company.contracts;
+const certificates = company.certificates;
+// Chưa có dự án hay chứng chỉ thì mục chỉ là "Thông tin pháp lý", không lặp tiêu đề con.
+const hasRecord = contracts.length > 0 || certificates.length > 0;
 
 const principles = [
   { title: 'Một đầu mối', body: 'Một người liên hệ cho mọi hạng mục, kể cả khi có đối tác cùng tham gia.' },
@@ -39,28 +54,92 @@ const principles = [
       <nav class="gt-crumbs" aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Giới thiệu</span></nav>
       <h1>KIT Technology</h1>
       <p class="gt-lead">
-        Công ty công nghệ thông tin tại Thái Nguyên. KIT nhận các việc CNTT của cơ quan và doanh nghiệp: tư vấn, tổ chức
-        triển khai, hỗ trợ sau bàn giao. KIT cũng tự viết và vận hành một số phần mềm.
+        {company.foundedYear ? `KIT Technology thành lập năm ${company.foundedYear} tại Thái Nguyên.` : 'Công ty công nghệ thông tin tại Thái Nguyên.'}
+        KIT nhận các việc CNTT của cơ quan và doanh nghiệp: tư vấn, tổ chức triển khai, hỗ trợ sau bàn giao. KIT cũng tự viết
+        và vận hành một số phần mềm.
       </p>
     </div>
   </section>
 
-  <section class="gt-facts" aria-labelledby="gt-facts-title">
-    <div class="container gt-facts-grid">
-      <div>
-        <h2 id="gt-facts-title">Thông tin pháp lý</h2>
-        <dl>
-          <div><dt>Pháp nhân</dt><dd>{m.company.legalName}</dd></div>
-          <div><dt>Mã số thuế</dt><dd>{m.company.taxId}</dd></div>
-          {company.foundedYear && <div><dt>Thành lập</dt><dd>{company.foundedYear}</dd></div>}
-          <div><dt>Địa chỉ</dt><dd>{m.company.address}</dd></div>
-          <div><dt>Điện thoại</dt><dd><a href={`tel:${m.contact.phoneTel}`}>{m.contact.phoneDisplay}</a></dd></div>
-          <div><dt>Email</dt><dd><a href={`mailto:${m.contact.emailAddress}`}>{m.contact.emailAddress}</a></dd></div>
-        </dl>
+  <section id="ho-so-nang-luc" class="gt-facts" aria-labelledby="gt-facts-title">
+    <div class="container">
+      <h2 id="gt-facts-title">{hasRecord ? 'Hồ sơ pháp lý và năng lực' : 'Thông tin pháp lý'}</h2>
+      <div class="gt-facts-grid">
+        <div>
+          {hasRecord && <h3>Thông tin pháp lý</h3>}
+          <dl>
+            {legalRows.map((r) => (
+              <div>
+                <dt>{r.label}</dt>
+                <dd>
+                  {r.value}
+                  {r.hint && <small>{r.hint}</small>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="gt-map">
+          <iframe title="Bản đồ văn phòng KIT Technology" src={m.contact.mapEmbedUrl} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
       </div>
-      <div class="gt-map">
-        <iframe title="Bản đồ văn phòng KIT Technology" src={m.contact.mapEmbedUrl} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
+
+      {
+        businessLines.length > 0 && (
+          <div class="gt-prof">
+            <h3>Ngành nghề đăng ký</h3>
+            <ul class="gt-lines">
+              {businessLines.map((l) => (
+                <li>
+                  <span>{l.code}</span>
+                  {l.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      {
+        contracts.length > 0 && (
+          <div class="gt-prof">
+            <h3>Dự án, gói thầu đã thực hiện</h3>
+            <ul class="gt-contracts">
+              {contracts.map((c) => (
+                <li>
+                  <p class="gt-c-meta">
+                    {c.client} · {c.year}
+                  </p>
+                  <p class="gt-c-name">{c.name}</p>
+                  <p class="gt-c-scope">Phần việc KIT thực hiện: {c.scope}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      {
+        certificates.length > 0 && (
+          <div class="gt-prof">
+            <h3>Chứng chỉ</h3>
+            <ul class="gt-certs">
+              {certificates.map((c) => (
+                <li>
+                  <strong>{c.name}</strong>
+                  <span>
+                    {c.issuer} · {c.year}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      <p class="gt-prof-cta">
+        <a class="btn btn-primary" href={requestHref('ho-so-nang-luc')}>Yêu cầu hồ sơ năng lực <Icon name="arrowRight" size={16} /></a>
+      </p>
     </div>
   </section>
 
@@ -175,6 +254,89 @@ const principles = [
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: clamp(2rem, 5vw, 4rem);
     align-items: stretch;
+  }
+
+  .gt-facts {
+    scroll-margin-top: 4.5rem;
+  }
+
+  .gt-facts h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+  }
+
+  .gt-facts dd small {
+    display: block;
+    font-weight: 400;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+
+  .gt-prof {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .gt-prof ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .gt-prof li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .gt-lines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  .gt-lines li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 0.75rem;
+  }
+
+  .gt-lines span {
+    font-weight: 700;
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gt-contracts p {
+    margin: 0;
+  }
+
+  .gt-c-meta {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+
+  .gt-c-name {
+    font-weight: 700;
+  }
+
+  .gt-c-scope {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  .gt-certs li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .gt-certs span {
+    color: var(--color-muted);
+  }
+
+  .gt-prof-cta {
+    margin: 2rem 0 0;
   }
 
   .gt-facts h2,
@@ -367,6 +529,10 @@ const principles = [
   }
 
   @media (max-width: 860px) {
+    .gt-lines {
+      grid-template-columns: 1fr;
+    }
+
     .gt-facts-grid,
     .gt-what-grid {
       grid-template-columns: 1fr;

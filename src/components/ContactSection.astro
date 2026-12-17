@@ -1,5 +1,6 @@
 ---
 import { t, type Locale } from '../i18n';
+import { company } from '../lib/company';
 import { CONSENT_VERSION, privacyPath } from '../lib/consent';
 
 interface Props {
@@ -59,12 +60,12 @@ const hasPhone = Boolean(c.phoneTel?.trim());
 
       <div class="contact-channel">
         <span class="contact-channel-label">{co.legalNameLabel}</span>
-        <p class="contact-channel-value">{co.legalName}</p>
+        <p class="contact-channel-value">{company.legalName}</p>
       </div>
 
       <div class="contact-channel">
         <span class="contact-channel-label">{co.taxIdLabel}</span>
-        <p class="contact-channel-value">{co.taxId}</p>
+        <p class="contact-channel-value">{company.taxCode}</p>
       </div>
 
       <p style="margin-top: 1rem">

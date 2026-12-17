@@ -203,22 +203,19 @@
     "consentRequired": "Vui lòng tích ô đồng ý để gửi."
   },
   "company": {
-    "legalName": "Công ty TNHH Truyền thông và Công nghệ KIT",
     "legalNameLabel": "Pháp nhân",
     "address": "KĐT Hồ Xương Rồng, phường Phan Đình Phùng, tỉnh Thái Nguyên",
     "addressShort": "KĐT Hồ Xương Rồng, P. Phan Đình Phùng, Thái Nguyên",
-    "taxId": "4601239671",
     "taxIdLabel": "MST"
   },
   "footer": {
-    "since": "Từ 2015",
     "tagline": "Dịch vụ công nghệ thông tin tại Thái Nguyên",
     "desc": "KIT Technology đồng hành cùng doanh nghiệp và gia đình trên hành trình chuyển đổi số.",
     "locations": [
       "Hà Nội",
       "Thái Nguyên"
     ],
-    "rights": "KIT Technology. All rights reserved.",
+    "rights": "KIT Technology. Bảo lưu mọi quyền.",
     "columns": {
       "products": "Products",
       "platform": "Nền tảng",
