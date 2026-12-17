@@ -230,7 +230,7 @@ export const serviceLocal: Record<string, ServiceLocal> = {
 
   // Bản cũ (bảo trì máy tính, máy in, ổ cứng): services-archive.ts, BAO_TRI_LOCAL_V1.
   'bao-tri-ho-tro-ky-thuat': {
-    title: 'Bảo trì phần mềm có người ở ngay trong tỉnh',
+    title: 'IT Support và bảo trì phần mềm có người ở ngay trong tỉnh',
     body: 'Nhiều đơn vị trong tỉnh đang dùng phần mềm do nơi khác làm, nhà cung cấp ở xa hoặc đã ngừng hỗ trợ. Có hợp đồng bảo trì thì đơn vị có một đầu mối ở Thái Nguyên: sửa lỗi, cập nhật phiên bản, hướng dẫn nhân viên tại chỗ khi cần. Thời gian phản hồi ghi trong hợp đồng của từng đơn vị.',
     survey: [
       'Liệt kê phần mềm đang dùng, phiên bản, ai đang giữ mã nguồn và tài khoản quản trị.',
