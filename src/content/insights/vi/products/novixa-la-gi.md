@@ -42,7 +42,7 @@ Website sản phẩm: [novixa.vn](https://novixa.vn/vi)
 
 ## Bắt đầu thế nào?
 
-1. **Đăng ký demo** qua [kittech.vn/vi/gioi-thieu/lien-he](https://kittech.vn/vi/gioi-thieu/lien-he)
+1. **Đăng ký demo** qua [kittech.vn/vi/lien-he](https://kittech.vn/vi/lien-he/)
 2. Khảo sát quy mô và quy trình hiện tại
 3. Triển khai pilot — đào tạo — mở rộng
 

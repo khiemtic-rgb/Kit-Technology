@@ -5,12 +5,12 @@ import type { IconName } from '../../lib/icons';
 
 const nodes: { label: string; icon: IconName }[] = [
   { label: 'Phần mềm', icon: 'code' },
-  { label: 'Hạ tầng', icon: 'server' },
+  { label: 'Tư vấn dự án', icon: 'document' },
   { label: 'Cloud', icon: 'cloud' },
   { label: 'AI', icon: 'ai' },
   { label: 'Dữ liệu', icon: 'database' },
   { label: 'Website', icon: 'globe' },
-  { label: 'Điện nhẹ', icon: 'monitoring' },
+  { label: 'Kiểm thử', icon: 'check' },
   { label: 'Bảo trì', icon: 'workflow' },
 ];
 
@@ -21,7 +21,7 @@ const placed = nodes.map((n, i) => {
 });
 ---
 
-<div class="hub" role="img" aria-label="KIT là đầu mối kết nối phần mềm, hạ tầng, cloud, AI, dữ liệu, website, điện nhẹ và bảo trì">
+<div class="hub" role="img" aria-label="KIT là đầu mối kết nối phần mềm, tư vấn dự án, cloud, AI, dữ liệu, website, kiểm thử và bảo trì">
   <svg class="hub-lines" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">
     <circle cx="50" cy="50" r={R} fill="none" stroke="#cfdcf2" stroke-width="0.3" stroke-dasharray="1 1.2" />
     {placed.map((p) => <line x1="50" y1="50" x2={p.x} y2={p.y} stroke="#cfdcf2" stroke-width="0.35" />)}

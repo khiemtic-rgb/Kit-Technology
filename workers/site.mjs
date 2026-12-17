@@ -15,6 +15,10 @@ import { LEAD_PATH, handleLeadPost, leadsMaintenance } from './leads.mjs';
 const TEMP_REDIRECTS = {
   // Temporary redirect while the page is being updated.
   '/vi/blog/products/case-study-novixa/': '/vi/san-pham/',
+  // Tạm ẩn phần cứng theo yêu cầu Ban Giám đốc 17/12/2026 (status 'hidden' trong src/lib/services.ts).
+  // Mở lại: đổi status về 'live' và xoá hai dòng này. Không đổi thành 301.
+  '/vi/dich-vu/ha-tang-thiet-bi/': '/vi/dich-vu/',
+  '/vi/dich-vu/dien-nhe-he-thong-thong-minh/': '/vi/dich-vu/',
 };
 
 /**

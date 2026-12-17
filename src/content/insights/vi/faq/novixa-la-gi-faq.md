@@ -27,5 +27,5 @@ targetWords: 400
 
 ## Tôi muốn tìm hiểu thêm?
 
-- Demo: [Liên hệ KIT Technology](/vi/gioi-thieu/lien-he)
+- Demo: [Liên hệ KIT Technology](/vi/lien-he/)
 - Chi tiết sản phẩm: [novixa.vn](https://novixa.vn/vi)

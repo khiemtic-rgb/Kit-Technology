@@ -40,11 +40,18 @@ const steps =
   service.steps ??
   [processSteps[1], processSteps[2], processSteps[4], processSteps[5]].map((s) => ({ title: s.title, body: s.kit }));
 const deliverables = service.deliverables ?? [];
+// Mục có cờ hidden không hiện trên trang và không vào dữ liệu cấu trúc.
+const items = service.items.filter((item) => !item.hidden);
 const h1 = service.h1 ?? service.name;
 const local = serviceLocal[service.slug];
 // Local questions first, then the general ones.
 const faqs = [...(local?.faq ?? []), ...service.faq];
 const thaiNguyen = AREA_SERVED_THAI_NGUYEN;
+// Viết thường tên dịch vụ trong câu, giữ nguyên chữ viết tắt (CNTT, AI).
+const ctaName = service.name
+  .split(' ')
+  .map((w) => (w.length > 1 && w === w.toUpperCase() ? w : w.toLowerCase()))
+  .join(' ');
 const tools = (service.tools ?? []).map((k) => products.find((p) => p.key === k)).filter((p) => p && p.status !== 'noi-bo' && p.status !== 'dang-phat-trien');
 
 const serviceLd = {
@@ -59,7 +66,7 @@ const serviceLd = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: service.name,
-    itemListElement: service.items.map((item) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: item.title } })),
+    itemListElement: items.map((item) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: item.title } })),
   },
 };
 
@@ -85,7 +92,7 @@ const faqLd = {
   <Header slot="header" locale="vi" />
 
   <section class="sv-hero">
-    <div class="container sv-hero-grid">
+    <div class:list={['container', 'sv-hero-grid', { 'sv-hero-noimg': !service.image }]}>
       <div class="sv-hero-copy">
         <nav aria-label="Đường dẫn">
           <ol class="k-crumbs">
@@ -121,10 +128,15 @@ const faqLd = {
       <p class="sv-sub">KIT trực tiếp thực hiện hoặc phối hợp đối tác chuyên môn; KIT là đầu mối chịu trách nhiệm với khách hàng.</p>
       <div class="sv-items-grid">
         {
-          service.items.map((item) => (
+          items.map((item) => (
             <article id={item.id}>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
+              {item.link && (
+                <p class="sv-item-link">
+                  <a href={item.link.href}>{item.link.label} →</a>
+                </p>
+              )}
             </article>
           ))
         }
@@ -181,7 +193,7 @@ const faqLd = {
               </div>
               <div>
                 <dt>Khảo sát tận nơi</dt>
-                <dd>{SERVICE_AREA.survey}</dd>
+                <dd>{local.surveyNote ?? SERVICE_AREA.survey}</dd>
               </div>
               <div>
                 <dt>Văn phòng</dt>
@@ -244,7 +256,7 @@ const faqLd = {
   <section class="sv-cta" aria-labelledby="sv-cta-title">
     <div class="container sv-cta-grid">
       <div>
-        <h2 id="sv-cta-title">Trao đổi với KIT về {service.name.toLowerCase()}</h2>
+        <h2 id="sv-cta-title">Trao đổi với KIT về {ctaName}</h2>
         <p>Mô tả ngắn tình trạng hiện tại và điều bạn muốn đạt được. KIT sẽ gọi lại để hỏi thêm.</p>
         {
           related.length > 0 && (
@@ -317,6 +329,16 @@ const faqLd = {
   .sv-call a {
     font-weight: 800;
     color: var(--color-navy);
+  }
+
+  /* Trang chưa có ảnh: một cột, chữ không kéo quá dài. */
+  .sv-hero-grid.sv-hero-noimg {
+    grid-template-columns: minmax(0, 46rem);
+  }
+
+  .sv-items-grid .sv-item-link {
+    margin-top: 0.5rem;
+    font-weight: 700;
   }
 
   .sv-hero-grid :global(.sv-hero-img) {
