@@ -38,6 +38,8 @@ const insights = defineCollection({
     ogImage: z.string().optional(),
     notionId: z.string().optional(),
     targetWords: z.number().optional(),
+    /** Service page linked under the post (slug in src/lib/services.ts); see src/lib/insight-services.ts. */
+    service: z.string().optional(),
   }),
 });
 

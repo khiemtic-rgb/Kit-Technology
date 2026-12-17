@@ -1,6 +1,6 @@
 ---
 title: "Sau ngày Go-live: Thử thách thật sự của sản phẩm công nghệ"
-description: "Title: Sau ngày Go-live: Thử thách thật sự của sản phẩm công nghệ | KIT Tech Meta Description: Bàn giao phần mềm chưa phải là đích đến. Giải pháp công"
+description: "Bàn giao phần mềm chưa phải là đích đến. Những vướng mắc thường gặp sau ngày go-live và cách đồng hành để hệ thống được dùng thật mỗi ngày."
 locale: vi
 category: business
 section: insights

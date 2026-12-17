@@ -2,7 +2,7 @@ import type { Locale } from '../i18n';
 import {
   getInsightSlug,
   getPublishedByCategory,
-  getPublishedInsightsForLocale,
+  getListedInsightsForLocale,
   insightPostPath,
 } from './insights';
 import { formatPublishDate } from './publish';
@@ -174,7 +174,7 @@ async function latestFamixa(locale: Locale): Promise<HomeNewsCard | null> {
 
 async function latestKitTechnology(locale: Locale): Promise<HomeNewsCard | null> {
   const techPosts = await getPublishedByCategory(locale, 'technology');
-  const post = techPosts[0] ?? (await getPublishedInsightsForLocale(locale))[0];
+  const post = techPosts[0] ?? (await getListedInsightsForLocale(locale))[0];
   if (!post) return null;
 
   return {

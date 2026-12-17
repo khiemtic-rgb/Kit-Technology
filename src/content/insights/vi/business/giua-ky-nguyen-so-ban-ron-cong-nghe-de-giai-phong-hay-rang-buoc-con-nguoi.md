@@ -10,9 +10,6 @@ translationId: "giua-ky-nguyen-so-ban-ron-cong-nghe-de-giai-phong-hay-rang-buoc-
 tags: []
 heroImage: "/images/insights/giua-ky-nguyen-so-ban-ron-cong-nghe-de-giai-phong-hay-rang-buoc-con-nguoi.png"
 ---
-
-# Giữa kỷ nguyên số bận rộn: Công nghệ để giải phóng hay ràng buộc con người?
-
 Chúng ta đang sống trong một thời đại mà chưa bao giờ việc tiếp cận công nghệ lại dễ dàng đến thế. Một doanh nghiệp nhỏ có thể dùng hàng chục phần mềm SaaS khác nhau từ quản lý công việc, CRM, kế toán đến chăm sóc khách hàng. Một cá nhân có thể cài hàng chục ứng dụng trên điện thoại để quản lý thời gian, thói quen và tài chính.
 
 Nhưng có một nghịch lý đang diễn ra mỗi ngày: **Càng dùng nhiều công cụ, con người dường như càng bận rộn và kiệt sức hơn.**

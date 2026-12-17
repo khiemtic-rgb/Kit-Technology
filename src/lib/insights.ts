@@ -42,12 +42,25 @@ export async function getPublishedInsightsForLocale(
     .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
 }
 
+/** listed: false = published at its own address but kept out of every list (legal pages). */
+export function isListed(entry: InsightEntry): boolean {
+  return entry.data.listed !== false;
+}
+
+/** Published posts for lists: newest first, without unlisted pages. */
+export async function getListedInsightsForLocale(
+  locale: Locale,
+  cutoff = getPublishCutoff(),
+): Promise<InsightEntry[]> {
+  return (await getPublishedInsightsForLocale(locale, cutoff)).filter(isListed);
+}
+
 export async function getPublishedByCategory(
   locale: Locale,
   category: InsightCategory,
   cutoff = getPublishCutoff(),
 ): Promise<InsightEntry[]> {
-  return (await getPublishedInsightsForLocale(locale, cutoff)).filter(
+  return (await getListedInsightsForLocale(locale, cutoff)).filter(
     ({ data }) => data.category === category,
   );
 }
@@ -57,7 +70,7 @@ export async function getPublishedBySection(
   section: InsightEntry['data']['section'],
   cutoff = getPublishCutoff(),
 ): Promise<InsightEntry[]> {
-  return (await getPublishedInsightsForLocale(locale, cutoff)).filter(
+  return (await getListedInsightsForLocale(locale, cutoff)).filter(
     ({ data }) => data.section === section,
   );
 }
@@ -90,6 +103,7 @@ export function getRelatedInsights(
     .filter(
       ({ id, data }) =>
         id !== entry.id &&
+        data.listed !== false &&
         data.locale === entry.data.locale &&
         data.category === entry.data.category,
     )
