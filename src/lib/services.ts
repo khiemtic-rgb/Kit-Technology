@@ -1165,16 +1165,16 @@ export const serviceGroups: ServiceGroup[] = [
     // Ảnh cũ 'dv-11' (thùng máy tính mở nắp) là ảnh phần cứng; tạm dùng ảnh màn hình số liệu. Bản cũ: services-archive.ts (BAO_TRI_V1).
     image: 'cum-phan-mem',
     slug: 'bao-tri-ho-tro-ky-thuat',
-    label: 'Bảo trì phần mềm',
-    name: 'Bảo trì phần mềm và hỗ trợ kỹ thuật',
-    short: 'Bảo trì phần mềm, IT helpdesk, hỗ trợ người dùng và nhân sự CNTT thuê ngoài',
+    label: 'IT Support, bảo trì phần mềm',
+    name: 'IT Support, bảo trì phần mềm',
+    short: 'IT helpdesk, hỗ trợ người dùng, bảo trì phần mềm và nhân sự CNTT thuê ngoài',
     icon: 'workflow',
     status: 'live',
-    seoTitle: 'Bảo trì phần mềm Thái Nguyên theo hợp đồng, hỗ trợ người dùng',
+    seoTitle: 'IT Support Thái Nguyên: hỗ trợ người dùng, bảo trì phần mềm',
     seoDescription:
-      'Bảo trì phần mềm tại Thái Nguyên theo hợp đồng: sửa lỗi, cập nhật phiên bản, điều chỉnh nhỏ, IT helpdesk, hỗ trợ người dùng và một đầu mối tiếp nhận yêu cầu.',
-    keyword: 'bảo trì phần mềm Thái Nguyên',
-    h1: 'Bảo trì phần mềm và hỗ trợ kỹ thuật tại Thái Nguyên',
+      'Dịch vụ IT Support tại Thái Nguyên: helpdesk, hỗ trợ người dùng, bảo trì phần mềm theo hợp đồng, thuê ngoài nhân sự CNTT cho cơ quan, doanh nghiệp.',
+    keyword: 'IT Support Thái Nguyên',
+    h1: 'IT Support và bảo trì phần mềm tại Thái Nguyên',
     lead: 'Phần mềm dùng hằng ngày nhưng nhà cung cấp cũ không còn hỗ trợ, lỗi nhỏ để lâu thành lỗi lớn, nhân viên mới không ai hướng dẫn. Bảo trì theo hợp đồng giúp phần mềm được sửa, được cập nhật và có người trả lời khi cần.',
     situations: [
       'Phần mềm đang dùng hay báo lỗi, nhà cung cấp cũ không còn hỗ trợ.',
@@ -1190,14 +1190,14 @@ export const serviceGroups: ServiceGroup[] = [
         body: 'Một đầu mối tiếp nhận yêu cầu và sự cố phần mềm qua điện thoại, tin nhắn; xử lý từ xa khi được, đến tận nơi khi cần.',
       },
       {
-        id: 'bao-tri-phan-mem',
-        title: 'Bảo trì phần mềm',
-        body: 'Sửa lỗi, cập nhật phiên bản, điều chỉnh nhỏ cho phần mềm đang dùng, kể cả phần mềm do đơn vị khác làm nếu có mã nguồn.',
-      },
-      {
         id: 'ho-tro-nguoi-dung',
         title: 'Hỗ trợ người dùng',
         body: 'Tạo tài khoản, phân quyền cho nhân viên mới, hướng dẫn dùng phần mềm, giải đáp các vướng mắc hằng ngày.',
+      },
+      {
+        id: 'bao-tri-phan-mem',
+        title: 'Bảo trì phần mềm',
+        body: 'Sửa lỗi, cập nhật phiên bản, điều chỉnh nhỏ cho phần mềm đang dùng, kể cả phần mềm do đơn vị khác làm nếu có mã nguồn.',
       },
       {
         id: 'thue-ngoai-nhan-su',
@@ -1238,6 +1238,10 @@ export const serviceGroups: ServiceGroup[] = [
     ],
     related: ['phan-mem-ung-dung', 'cloud-may-chu', 'dao-tao-chuyen-giao'],
     faq: [
+      {
+        q: 'IT Support của KIT có gồm sửa máy tính không?',
+        a: 'Hiện KIT nhận hỗ trợ phần mềm, tài khoản và người dùng, không nhận sửa chữa phần cứng. Nếu sự cố do thiết bị, KIT giúp xác định nguyên nhân để đơn vị làm việc với bên phù hợp.',
+      },
       {
         q: 'Hợp đồng bảo trì phần mềm gồm những gì?',
         a: 'Danh sách phần mềm được bảo trì, việc nào nằm trong phạm vi (sửa lỗi, cập nhật, điều chỉnh nhỏ), cách báo yêu cầu và thời gian phản hồi. Các mục này thống nhất khi ký hợp đồng.',
@@ -1360,7 +1364,7 @@ const clusterDefs = [
   { key: 'website', title: 'Website và truyền thông', image: 'cum-website', lead: 'Website, bán hàng trực tuyến, nội dung, video và quảng bá trên kênh số.', slugs: ['website-thuong-mai-dien-tu', 'truyen-thong-noi-dung-so'] },
   // Cụm 'ha-tang' giữ key (neo /vi/dich-vu/#ha-tang). 'ha-tang-thiet-bi', 'dien-nhe-he-thong-thong-minh' tạm ẩn 17/12/2026, vẫn để trong danh sách để tự hiện lại khi mở.
   // Ảnh cũ 'cum-ha-tang' (cắm dây mạng) là ảnh phần cứng; tạm dùng 'dv-04' (phòng máy chủ của nhà cung cấp) cho tới khi có ảnh mới.
-  { key: 'ha-tang', title: 'Vận hành hệ thống', image: 'dv-04', lead: 'Máy chủ thuê ngoài, email, sao lưu và bảo trì phần mềm để hệ thống chạy ổn định mỗi ngày.', slugs: ['ha-tang-thiet-bi', 'cloud-may-chu', 'dien-nhe-he-thong-thong-minh', 'bao-tri-ho-tro-ky-thuat'] },
+  { key: 'ha-tang', title: 'Vận hành hệ thống', image: 'dv-04', lead: 'Máy chủ thuê ngoài, email, sao lưu, IT Support và bảo trì phần mềm để hệ thống chạy ổn định mỗi ngày.', slugs: ['ha-tang-thiet-bi', 'cloud-may-chu', 'dien-nhe-he-thong-thong-minh', 'bao-tri-ho-tro-ky-thuat'] },
   { key: 'tu-van', title: 'Tư vấn dự án và đào tạo', image: 'cum-dao-tao', lead: 'Lộ trình chuyển đổi số, lập dự án CNTT, giám sát, kiểm thử phần mềm và đào tạo người dùng.', slugs: ['tu-van-chuyen-doi-so', 'tu-van-lap-du-an-cntt', 'tu-van-giam-sat-du-an-cntt', 'tu-van-kiem-thu-phan-mem', 'dao-tao-chuyen-giao'] },
 ];
 
