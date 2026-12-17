@@ -83,7 +83,7 @@ Novixa cho phép chủ nhà thuốc cài đặt các mốc cảnh báo linh ho�
 *   Tăng cường tư vấn bán các dòng thuốc thay thế có hạn dùng ngắn trước.
 
 ### 4. Truy xuất nguồn gốc tức thì và Liên thông Dược quốc gia
-Novixa được kết nối trực tiếp với Cơ sở dữ liệu Dược quốc gia. Khi có lệnh thu hồi thuốc khẩn cấp từ cơ quan quản lý, chỉ với một thao tác tìm kiếm số lô trên Novixa, chủ nhà thuốc có thể biết ngay lập tức:
+Novixa lưu số lô cho từng lần nhập và bán. Khi có lệnh thu hồi thuốc từ cơ quan quản lý, chủ nhà thuốc tìm theo số lô trên Novixa để biết:
 
 *   Trong kho còn bao nhiêu sản phẩm thuộc lô bị thu hồi.
 *   Sản phẩm thuộc lô đó đang nằm ở vị trí nào trên kệ.

@@ -20,7 +20,7 @@ Trong kinh doanh bán lẻ dược phẩm, thiết lập một chiến lược g
 Nhà thuốc thường phải đối mặt với hai áp lực song song:
 
 * **Cạnh tranh gay gắt từ chuỗi và đối thủ truyền thống:** Các chuỗi nhà thuốc lớn có lợi thế về quy mô nhập hàng giá rẻ, thường xuyên tung chiến dịch truyền thông cắt máu giá hớt vọt. Nếu nhà thuốc độc lập chạy theo cuộc đua hạ giá, biên lợi nhuận sẽ bị bào mòn nhanh chóng.
-* **Quy định pháp lý khắt khe:** Theo quy định của Bộ Y tế, giá bán lẻ thuốc phải tuân thủ việc niêm yết công khai và không được vượt quá mức giá kê khai/kê khai lại còn hiệu lực. Ngoài ra, việc khuyến mại thuốc kê đơn (Rx) bị nghiêm cấm hoàn toàn.
+* **Quy định pháp lý khắt khe:** Theo quy định hiện hành, giá bán lẻ thuốc phải tuân thủ việc niêm yết công khai và không được vượt quá mức giá kê khai/kê khai lại còn hiệu lực. Ngoài ra, việc khuyến mại thuốc kê đơn (Rx) bị nghiêm cấm hoàn toàn.
 
 Nếu không phân loại danh mục sản phẩm đúng cách trước khi định giá, dược sĩ dễ gặp khó khăn trong việc cân bằng giữa doanh thu và lợi nhuận thực tế.
 
@@ -31,13 +31,13 @@ Nếu không phân loại danh mục sản phẩm đúng cách trước khi đ�
 ### Định giá chi phí cộng thêm (Cost-Plus Pricing) cho nhóm hàng nhạy cảm giá
 Nhóm thuốc thông thường, thuốc kê đơn (Rx) và các dòng thuốc điều trị mạn tính là nhóm hàng khách hàng rất nhạy cảm về giá. Người bệnh thường ghi nhớ chính xác giá của từng viên thuốc hoặc hộp thuốc sử dụng hàng ngày.
 
-* **Cách thực hiện:** Lấy giá nhập kho (COGS) cộng với một tỷ lệ phần trăm lợi nhuận gộp cố định (thường từ 5% - 12%).
+* **Cách thực hiện:** Lấy giá nhập kho (COGS) cộng với một tỷ lệ phần trăm lợi nhuận gộp cố định (nhóm này khách dễ so giá nên biên thường để thấp).
 * **Mục tiêu:** Duy trì mức giá cạnh tranh, tạo sự tin tưởng tuyệt đối về tính minh bạch, giữ chân khách hàng quay lại định kỳ.
 
 ### Định giá theo giá trị và nhóm hàng (Value-Based & Category Pricing)
 Nhóm thực phẩm chức năng (TPCN), dược mỹ phẩm, hàng chăm sóc cá nhân và thiết bị y tế gia đình có mức độ nhạy cảm giá thấp hơn nhiều so với thuốc điều trị.
 
-* **Cách thực hiện:** Định giá dựa trên giá trị giải pháp mang lại cho người dùng và mức giá thị trường chấp nhận được. Biên lợi nhuận gộp cho nhóm này có thể đặt từ 25% đến 45% hoặc cao hơn tùy thuộc vào tính độc quyền của thương hiệu.
+* **Cách thực hiện:** Định giá dựa trên giá trị giải pháp mang lại cho người dùng và mức giá thị trường chấp nhận được. Biên lợi nhuận gộp cho nhóm này thường cao hơn nhóm thuốc điều trị, tùy vào thương hiệu và mức cạnh tranh.
 * **Mục tiêu:** Bù đắp cho biên lợi nhuận thấp của nhóm thuốc kê đơn, tạo ra dòng tiền lợi nhuận chính cho nhà thuốc.
 
 ### Định giá theo giỏ hàng (Basket Pricing)

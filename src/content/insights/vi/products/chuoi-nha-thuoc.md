@@ -1,5 +1,5 @@
 ---
-title: 'Quản lý chuỗi nhà thuốc'
+title: 'Novixa cho chuỗi nhà thuốc'
 description: 'Giải pháp tối ưu quản lý chuỗi nhà thuốc hiệu quả: Kiểm soát tồn kho, liên thông dữ liệu Dược quốc gia và ứng dụng AI với Novixa từ KIT Technology.'
 locale: vi
 category: products
@@ -64,9 +64,8 @@ Hiểu rõ những khó khăn đặc thù của thị trường bán lẻ dượ
 ### Các tính năng nổi bật của Novixa dành cho mô hình chuỗi:
 
 * **Bảng điều khiển trung tâm (Centralized Dashboard):** Cung cấp bức tranh toàn cảnh về doanh thu, lợi nhuận ròng, giá trị tồn kho và hiệu suất làm việc của từng chi nhánh theo thời gian thực.
-* **Liên thông Dược Quốc gia tự động:** Tích hợp sẵn cổng kết nối chính thức, tự động hóa quy trình báo cáo dữ liệu theo chuẩn Bộ Y tế.
+* **Kết nối dữ liệu dược:** Có chức năng kết nối Hệ thống Cơ sở dữ liệu về dược để gửi dữ liệu nhập, bán thuốc, nhà thuốc bật khi cần.
 * **Tối ưu luân chuyển tồn kho thông minh:** Hệ thống chủ động phân tích tốc độ bán (Sales Velocity) tại từng điểm bán để đưa ra khuyến nghị chuyển hàng từ kho dư thừa sang kho thiếu hụt trước khi tiến hành đặt hàng mới từ nhà cung cấp.
-* **Hệ sinh thái kết nối đa kênh:** Dễ dàng tích hợp với các hóa đơn điện tử, phần mềm kế toán và các cổng thanh toán phổ biến hiện nay.
 * **Giao diện tối ưu cho người dùng:** Thiết kế thân thiện, dễ sử dụng giúp dược sĩ làm quen và vận hành thành thạo chỉ sau một thời gian ngắn đào tạo.
 
 ---

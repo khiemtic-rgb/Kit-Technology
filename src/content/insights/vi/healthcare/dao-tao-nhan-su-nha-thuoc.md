@@ -43,9 +43,9 @@ Một bộ SOP đầy đủ cho nhà thuốc cần được văn bản hóa ho�
 
 ### Bước 3: Áp dụng phương pháp đào tạo kết hợp (Blended Learning)
 Kết hợp giữa lý thuyết số hóa và thực hành lâm sàng (Shadowing):
-*   **Lý thuyết (30%):** Học viên tự học các bài giảng ngắn (micro-learning) về hoạt chất, biệt dược, cơ chế tác dụng qua hệ thống học tập nội bộ.
-*   **Thực hành quan sát (40%):** Nhân sự mới đi cùng (shadow) dược sĩ lâu năm trong 1-2 tuần đầu để quan sát cách giao tiếp thực tế.
-*   **Thực hành có giám sát (30%):** Nhân sự trực tiếp đứng bán dưới sự kèm cặp và sửa lỗi ngay lập tức từ quản lý.
+*   **Lý thuyết:** Học viên tự học các bài giảng ngắn (micro-learning) về hoạt chất, biệt dược, cơ chế tác dụng qua hệ thống học tập nội bộ.
+*   **Thực hành quan sát:** Nhân sự mới đi cùng (shadow) dược sĩ lâu năm trong 1-2 tuần đầu để quan sát cách giao tiếp thực tế.
+*   **Thực hành có giám sát:** Nhân sự trực tiếp đứng bán dưới sự kèm cặp và sửa lỗi ngay lập tức từ quản lý.
 
 ### Bước 4: Kiểm tra đánh giá và cấp chứng chỉ nội bộ
 Tránh tình trạng "học xong để đấy". Mọi chương trình đào tạo cần đi kèm bài đánh giá năng lực định kỳ (hàng tháng hoặc hàng quý) bao gồm bài thi lý thuyết trắc nghiệm và bài đóng vai tình huống (role-play) thực tế.

@@ -34,8 +34,8 @@ Bài viết này sẽ phân tích và so sánh chi tiết giữa phần mềm qu
 *   **Giải pháp AI Novixa:** Tích hợp trợ lý AI thông minh hỗ trợ gợi ý thuốc theo hoạt chất, cảnh báo tương tác thuốc tiêu cực, kiểm tra liều dùng an toàn và đề xuất các sản phẩm chăm sóc sức khỏe đi kèm. Điều này giúp dược sĩ trẻ nhanh chóng nâng cao năng lực tư vấn, giảm thiểu sai sót chuyên môn.
 
 ### 3. Liên thông Dược Quốc gia và Tuân thủ Pháp lý
-*   **Phần mềm truyền thống:** Chức năng liên thông thường được ghép nối sơ sài, tỷ lệ lỗi đồng bộ cao, yêu cầu dược sĩ phải thao tác thủ công nhiều bước để đẩy dữ liệu lên Cổng Dược Quốc gia.
-*   **Giải pháp AI Novixa:** Được thiết kế chuẩn hóa ngay từ đầu để tự động hóa hoàn toàn quy trình đồng bộ dữ liệu. Mọi giao dịch bán lẻ, nhập kho đều được liên thông theo thời gian thực một cách chính xác, giúp nhà thuốc yên tâm trước các đợt kiểm tra GPP.
+*   **Phần mềm truyền thống:** Có nơi chưa có kết nối, dược sĩ phải nhập lại dữ liệu trên cổng riêng.
+*   **Novixa:** Có chức năng kết nối Hệ thống Cơ sở dữ liệu về dược để gửi dữ liệu nhập, bán thuốc từ phần mềm, nhà thuốc bật khi cần.
 
 ### 4. Báo cáo và Dự báo Kinh doanh
 *   **Phần mềm truyền thống:** Cung cấp các báo cáo tĩnh (doanh thu theo ngày, tồn kho hiện tại). Người quản lý phải tự xuất file Excel và phân tích thủ công để biết mặt hàng nào sắp hết hạn hoặc hàng nào cận ngày hết hạn.

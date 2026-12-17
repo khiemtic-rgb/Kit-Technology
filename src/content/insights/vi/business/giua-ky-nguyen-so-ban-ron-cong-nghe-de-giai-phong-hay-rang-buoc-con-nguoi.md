@@ -1,6 +1,6 @@
 ---
 title: "Giữa kỷ nguyên số bận rộn: Công nghệ để giải phóng hay ràng buộc con người?"
-description: ""
+description: "Càng nhiều công cụ, con người càng bận. Góc nhìn về công nghệ đơn giản khi dùng, vững bên trong, để giải phóng thay vì ràng buộc con người."
 locale: vi
 category: business
 section: insights

@@ -70,7 +70,7 @@ AI trong phân hệ Báo cáo Novixa hỗ trợ chủ nhà thuốc qua các cơ 
 Để chuyển hóa các con số trên báo cáo thành hành động thực tế, chủ nhà thuốc có thể áp dụng quy trình 4 bước khai thác Báo cáo Novixa dưới đây:
 
 1.  **Đánh giá cấu trúc danh mục bằng Phân tích ABC:**
-    *   Sử dụng Báo cáo Novixa để chia sản phẩm thành 3 nhóm: Nhóm A (20% số lượng SKU mang lại 80% doanh thu), Nhóm B (nhóm mang lại doanh thu trung bình) và Nhóm C (nhóm bán chậm).
+    *   Sử dụng Báo cáo Novixa để chia sản phẩm thành 3 nhóm: Nhóm A (ít mã hàng nhưng mang lại phần lớn doanh thu), Nhóm B (nhóm mang lại doanh thu trung bình) và Nhóm C (nhóm bán chậm).
     *   Tập trung tối ưu dòng tiền vào Nhóm A, giảm lượng tồn kho an toàn của Nhóm C.
 2.  **Rà soát danh mục cận date định kỳ tuần/tháng:**
     *   Xuất Báo cáo Cận date trên Novixa vào đầu mỗi tuần.

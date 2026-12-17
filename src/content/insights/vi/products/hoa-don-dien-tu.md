@@ -1,6 +1,6 @@
 ---
 title: 'Hóa đơn điện tử'
-description: 'Hướng dẫn triển khai hóa đơn điện tử cho nhà thuốc và doanh nghiệp: Quy định pháp lý, quy trình tự động hóa và giải pháp tối ưu từ KIT Technology.'
+description: "Hướng dẫn triển khai hóa đơn điện tử cho nhà thuốc và doanh nghiệp: quy định, quy trình tự động hóa và những câu nên hỏi khi chọn phần mềm."
 locale: vi
 category: products
 section: products
@@ -40,12 +40,12 @@ Lập hóa đơn bằng thao tác nhập liệu thủ công, tách rời phần 
 
 Để giải quyết triệt để các hạn chế trên, giải pháp tối ưu nhất là kết nối trực tiếp phần mềm quản lý bán hàng với hệ thống hóa đơn điện tử thông qua giao diện lập trình ứng dụng (API).
 
-Nền tảng quản lý nhà thuốc **Novixa** của KIT Technology được thiết kế theo định hướng AI-first, chủ động giải quyết bài toán hóa đơn điện tử cho các cơ sở kinh doanh dược phẩm nhờ các cơ chế tự động hóa tiên tiến:
+Khi chọn phần mềm bán hàng có kết nối hóa đơn điện tử, nên hỏi rõ:
 
-*   **Xuất hóa đơn tự động ngay khi thanh toán**: Khi đơn bán hàng hoàn tất trên Novixa, hệ thống tự động gửi lệnh tạo HĐĐT đến nhà cung cấp dịch vụ HĐĐT (như VNPT, Viettel, BKAV, MInvoice...) mà không cần nhân viên thao tác thêm.
-*   **Đồng bộ mã hàng và thuế suất**: Thông tin thuốc, mã Dược quốc gia, đơn vị tính và mức thuế suất (5%, 8%, 10%...) được cấu hình sẵn và tự động ánh xạ chính xác lên hóa đơn.
-*   **Hỗ trợ hóa đơn khởi tạo từ máy tính tiền**: Cho phép phát hành hóa đơn liên tục, không ngắt quãng quy trình bán hàng, đáp ứng chuẩn kết nối dữ liệu tức thì với cơ quan thuế.
-*   **Tự động xử lý trường hợp khách không lấy hóa đơn**: Hệ thống gom các đơn hàng nhỏ lẻ cuối ngày để xuất hóa đơn gộp theo đúng quy định pháp luật.
+*   **Xuất hóa đơn khi thanh toán**: Đơn bán xong có tự gửi lệnh tạo hóa đơn tới nhà cung cấp dịch vụ hóa đơn điện tử không, hay nhân viên vẫn phải làm thêm bước.
+*   **Mã hàng và thuế suất**: Thông tin hàng hóa, đơn vị tính và thuế suất có được ánh xạ sẵn lên hóa đơn không.
+*   **Hóa đơn khởi tạo từ máy tính tiền**: Phần mềm có hỗ trợ hình thức này không.
+*   **Khách không lấy hóa đơn**: Các đơn này được xử lý thế nào, theo quy định hiện hành.
 
 ## Lợi ích vượt trội khi tối ưu quy trình hóa đơn điện tử
 
@@ -62,7 +62,7 @@ Khi hóa đơn điện tử được tích hợp mượt mà vào luồng vận 
 
 1.  **Đánh giá hạ tầng và nhu cầu**: Rà soát lại thiết bị phần cứng (máy in, máy tính tiền), lượng đơn hàng trung bình ngày và lựa chọn nhà cung cấp HĐĐT phù hợp.
 2.  **Đăng ký với cơ quan thuế**: Thực hiện nộp Tờ khai đăng ký sử dụng hóa đơn điện tử (Mẫu 01/ĐKTĐ-HĐĐT) qua cổng thông tin của Tổng cục Thuế.
-3.  **Lựa chọn và tích hợp phần mềm**: Sử dụng phần mềm quản lý bán hàng có khả năng kết nối API linh hoạt như Novixa để đồng bộ dữ liệu hệ thống.
+3.  **Lựa chọn và tích hợp phần mềm**: Sử dụng phần mềm quản lý bán hàng có khả năng kết nối API để đồng bộ dữ liệu hệ thống.
 4.  **Đào tạo nhân sự và vận hành thử nghiệm**: Hướng dẫn nhân viên thao tác, kiểm tra quy trình phát hành, gửi HĐĐT qua email/SMS cho khách hàng trước khi vận hành chính thức.
 
 Việc chủ động công nghệ và tuân thủ quy định về hóa đơn điện tử không chỉ giúp doanh nghiệp an tâm vận hành mà còn tạo nền tảng vững chắc cho quá trình mở rộng quy mô kinh doanh trong kỷ nguyên số.

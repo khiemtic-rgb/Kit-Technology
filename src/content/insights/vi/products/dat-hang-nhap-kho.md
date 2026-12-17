@@ -62,7 +62,7 @@ Trong phân hệ Đặt hàng & Nhập kho, Novixa mang đến những lợi íc
 *   **Gợi ý đặt hàng thông minh AI:** Novixa không chỉ dựa vào số lượng tồn hiện tại mà còn phân tích yếu tố mùa vụ, xu hướng bệnh lý theo thời gian để đề xuất đơn hàng chính xác nhất.
 *   **Nhập kho siêu tốc qua OCR & Mã vạch:** Tích hợp công nghệ nhận dạng ký tự quang học (OCR) cho phép quét hóa đơn/biên bản giao hàng và tự động điền thông tin lô, hạn dùng, đơn giá vào hệ thống chỉ trong vài giây.
 *   **Cảnh báo tồn kho & Hạn dùng đa tầng:** Tự động gửi thông báo trực quan về các mặt hàng cận date (3 tháng, 6 tháng) hoặc chạm ngưỡng tồn an toàn, giúp chủ nhà thuốc kịp thời đưa ra chương trình xả hàng hoặc đổi trả NCC.
-*   **Liên thông Dược Quốc gia 1-Click:** Hỗ trợ đồng bộ dữ liệu nhập kho, xuất kho lên CSDL Dược Quốc gia, giúp nhà thuốc yên tâm hơn về mặt pháp lý.
+*   **Kết nối dữ liệu dược:** Có thể gửi dữ liệu nhập kho, xuất kho lên Hệ thống Cơ sở dữ liệu về dược khi nhà thuốc bật kết nối.
 *   **Báo cáo biến động giá nhập:** Theo dõi lịch sử thay đổi giá của từng nhà cung cấp, hỗ trợ nhà thuốc đàm phán giá mua tốt nhất.
 
 ## Lời kết: Chuẩn hóa quy trình vận hành để bứt phá doanh thu

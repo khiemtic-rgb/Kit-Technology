@@ -30,6 +30,9 @@ const OLD_PAGE_REDIRECTS = {
   // Bài trùng: giữ bản business/ (đăng trước, đang ở trang chủ), 17/12/2026.
   '/vi/blog/ai/sau-ngay-go-live-thu-thach-that-su-cua-san-pham-cong-nghe/':
     '/vi/blog/business/sau-ngay-go-live-thu-thach-that-su-cua-san-pham-cong-nghe/',
+  // Bản sao lạc ở thư mục gốc nội dung: giữ bản technology/, 17/12/2026.
+  '/vi/blog/technology/2026-08-12-cong-nghe-khong-chi-de-hien-dai-hoa-goc-nhin-ve-gia-tri-thuc-te-cho-doanh-nghiep/':
+    '/vi/blog/technology/cong-nghe-khong-chi-de-hien-dai-hoa-goc-nhin-ve-gia-tri-thuc-te-cho-doanh-nghiep/',
   '/vi/gioi-thieu/ve-chung-toi/': '/vi/gioi-thieu/',
   '/vi/gioi-thieu/cau-chuyen-kit/': '/vi/gioi-thieu/',
   '/vi/gioi-thieu/tam-nhin/': '/vi/gioi-thieu/',

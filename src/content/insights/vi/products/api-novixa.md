@@ -34,7 +34,6 @@ Hệ thống API Novixa được thiết kế phân mô-đun rõ ràng, đáp �
 
 ### 2. Nhóm API Bán hàng & Hóa đơn (Sales & Order API)
 *   **Tạo và đồng bộ đơn hàng:** Tiếp nhận đơn hàng tự động từ các sàn TMĐT, website bán hàng trực tuyến, app tích điểm hoặc các nền tảng tư vấn sức khỏe từ xa (Telehealth).
-*   **Tích hợp hóa đơn điện tử (E-invoice):** Kết nối trực tiếp với các đơn vị cung cấp hóa đơn điện tử uy tín tại Việt Nam (như Viettel, VNPT, MISA) để phát hành hóa đơn GTGT ngay khi giao dịch hoàn tất.
 *   **Quản lý trạng thái giao hàng:** Cập nhật tiến trình đóng gói, vận chuyển và hoàn tất đơn hàng liên tục giữa hệ thống logistics và Novixa.
 
 ### 3. Nhóm API Khách hàng & Tích điểm (CRM & Loyalty API)
@@ -42,7 +41,7 @@ Hệ thống API Novixa được thiết kế phân mô-đun rõ ràng, đáp �
 *   **Tích điểm và hạng thành viên:** Khai thác dữ liệu chi tiêu để tính điểm thưởng, áp dụng mã giảm giá và đồng bộ chương trình khuyến mãi trên tất cả các kênh bán hàng.
 
 ### 4. Nhóm API Liên thông Dược Quốc gia
-*   **Tự động gửi đơn thuốc & hóa đơn:** Đẩy dữ liệu giao dịch thuốc kê đơn và hóa đơn mua bán lên Cơ sở dữ liệu Dược Quốc gia theo đúng quy định của Bộ Y tế mà không cần thao tác thủ công rườm rà.
+*   **Gửi dữ liệu dược:** Gửi dữ liệu nhập, bán thuốc lên Hệ thống Cơ sở dữ liệu về dược khi nhà thuốc bật kết nối.
 *   **Kiểm tra trạng thái đồng bộ:** Theo dõi nhật ký gửi dữ liệu, phát hiện và cảnh báo các bản ghi bị lỗi để sửa đổi kịp thời.
 
 ```json

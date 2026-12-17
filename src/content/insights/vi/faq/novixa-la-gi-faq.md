@@ -1,5 +1,5 @@
 ---
-title: 'Novixa là gì?'
+title: 'Novixa là gì? Trả lời ngắn'
 description: 'Câu trả lời ngắn gọn: Novixa là phần mềm SaaS quản lý nhà thuốc do KIT Technology phát triển.'
 locale: vi
 category: faq

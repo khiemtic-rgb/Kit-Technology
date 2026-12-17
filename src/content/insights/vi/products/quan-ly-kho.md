@@ -39,9 +39,9 @@ Không kiểm soát tốt kho hàng có thể làm tăng chi phí ẩn trong v�
 
 Phương pháp ABC phân loại hàng hóa dựa trên tầm quan trọng và giá trị mang lại, giúp doanh nghiệp phân bổ nguồn lực quản lý một cách hợp lý:
 
-*   **Nhóm A:** Chiếm khoảng 15-20% tổng số lượng SKU nhưng đóng góp tới 70-80% tổng giá trị tồn kho. Đây là những mặt hàng giá trị cao, cần được kiểm soát tần suất dày đặc và bảo quản nghiêm ngặt.
-*   **Nhóm B:** Chiếm khoảng 30% số lượng SKU và đóng góp 15-20% giá trị. Cần kiểm tra định kỳ với mức độ vừa phải.
-*   **Nhóm C:** Chiếm tới 50% số lượng SKU nhưng chỉ đóng góp 5-10% giá trị (ví dụ: vật tư phụ, bao bì). Quy trình quản lý nhóm này có thể đơn giản hóa để tiết kiệm chi phí.
+*   **Nhóm A:** Ít mã hàng nhưng chiếm phần lớn giá trị tồn kho. Đây là những mặt hàng giá trị cao, cần được kiểm soát tần suất dày đặc và bảo quản nghiêm ngặt.
+*   **Nhóm B:** Số mã hàng và giá trị ở mức trung bình. Cần kiểm tra định kỳ với mức độ vừa phải.
+*   **Nhóm C:** Nhiều mã hàng nhưng giá trị nhỏ (ví dụ: vật tư phụ, bao bì). Quy trình quản lý nhóm này có thể đơn giản hóa để tiết kiệm chi phí.
 
 ### Thiết lập mức tồn kho an toàn và Điểm đặt hàng lại
 
@@ -79,7 +79,7 @@ Một hệ thống quản lý kho chuyên biệt cho ngành dược cần giải
 
 *   **Quản lý đa đơn vị tính linh hoạt:** Một mặt hàng thuốc có thể được nhập theo Thùng, bán theo Hộp, Vỉ hoặc Viên. Hệ thống phải tự động quy đổi chính xác số lượng tồn kho theo từng đơn vị nhỏ nhất.
 *   **Kiểm soát chặt chẽ Số lô (Batch) & Hạn dùng (Expiry Date):** Cho phép truy xuất nguồn gốc chính xác của từng viên thuốc thuộc lô nào, nhập ngày nào, hạn dùng đến khi nào và đã bán cho những ai.
-*   **Tuân thủ chuẩn GPP và Tích hợp Dược Quốc gia:** Tự động đồng bộ dữ liệu liên thông với Cơ sở dữ liệu Dược Quốc gia, giúp nhà thuốc vận hành đúng quy định của Bộ Y tế mà không tốn thêm thời gian báo cáo thủ công.
+*   **Kết nối dữ liệu dược:** Có chức năng kết nối Hệ thống Cơ sở dữ liệu về dược để gửi dữ liệu nhập, xuất, nhà thuốc bật khi cần, đỡ phải nhập tay trên cổng riêng.
 *   **Tự động hóa luồng xuất kho FEFO:** Khi nhân viên bán hàng chọn một loại thuốc, hệ thống Novixa sẽ tự động gợi ý xuất lô có hạn sử dụng gần nhất, hạn chế tối đa tình trạng thuốc hết hạn trong kho.
 
 ## 5. Lộ trình 5 bước chuyển đổi số quy trình quản lý kho

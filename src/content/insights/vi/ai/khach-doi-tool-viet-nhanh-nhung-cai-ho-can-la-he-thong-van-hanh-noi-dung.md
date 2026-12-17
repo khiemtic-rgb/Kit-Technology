@@ -1,6 +1,6 @@
 ---
 title: "Khách đòi tool viết nhanh, nhưng cái họ cần là hệ thống vận hành nội dung"
-description: "Doanh nghiệp không chỉ cần một công cụ viết bài nhanh bằng AI. Bài toán cốt lõi là xây dựng hệ thống vận hành nội dung chuẩn hóa đa thương hiệu trên m"
+description: "Doanh nghiệp không chỉ cần một công cụ viết bài nhanh bằng AI. Việc cốt lõi là một hệ thống vận hành nội dung chuẩn hóa cho nhiều thương hiệu."
 locale: vi
 category: ai
 section: insights

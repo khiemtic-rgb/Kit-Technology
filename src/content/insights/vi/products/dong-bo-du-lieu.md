@@ -31,9 +31,9 @@ Tuy nhiên, thực tế vận hành tại nhiều cơ sở kinh doanh dược hi
 Novixa được thiết kế theo kiến trúc hiện đại, kết hợp ưu điểm của điện toán đám mây (Cloud) và khả năng lưu trữ cục bộ (Local Storage). Hệ thống xử lý dữ liệu thông qua các cơ chế đồng bộ chuyên sâu phục vụ từng bài toán cụ thể của nhà thuốc.
 
 ### 1. Đồng bộ liên thông Cổng Dược Quốc Gia tự động
-Theo quy định của Bộ Y tế, các nhà thuốc đạt chuẩn GPP bắt buộc phải liên thông dữ liệu bán thuốc, đặc biệt là thuốc kê đơn, lên Cơ sở dữ liệu dược quốc gia. Novixa đơn giản hóa quy trình này bằng tính năng tự động hóa đồng bộ:
+Theo quy định hiện hành, cơ sở bán lẻ thuốc phải liên thông dữ liệu lên Hệ thống Cơ sở dữ liệu về dược. Novixa có chức năng kết nối để gửi dữ liệu từ phần mềm, nhà thuốc bật khi cần:
 
-- **Tự động mã hóa và gửi dữ liệu:** Mỗi khi dược sĩ hoàn tất hóa đơn bán thuốc trên Novixa, hệ thống tự động trích xuất các trường thông tin quy định (Mã thuốc, số đăng ký, lô sản xuất, hạn dùng, số lượng, thông tin đơn thuốc) và gửi lên hệ thống quản lý của Bộ Y tế.
+- **Gửi dữ liệu từ phần mềm:** Khi đã bật kết nối, dữ liệu nhập, bán thuốc trên Novixa được gửi lên Hệ thống Cơ sở dữ liệu về dược, không phải nhập lại trên cổng riêng.
 - **Xử lý bất đồng bộ (Asynchronous processing):** Việc liên thông được thực hiện ẩn dưới nền, không làm gián đoạn hay chậm tiến độ thao tác thanh toán của dược sĩ tại quầy.
 - **Cảnh báo lỗi dữ liệu:** Trường hợp mã thuốc hoặc thông tin lô không hợp lệ theo chuẩn Dược quốc gia, Novixa sẽ phát cảnh báo rõ ràng để người dùng điều chỉnh trước khi dữ liệu được ghi nhận.
 
