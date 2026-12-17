@@ -28,6 +28,18 @@ const copy = vi
       note: 'Nguồn: Cloudflare Web Analytics · trang này không hiện trên menu công khai.',
       refresh: 'Tải lại',
       refreshing: 'Đang tải…',
+      pagesTitle: 'Lượt xem theo trang',
+      pagesHint:
+        '«Từ bên ngoài» là số lần khách mở trang này đầu tiên khi vào site: từ Google, Facebook, Zalo hay link gửi thẳng.',
+      colPage: 'Trang',
+      colViews: 'Lượt xem',
+      colEntries: 'Từ bên ngoài',
+      pagesEmpty: 'Chưa có lượt xem nào trong khoảng này.',
+      pagesMissing: 'Chưa lấy được số liệu theo trang. Bấm Tải lại sau ít phút.',
+      showAll: 'Hiện tất cả {n} trang',
+      showLess: 'Thu gọn',
+      sampleNote:
+        'Cloudflare đếm theo mẫu nên số nhỏ thường tròn chục: dùng để so các trang với nhau, không phải đếm chính xác từng người. Ngày tính theo giờ UTC (hôm nay bắt đầu lúc 7 giờ sáng giờ Việt Nam).',
     }
   : {
       title: 'Traffic statistics',
@@ -49,6 +61,17 @@ const copy = vi
       note: 'Source: Cloudflare Web Analytics · this page is not linked in the public menu.',
       refresh: 'Refresh',
       refreshing: 'Loading…',
+      pagesTitle: 'Views by page',
+      pagesHint: '“From outside” counts visits that started on this page: from Google, Facebook, Zalo or a shared link.',
+      colPage: 'Page',
+      colViews: 'Views',
+      colEntries: 'From outside',
+      pagesEmpty: 'No views in this period yet.',
+      pagesMissing: 'Per-page figures are not available yet. Refresh in a few minutes.',
+      showAll: 'Show all {n} pages',
+      showLess: 'Show less',
+      sampleNote:
+        'Cloudflare samples traffic, so small numbers are often rounded to tens: compare pages with each other rather than reading exact counts. Days are in UTC.',
     };
 ---
 
@@ -61,6 +84,10 @@ const copy = vi
   data-msg-error={copy.error}
   data-msg-refresh={copy.refresh}
   data-msg-refreshing={copy.refreshing}
+  data-msg-pages-empty={copy.pagesEmpty}
+  data-msg-pages-missing={copy.pagesMissing}
+  data-msg-show-all={copy.showAll}
+  data-msg-show-less={copy.showLess}
 >
   <div class="container">
     <header class="stats-head">
@@ -148,7 +175,32 @@ const copy = vi
         <div class="stats-bars" data-stats-bars></div>
       </div>
 
+      <div class="stats-pages" data-stats-pages hidden>
+        <div class="stats-pages-head">
+          <h2>{copy.pagesTitle}</h2>
+          <div class="stats-range" role="tablist" aria-label={copy.pagesTitle}>
+            <button type="button" role="tab" aria-selected="false" data-range="today">{copy.today}</button>
+            <button type="button" role="tab" aria-selected="true" class="is-active" data-range="last7Days">{copy.d7}</button>
+            <button type="button" role="tab" aria-selected="false" data-range="last30Days">{copy.d30}</button>
+          </div>
+        </div>
+        <p class="stats-pages-hint">{copy.pagesHint}</p>
+        <table class="stats-table">
+          <thead>
+            <tr>
+              <th scope="col">{copy.colPage}</th>
+              <th scope="col" class="num">{copy.colViews}</th>
+              <th scope="col" class="num">{copy.colEntries}</th>
+            </tr>
+          </thead>
+          <tbody data-stats-rows></tbody>
+        </table>
+        <p class="stats-pages-msg" data-stats-pages-msg hidden></p>
+        <button type="button" class="btn btn-secondary stats-more" data-stats-more hidden></button>
+      </div>
+
       <p class="stats-note">{copy.note}</p>
+      <p class="stats-note">{copy.sampleNote}</p>
     </div>
   </div>
 </section>
@@ -176,6 +228,93 @@ const copy = vi
     var cards = root.querySelector('[data-stats-cards]');
     var chart = root.querySelector('[data-stats-chart]');
     var bars = root.querySelector('[data-stats-bars]');
+    var pagesBox = root.querySelector('[data-stats-pages]');
+    var rowsEl = root.querySelector('[data-stats-rows]');
+    var pagesMsg = root.querySelector('[data-stats-pages-msg]');
+    var moreBtn = root.querySelector('[data-stats-more]');
+    var rangeBtns = root.querySelectorAll('[data-range]');
+    var msgPagesEmpty = root.getAttribute('data-msg-pages-empty') || '';
+    var msgPagesMissing = root.getAttribute('data-msg-pages-missing') || '';
+    var msgShowAll = root.getAttribute('data-msg-show-all') || '{n}';
+    var msgShowLess = root.getAttribute('data-msg-show-less') || '';
+    var PAGE_ROWS = 20;
+    var pagesData = null;
+    var range = 'last7Days';
+    var showAll = false;
+
+    // Paths come from Cloudflare beacons and may be anything: only link to plain site paths.
+    var SAFE_PATH = /^\/(?!\/)[A-Za-z0-9\-._~%\/]*$/;
+
+    function renderPages() {
+      if (!pagesBox || !rowsEl) return;
+      pagesBox.hidden = false;
+      rowsEl.textContent = '';
+      var list = pagesData && Array.isArray(pagesData[range]) ? pagesData[range] : null;
+      if (pagesMsg) {
+        pagesMsg.hidden = !!(list && list.length);
+        pagesMsg.textContent = !list ? msgPagesMissing : list.length ? '' : msgPagesEmpty;
+      }
+      if (!list) {
+        if (moreBtn) moreBtn.hidden = true;
+        return;
+      }
+      var max = Math.max(1, ...list.map(function (r) { return r.pageViews || 0; }));
+      var shown = showAll ? list : list.slice(0, PAGE_ROWS);
+      shown.forEach(function (r) {
+        var tr = document.createElement('tr');
+        var td = document.createElement('td');
+        var path = String(r.path || '');
+        var name = document.createElement(SAFE_PATH.test(path) ? 'a' : 'span');
+        name.className = 'stats-page-name';
+        name.textContent = r.title || path;
+        if (name.tagName === 'A') {
+          name.setAttribute('href', path);
+          name.setAttribute('target', '_blank');
+          name.setAttribute('rel', 'noopener');
+        }
+        td.appendChild(name);
+        if (r.title) {
+          var small = document.createElement('small');
+          small.textContent = path;
+          td.appendChild(small);
+        }
+        var bar = document.createElement('i');
+        bar.className = 'stats-page-bar';
+        bar.style.width = Math.max(2, Math.round(((r.pageViews || 0) / max) * 100)) + '%';
+        td.appendChild(bar);
+        tr.appendChild(td);
+        [r.pageViews, r.entries].forEach(function (v) {
+          var c = document.createElement('td');
+          c.className = 'num';
+          c.textContent = fmt.format(Number(v) || 0);
+          tr.appendChild(c);
+        });
+        rowsEl.appendChild(tr);
+      });
+      if (moreBtn) {
+        moreBtn.hidden = list.length <= PAGE_ROWS;
+        moreBtn.textContent = showAll ? msgShowLess : msgShowAll.replace('{n}', fmt.format(list.length));
+      }
+    }
+
+    rangeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        range = btn.getAttribute('data-range') || 'last7Days';
+        showAll = false;
+        rangeBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        renderPages();
+      });
+    });
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        showAll = !showAll;
+        renderPages();
+      });
+    }
 
     var fmt = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
 
@@ -258,6 +397,8 @@ const copy = vi
       if (panelEl) panelEl.hidden = false;
       if (cards) cards.removeAttribute('hidden');
       if (chart) chart.removeAttribute('hidden');
+      pagesData = data.pages && typeof data.pages === 'object' ? data.pages : null;
+      renderPages();
     }
 
     async function login() {
@@ -482,6 +623,146 @@ const copy = vi
     color: var(--color-muted);
     max-width: 60ch;
     line-height: 1.55;
+  }
+
+  .stats-pages {
+    margin-top: 2rem;
+    padding: 1.25rem 1.2rem 1rem;
+    border-radius: 1rem;
+    background: #fff;
+    border: 1px solid var(--color-border);
+  }
+
+  .stats-pages-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .stats-pages-head h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--color-navy);
+  }
+
+  .stats-range {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .stats-range button {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-navy);
+    font: inherit;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+
+  .stats-range button.is-active {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: #fff;
+  }
+
+  .stats-pages-hint {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 0.86rem;
+    color: var(--color-muted);
+    line-height: 1.5;
+  }
+
+  .stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .stats-table th {
+    padding: 0.6rem 0.5rem 0.5rem 0;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* Rows are built by the script, so they carry no Astro scope attribute: use :global. */
+  .stats-table :global(td) {
+    padding: 0.6rem 0.5rem 0.6rem 0;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .stats-table :global(.num) {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    width: 7.5rem;
+    padding-right: 0;
+  }
+
+  .stats-table :global(td.num) {
+    font-weight: 700;
+    color: var(--color-navy);
+  }
+
+  .stats-table :global(.stats-page-name) {
+    display: block;
+    color: var(--color-navy);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .stats-table :global(a.stats-page-name:hover) {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .stats-table :global(small) {
+    display: block;
+    margin-top: 0.1rem;
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+  }
+
+  .stats-table :global(.stats-page-bar) {
+    display: block;
+    height: 4px;
+    margin-top: 0.4rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #0a66ff, #5a9cff);
+  }
+
+  .stats-pages-msg {
+    margin: 0.9rem 0 0.25rem;
+    color: var(--color-muted);
+  }
+
+  .stats-more {
+    margin-top: 1rem;
+  }
+
+  /* .btn sets display, which would override the hidden attribute. */
+  .stats-more[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .stats-table :global(.num) {
+      width: 4.6rem;
+    }
+
+    .stats-table th.num {
+      white-space: normal;
+    }
   }
 
   @media (max-width: 900px) {
