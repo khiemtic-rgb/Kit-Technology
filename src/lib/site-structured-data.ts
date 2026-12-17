@@ -1,6 +1,7 @@
 import type { Locale } from '../i18n';
 import { absoluteUrl, LOGO_PATH, SITE_NAME, SITE_URL } from './site';
 import vi from '../i18n/vi.json';
+import { company } from './company';
 
 /** Khu vực KIT nhận làm và khảo sát tận nơi (đã xác nhận 16/12/2026): toàn tỉnh Thái Nguyên. */
 export const AREA_SERVED_THAI_NGUYEN = {
@@ -15,8 +16,8 @@ export function buildLocalBusinessStructuredData() {
     '@type': 'ProfessionalService',
     '@id': `${SITE_URL}/#localbusiness`,
     name: SITE_NAME,
-    legalName: vi.company.legalName,
-    taxID: vi.company.taxId,
+    legalName: company.legalName,
+    taxID: company.taxCode,
     url: absoluteUrl('/vi/'),
     image: absoluteUrl('/images/logo-kit-header.png'),
     telephone: '+84984660399',
@@ -39,7 +40,9 @@ export function buildOrganizationStructuredData() {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
+    legalName: company.legalName,
     url: SITE_URL,
+    ...(company.foundedYear ? { foundingDate: String(company.foundedYear) } : {}),
     logo: {
       '@type': 'ImageObject',
       url: absoluteUrl(LOGO_PATH),

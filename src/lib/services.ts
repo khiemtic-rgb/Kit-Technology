@@ -9,6 +9,7 @@
  * - Ban giám đốc duyệt từng trang trước khi lên production.
  */
 import type { IconName } from './icons';
+import { COMPANY_PROFILE_HREF } from './company';
 
 export type ServiceItem = {
   id: string;
@@ -50,7 +51,13 @@ export type ServiceGroup = {
   lead: string;
   situations: string[];
   /** Mục "KIT làm cho ai" ngay sau "Khi nào bạn cần dịch vụ này": nhóm khách KIT phục vụ, không phải danh sách khách đã làm. */
-  audiences?: { title: string; heading: string; groups: { name: string; body: string }[] };
+  audiences?: {
+    title: string;
+    heading: string;
+    groups: { name: string; body: string }[];
+    /** Một dòng dưới các khối, có link (ví dụ sang hồ sơ năng lực). */
+    note?: { text: string; linkLabel: string; href: string };
+  };
   items: ServiceItem[];
   /** Ghi chú riêng của nhóm (ví dụ quy chuẩn bắt buộc). */
   note?: string;
@@ -211,6 +218,11 @@ export const serviceGroups: ServiceGroup[] = [
           body: 'Phần mềm quản lý, cơ sở dữ liệu, số hóa tài liệu và cổng thông tin, lập theo nhu cầu và nguồn vốn của từng đơn vị.',
         },
       ],
+      note: {
+        text: 'Đơn vị cần hồ sơ pháp lý và năng lực của KIT để xem xét?',
+        linkLabel: 'Xem hồ sơ KIT',
+        href: COMPANY_PROFILE_HREF,
+      },
     },
     items: [
       {
@@ -1419,12 +1431,13 @@ export const processSteps = [
   },
 ];
 
-/** Các loại yêu cầu trên /vi/yeu-cau/ (Master Requirement, mục IX). */
+/** Các loại yêu cầu trên /vi/yeu-cau/ (Master Requirement, mục IX). Thêm loại mới thì thêm cả FORM_TYPES trong workers/leads.mjs. */
 export const requestTypes = [
   { key: 'tu-van', label: 'Yêu cầu tư vấn', title: 'Yêu cầu tư vấn', intro: 'Mô tả ngắn nhu cầu, KIT sẽ liên hệ lại để trao đổi.', orgRequired: false },
   { key: 'bao-gia', label: 'Nhận báo giá', title: 'Yêu cầu báo giá dịch vụ', intro: 'Cho KIT biết hạng mục, số lượng hoặc phạm vi cần báo giá.', orgRequired: true },
   { key: 'khao-sat', label: 'Đăng ký khảo sát', title: 'Đăng ký khảo sát CNTT', intro: 'KIT hẹn lịch khảo sát hiện trạng tại đơn vị.', orgRequired: true },
   { key: 'du-an', label: 'Gửi yêu cầu dự án', title: 'Gửi yêu cầu dự án', intro: 'Mô tả mục tiêu, phạm vi và thời gian mong muốn của dự án.', orgRequired: true },
+  { key: 'ho-so-nang-luc', label: 'Yêu cầu hồ sơ năng lực', title: 'Yêu cầu hồ sơ năng lực', intro: 'Cho KIT biết tên đơn vị, dự án hoặc gói việc đang xem xét và giấy tờ cần có. KIT gửi hồ sơ pháp lý và năng lực qua email hoặc liên hệ lại.', orgRequired: true },
   { key: 'hop-tac', label: 'Đăng ký hợp tác', title: 'Đăng ký hợp tác đối tác', intro: 'Dành cho đơn vị triển khai, chuyên gia và đối tác thương mại muốn hợp tác với KIT.', orgRequired: true },
 ] as const;
 

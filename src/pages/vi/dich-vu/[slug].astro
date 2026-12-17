@@ -135,6 +135,11 @@ const faqLd = {
               </article>
             ))}
           </div>
+          {service.audiences.note && (
+            <p class="sv-who-note">
+              {service.audiences.note.text} <a href={service.audiences.note.href}>{service.audiences.note.linkLabel} →</a>
+            </p>
+          )}
         </div>
       </section>
     )
@@ -428,6 +433,15 @@ const faqLd = {
     margin: 0;
     color: var(--color-muted);
     font-size: 0.95rem;
+  }
+
+  .sv-who-note {
+    margin: 1.25rem 0 0;
+    color: var(--color-muted);
+  }
+
+  .sv-who-note a {
+    font-weight: 700;
   }
 
   /* Items: numbered columns, no boxes */

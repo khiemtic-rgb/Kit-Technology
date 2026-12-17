@@ -33,7 +33,7 @@ const LIMITS = {
   attachment_url: 500,
 };
 
-/** Form types: the old contact/demo forms and the five request types on /vi/yeu-cau/. */
+/** Form types: the old contact/demo forms and the request types on /vi/yeu-cau/ (requestTypes in src/lib/services.ts). */
 export const FORM_TYPES = {
   contact: 'Liên hệ',
   demo: 'Đăng ký demo',
@@ -41,11 +41,12 @@ export const FORM_TYPES = {
   'bao-gia': 'Yêu cầu báo giá',
   'khao-sat': 'Đăng ký khảo sát CNTT',
   'du-an': 'Yêu cầu dự án',
+  'ho-so-nang-luc': 'Yêu cầu hồ sơ năng lực',
   'hop-tac': 'Đăng ký hợp tác',
 };
 
 /** Types whose form marks "Tên đơn vị" as required. */
-const ORG_REQUIRED = new Set(['bao-gia', 'khao-sat', 'du-an', 'hop-tac']);
+const ORG_REQUIRED = new Set(['bao-gia', 'khao-sat', 'du-an', 'ho-so-nang-luc', 'hop-tac']);
 
 function clean(value, max) {
   return String(value ?? '')
