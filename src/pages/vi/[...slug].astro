@@ -17,9 +17,10 @@ import { t } from '../../i18n';
 import {
   getPublishedByCategory,
   getPublishedBySection,
-  getPublishedInsightsForLocale,
+  getListedInsightsForLocale,
 } from '../../lib/insights';
 import { insightHubFilter, isInsightCategoryHub, isInsightsHub } from '../../lib/insight-hubs';
+import { insightsHubContent } from '../../lib/insights-hub-content';
 import { pageInsightFilter } from '../../lib/page-insights';
 import { getHubChildren, getPage, getStaticSlugs, pageUrl } from '../../lib/site-map';
 
@@ -52,7 +53,7 @@ const hubFilter = insightHubFilter(page.key);
 const pageFilter = pageInsightFilter(page.key);
 
 if (hubFilter?.type === 'all') {
-  insightEntries = await getPublishedInsightsForLocale('vi');
+  insightEntries = await getListedInsightsForLocale('vi');
 } else if (hubFilter?.type === 'category') {
   insightEntries = await getPublishedByCategory('vi', hubFilter.category);
 } else if (hubFilter?.type === 'section') {
@@ -82,8 +83,8 @@ const showHubChildren =
 ---
 
 <BaseLayout
-  title={page.title.vi}
-  description={page.intro?.vi ?? article?.subtitle}
+  title={isInsights ? insightsHubContent('vi').seo.title : page.title.vi}
+  description={isInsights ? insightsHubContent('vi').seo.description : (page.intro?.vi ?? article?.subtitle)}
   locale="vi"
   canonicalPath={url}
   noIndex={isStats}

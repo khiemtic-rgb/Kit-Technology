@@ -6,6 +6,8 @@ import { insightCategoryPath, type InsightEntry } from '../../lib/insights';
 import { insightCategoryMeta } from '../../lib/insights-hub-content';
 import { formatPublishDate } from '../../lib/publish';
 import { estimateReadingTime } from '../../lib/seo';
+import { insightService } from '../../lib/insight-services';
+import { serviceHref } from '../../lib/services';
 
 interface Props {
   entry: InsightEntry;
@@ -20,6 +22,8 @@ const m = t(locale);
 const hubPath = insightCategoryPath(locale, entry.data.category);
 const hubLabel = insightCategoryMeta(entry.data.category, locale).label;
 const readingTime = estimateReadingTime(body, locale);
+// Service pages exist in Vietnamese only.
+const service = locale === 'vi' ? insightService(entry) : undefined;
 ---
 
 <article class="section">
@@ -59,6 +63,19 @@ const readingTime = estimateReadingTime(body, locale);
       <p class="insight-lead">{entry.data.description}</p>
       <Content />
     </div>
+
+    {
+      service && (
+        <aside class="insight-service" aria-label="Dịch vụ liên quan">
+          <p class="insight-service-label">Dịch vụ liên quan</p>
+          <p class="insight-service-name">{service.name}</p>
+          <p class="insight-service-short">{service.short}</p>
+          <a class="insight-service-link" href={serviceHref(service)}>
+            Xem dịch vụ {service.name} →
+          </a>
+        </aside>
+      )
+    }
 
     {
       related.length > 0 && (
@@ -131,6 +148,51 @@ const readingTime = estimateReadingTime(body, locale);
   .insight-article :global(p),
   .insight-article :global(li) {
     line-height: 1.75;
+  }
+
+  .insight-service {
+    margin: 2rem 0 0;
+    padding: 1.1rem 1.25rem;
+    border-radius: 0.9rem;
+    background: #f4f8ff;
+    border: 1px solid #dbe7fb;
+  }
+
+  .insight-service p {
+    margin: 0;
+  }
+
+  .insight-service-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .insight-service-name {
+    margin-top: 0.3rem !important;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-navy);
+  }
+
+  .insight-service-short {
+    margin-top: 0.25rem !important;
+    color: var(--color-muted);
+    line-height: 1.55;
+  }
+
+  .insight-service-link {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+
+  .insight-service-link:hover {
+    text-decoration: underline;
   }
 
   .insight-related {

@@ -1,6 +1,6 @@
 ---
 title: "Công nghệ không chỉ để hiện đại hóa: Góc nhìn về giá trị thực tế cho doanh nghiệp và cuộc sống"
-description: "Meta Title: Công nghệ vì giá trị thực tế | KIT Technology AI Platform Meta Description: Khám phá triết lý công nghệ thực tế từ KIT Technology - ứng dụ"
+description: "Phần mềm chỉ có giá trị khi giải quyết đúng việc hằng ngày. Góc nhìn về công nghệ đơn giản khi dùng, vững bên trong và xây giá trị lâu dài."
 locale: vi
 category: technology
 section: insights
@@ -10,9 +10,6 @@ translationId: "cong-nghe-khong-chi-de-hien-dai-hoa-goc-nhin-ve-gia-tri-thuc-te-
 tags: []
 heroImage: "/images/insights/cong-nghe-khong-chi-de-hien-dai-hoa-goc-nhin-ve-gia-tri-thuc-te-cho-doanh-nghiep.jpg"
 ---
-
-# Công nghệ không chỉ để hiện đại hóa: Góc nhìn về giá trị thực tế cho doanh nghiệp và cuộc sống
-
 Trong kỷ nguyên số, chúng ta dễ dàng bắt gặp những mỹ từ như "chuyển đổi số", "trí tuệ nhân tạo", hay "công nghệ tiên phong". Các doanh nghiệp liên tục được khuyên phải trang bị phần mềm mới nhất, áp dụng những công cụ hiện đại nhất để không bị bỏ lại phía sau. Thế nhưng, có một thực tế đang diễn ra: nhiều đơn vị mua rất nhiều phần mềm nhưng công việc hàng ngày vẫn phụ thuộc vào các file Excel rải rác, và nhiều gia đình sở hữu đủ loại thiết bị thông minh nhưng sự kết nối giữa các thành viên vẫn mờ nhạt.
 
 Điều này đặt ra một câu hỏi cốt lõi: **Công nghệ sinh ra để làm gì?**

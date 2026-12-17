@@ -27,6 +27,9 @@ const TEMP_REDIRECTS = {
  * Keep this list in sync with src/lib/old-pages.ts.
  */
 const OLD_PAGE_REDIRECTS = {
+  // Bài trùng: giữ bản business/ (đăng trước, đang ở trang chủ), 17/12/2026.
+  '/vi/blog/ai/sau-ngay-go-live-thu-thach-that-su-cua-san-pham-cong-nghe/':
+    '/vi/blog/business/sau-ngay-go-live-thu-thach-that-su-cua-san-pham-cong-nghe/',
   '/vi/gioi-thieu/ve-chung-toi/': '/vi/gioi-thieu/',
   '/vi/gioi-thieu/cau-chuyen-kit/': '/vi/gioi-thieu/',
   '/vi/gioi-thieu/tam-nhin/': '/vi/gioi-thieu/',

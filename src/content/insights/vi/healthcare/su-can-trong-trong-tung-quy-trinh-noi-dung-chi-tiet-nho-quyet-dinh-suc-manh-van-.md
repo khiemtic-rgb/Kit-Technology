@@ -1,6 +1,6 @@
 ---
 title: "Sự cẩn trọng trong từng quy trình nội dung: Chi tiết nhỏ quyết định sức mạnh vận hành đa kênh"
-description: "Title: Chi tiết nhỏ quyết định sức mạnh thương hiệu đa kênh | KIT Tech Meta Description: Sự cẩn trọng trong từng quy trình nội dung giúp doanh nghiệp "
+description: "Cẩn trọng trong từng bước làm nội dung giúp đăng đúng bài lên đúng kênh: chuẩn hóa quy trình, không tự động hóa mù quáng, tổ chức nội dung theo mô-đun."
 locale: vi
 category: healthcare
 section: insights
