@@ -26,6 +26,8 @@ const legalRows = [
 const businessLines = company.businessLines.slice(0, 6);
 const contracts = company.contracts;
 const certificates = company.certificates;
+// Chưa có dự án hay chứng chỉ thì mục chỉ là "Thông tin pháp lý", không lặp tiêu đề con.
+const hasRecord = contracts.length > 0 || certificates.length > 0;
 
 const principles = [
   { title: 'Một đầu mối', body: 'Một người liên hệ cho mọi hạng mục, kể cả khi có đối tác cùng tham gia.' },
@@ -61,10 +63,10 @@ const principles = [
 
   <section id="ho-so-nang-luc" class="gt-facts" aria-labelledby="gt-facts-title">
     <div class="container">
-      <h2 id="gt-facts-title">Hồ sơ pháp lý và năng lực</h2>
+      <h2 id="gt-facts-title">{hasRecord ? 'Hồ sơ pháp lý và năng lực' : 'Thông tin pháp lý'}</h2>
       <div class="gt-facts-grid">
         <div>
-          <h3>Thông tin pháp lý</h3>
+          {hasRecord && <h3>Thông tin pháp lý</h3>}
           <dl>
             {legalRows.map((r) => (
               <div>

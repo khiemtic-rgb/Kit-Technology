@@ -9,7 +9,6 @@
  * - Ban giám đốc duyệt từng trang trước khi lên production.
  */
 import type { IconName } from './icons';
-import { COMPANY_PROFILE_HREF } from './company';
 
 export type ServiceItem = {
   id: string;
@@ -219,9 +218,9 @@ export const serviceGroups: ServiceGroup[] = [
         },
       ],
       note: {
-        text: 'Đơn vị cần hồ sơ pháp lý và năng lực của KIT để xem xét?',
-        linkLabel: 'Xem hồ sơ KIT',
-        href: COMPANY_PROFILE_HREF,
+        text: 'Đơn vị cần hồ sơ năng lực của KIT để xem xét?',
+        linkLabel: 'Gửi yêu cầu hồ sơ',
+        href: requestHref('ho-so-nang-luc'),
       },
     },
     items: [
@@ -1437,7 +1436,7 @@ export const requestTypes = [
   { key: 'bao-gia', label: 'Nhận báo giá', title: 'Yêu cầu báo giá dịch vụ', intro: 'Cho KIT biết hạng mục, số lượng hoặc phạm vi cần báo giá.', orgRequired: true },
   { key: 'khao-sat', label: 'Đăng ký khảo sát', title: 'Đăng ký khảo sát CNTT', intro: 'KIT hẹn lịch khảo sát hiện trạng tại đơn vị.', orgRequired: true },
   { key: 'du-an', label: 'Gửi yêu cầu dự án', title: 'Gửi yêu cầu dự án', intro: 'Mô tả mục tiêu, phạm vi và thời gian mong muốn của dự án.', orgRequired: true },
-  { key: 'ho-so-nang-luc', label: 'Yêu cầu hồ sơ năng lực', title: 'Yêu cầu hồ sơ năng lực', intro: 'Cho KIT biết tên đơn vị, dự án hoặc gói việc đang xem xét và giấy tờ cần có. KIT gửi hồ sơ pháp lý và năng lực qua email hoặc liên hệ lại.', orgRequired: true },
+  { key: 'ho-so-nang-luc', label: 'Yêu cầu hồ sơ năng lực', title: 'Yêu cầu hồ sơ năng lực', intro: 'Cho KIT biết tên đơn vị, dự án hoặc gói việc đang xem xét và giấy tờ cần có. KIT gửi hồ sơ pháp lý và năng lực qua email hoặc liên hệ lại.', orgRequired: true, placeholder: 'Ví dụ: đơn vị đang chuẩn bị dự án phần mềm quản lý, cần hồ sơ pháp lý và hồ sơ năng lực của KIT để xem xét.' },
   { key: 'hop-tac', label: 'Đăng ký hợp tác', title: 'Đăng ký hợp tác đối tác', intro: 'Dành cho đơn vị triển khai, chuyên gia và đối tác thương mại muốn hợp tác với KIT.', orgRequired: true },
 ] as const;
 
