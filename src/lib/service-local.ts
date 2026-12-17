@@ -21,6 +21,9 @@ export const SERVICE_AREA = {
   office: 'KĐT Hồ Xương Rồng, phường Phan Đình Phùng, tỉnh Thái Nguyên',
 };
 
+/** Dòng "Khảo sát tận nơi" cho ba trang tư vấn dự án (lập dự án, giám sát, kiểm thử): không có hợp đồng triển khai đi kèm. */
+const SURVEY_NOTE_TU_VAN_DU_AN = 'KIT báo chi phí khảo sát (nếu có) trước khi đi, đơn vị đồng ý mới thực hiện.';
+
 export type ServiceLocal = {
   /** H2 của khối địa phương. */
   title: string;
@@ -28,6 +31,8 @@ export type ServiceLocal = {
   body: string;
   /** Khi khảo sát tận nơi, KIT xem gì (riêng cho dịch vụ). */
   survey: string[];
+  /** Ghi đè dòng "Khảo sát tận nơi" của dải dữ kiện. Bỏ trống thì dùng SERVICE_AREA.survey. */
+  surveyNote?: string;
   /** Hỏi đáp riêng cho đơn vị trong tỉnh; đứng đầu mục Câu hỏi thường gặp. */
   faq: ServiceFaq[];
 };
@@ -246,6 +251,7 @@ export const serviceLocal: Record<string, ServiceLocal> = {
   },
 
   'tu-van-lap-du-an-cntt': {
+    surveyNote: SURVEY_NOTE_TU_VAN_DU_AN,
     title: 'Lập dự án cho cơ quan, đơn vị trong tỉnh',
     body: 'Hồ sơ dự án tốt bắt đầu từ việc hiểu đúng đơn vị đang làm việc thế nào. KIT đến trụ sở để khảo sát, ngồi với bộ phận sẽ dùng hệ thống và bộ phận kế hoạch, tài chính, rồi mới viết hồ sơ. Với cơ quan nhà nước, KIT đối chiếu thêm với kế hoạch chuyển đổi số của tỉnh và của ngành để dự án không trùng, không lệch.',
     survey: [
@@ -267,6 +273,7 @@ export const serviceLocal: Record<string, ServiceLocal> = {
   },
 
   'tu-van-giam-sat-du-an-cntt': {
+    surveyNote: SURVEY_NOTE_TU_VAN_DU_AN,
     title: 'Có mặt tại nơi triển khai',
     body: 'Dự án CNTT của cơ quan, đơn vị trong tỉnh thường triển khai ở nhiều nơi: trụ sở, các phòng ban, có khi cả các xã, phường trực thuộc. KIT ở ngay Thái Nguyên nên có mặt được ở các buổi họp, buổi chạy thử và buổi nghiệm thu tại chỗ, không chỉ đọc báo cáo nhà thầu gửi về.',
     survey: [
@@ -288,6 +295,7 @@ export const serviceLocal: Record<string, ServiceLocal> = {
   },
 
   'tu-van-kiem-thu-phan-mem': {
+    surveyNote: SURVEY_NOTE_TU_VAN_DU_AN,
     title: 'Kiểm thử cùng người dùng tại đơn vị',
     body: 'Kiểm thử chấp nhận chỉ có ý nghĩa khi chính người sẽ dùng phần mềm ngồi chạy thử những việc họ làm hằng ngày. KIT ở Thái Nguyên nên tổ chức được các buổi chạy thử ngay tại cơ quan, doanh nghiệp trong tỉnh, hướng dẫn người dùng theo kịch bản và ghi lỗi tại chỗ.',
     survey: [

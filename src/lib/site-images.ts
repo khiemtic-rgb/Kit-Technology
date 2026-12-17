@@ -32,7 +32,8 @@ export const PROMPT_STYLE =
  *   Ảnh cũ 'cum-ha-tang' (cắm dây mạng) không còn dùng.
  * - 'bao-tri-ho-tro-ky-thuat': đang dùng 'cum-phan-mem'. Cần ảnh danh sách yêu cầu hỗ trợ phần mềm trên màn hình.
  *   Ảnh cũ 'dv-11' (thùng máy tính mở nắp) không còn dùng.
- * - 'tu-van-lap-du-an-cntt', 'tu-van-giam-sat-du-an-cntt', 'tu-van-kiem-thu-phan-mem': chưa có ảnh, trang để không ảnh.
+ * - 'tu-van-lap-du-an-cntt': đang tạm dùng 'dv-01' (bàn họp, sơ đồ quy trình).
+ * - 'tu-van-giam-sat-du-an-cntt', 'tu-van-kiem-thu-phan-mem': chưa có ảnh, trang để không ảnh.
  *   Ảnh minh họa đồ vật (hồ sơ, bảng kịch bản kiểm thử). Không dùng ảnh AI giả đội ngũ hay dự án của KIT.
  */
 export const siteImages = {

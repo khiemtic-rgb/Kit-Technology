@@ -78,7 +78,7 @@ export const serviceGroups: ServiceGroup[] = [
     status: 'live',
     seoTitle: 'Tư vấn chuyển đổi số Thái Nguyên cho doanh nghiệp, cơ quan',
     seoDescription:
-      'Tư vấn chuyển đổi số tại Thái Nguyên: KIT khảo sát tận nơi, phân tích nghiệp vụ, lập lộ trình theo giai đoạn và so sánh giải pháp cho doanh nghiệp, cơ quan trên toàn tỉnh.',
+      'Tư vấn chuyển đổi số tại Thái Nguyên: khảo sát tận nơi, phân tích nghiệp vụ, lập lộ trình theo giai đoạn, so sánh giải pháp cho doanh nghiệp, cơ quan.',
     keyword: 'tư vấn chuyển đổi số Thái Nguyên',
     h1: 'Tư vấn chuyển đổi số tại Thái Nguyên',
     lead: 'Nhiều đơn vị đã mua phần mềm, thiết bị, nhưng dữ liệu vẫn rời rạc và công việc vẫn chạy bằng giấy, Excel, Zalo. Trước khi đầu tư thêm, cần biết rõ mình đang ở đâu và nên làm gì trước.',
@@ -166,15 +166,17 @@ export const serviceGroups: ServiceGroup[] = [
    */
   {
     n: '13',
+    // Ảnh tạm (bàn họp, sơ đồ quy trình) cho tới khi có ảnh riêng.
+    image: 'dv-01',
     slug: 'tu-van-lap-du-an-cntt',
     label: 'Lập dự án CNTT',
     name: 'Tư vấn lập dự án CNTT',
     short: 'Khảo sát nhu cầu, báo cáo chủ trương, báo cáo khả thi, thiết kế, khái toán và dự toán',
     icon: 'document',
     status: 'live',
-    seoTitle: 'Tư vấn lập dự án CNTT Thái Nguyên: báo cáo, thiết kế, dự toán',
+    seoTitle: 'Tư vấn lập dự án CNTT Thái Nguyên: hồ sơ, dự toán',
     seoDescription:
-      'Tư vấn lập dự án CNTT tại Thái Nguyên: khảo sát nhu cầu, báo cáo đề xuất chủ trương đầu tư, báo cáo nghiên cứu khả thi hoặc kinh tế - kỹ thuật, thiết kế, khái toán, dự toán.',
+      'Tư vấn lập dự án CNTT tại Thái Nguyên: khảo sát, báo cáo chủ trương đầu tư, báo cáo khả thi hoặc kinh tế - kỹ thuật, thiết kế, khái toán, dự toán.',
     keyword: 'tư vấn lập dự án CNTT Thái Nguyên',
     h1: 'Tư vấn lập dự án CNTT tại Thái Nguyên',
     lead: 'Dự án CNTT dùng vốn nhà nước phải qua nhiều bước hồ sơ trước khi được triển khai. Hồ sơ thiếu căn cứ hoặc viết chung chung thường bị yêu cầu sửa khi thẩm định, làm chậm cả kế hoạch của đơn vị.',
@@ -251,9 +253,9 @@ export const serviceGroups: ServiceGroup[] = [
     short: 'Kế hoạch, nhật ký, báo cáo giám sát, theo dõi phát sinh và hỗ trợ nghiệm thu',
     icon: 'monitor',
     status: 'live',
-    seoTitle: 'Tư vấn giám sát dự án CNTT Thái Nguyên: tiến độ, khối lượng, nghiệm thu',
+    seoTitle: 'Tư vấn giám sát dự án CNTT Thái Nguyên',
     seoDescription:
-      'Tư vấn giám sát dự án CNTT tại Thái Nguyên: lập kế hoạch giám sát, đối chiếu triển khai với hợp đồng và thiết kế, theo dõi tiến độ, khối lượng, nhật ký, báo cáo, hỗ trợ nghiệm thu.',
+      'Tư vấn giám sát dự án CNTT tại Thái Nguyên: kế hoạch giám sát, đối chiếu với hợp đồng và thiết kế, theo dõi tiến độ, khối lượng, hỗ trợ nghiệm thu.',
     keyword: 'tư vấn giám sát dự án CNTT Thái Nguyên',
     h1: 'Tư vấn giám sát dự án CNTT tại Thái Nguyên',
     lead: 'Chủ đầu tư thường không có người chuyên môn để theo dõi nhà thầu CNTT hằng ngày. Đến lúc nghiệm thu mới thấy phần mềm thiếu chức năng, dữ liệu chưa chuyển đủ hoặc hồ sơ không khớp hợp đồng.',
@@ -333,7 +335,7 @@ export const serviceGroups: ServiceGroup[] = [
     status: 'live',
     seoTitle: 'Kiểm thử phần mềm Thái Nguyên: chức năng, tích hợp, hiệu năng',
     seoDescription:
-      'Kiểm thử phần mềm tại Thái Nguyên: kế hoạch và kịch bản kiểm thử, kiểm thử chức năng, tích hợp, dữ liệu, hiệu năng, kiểm thử chấp nhận cùng người dùng, kiểm tra lại sau sửa lỗi.',
+      'Kiểm thử phần mềm tại Thái Nguyên: kế hoạch, kịch bản, kiểm thử chức năng, tích hợp, dữ liệu, hiệu năng, kiểm thử chấp nhận cùng người dùng.',
     keyword: 'kiểm thử phần mềm Thái Nguyên',
     h1: 'Kiểm thử phần mềm tại Thái Nguyên',
     lead: 'Phần mềm được báo là xong nhưng người dùng vừa dùng đã gặp lỗi, số liệu báo cáo không khớp. Kiểm thử theo kịch bản trước khi nghiệm thu cho chủ đầu tư biết phần mềm đạt đến đâu, lỗi nào phải sửa trước khi dùng thật.',
