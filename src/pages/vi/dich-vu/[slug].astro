@@ -122,6 +122,24 @@ const faqLd = {
     </div>
   </section>
 
+  {
+    service.audiences && (
+      <section class="sv-who" aria-labelledby={service.audiences.heading}>
+        <div class="container">
+          <h2 id={service.audiences.heading}>{service.audiences.title}</h2>
+          <div class="sv-who-grid">
+            {service.audiences.groups.map((g) => (
+              <article>
+                <h3>{g.name}</h3>
+                <p>{g.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <section class="sv-items" aria-labelledby="sv-items-title">
     <div class="container">
       <h2 id="sv-items-title">KIT làm những việc gì</h2>
@@ -380,6 +398,36 @@ const faqLd = {
     content: counter(w);
     font-weight: 800;
     color: var(--color-primary);
+  }
+
+  /* Who: nhóm đơn vị KIT phục vụ. Máy tính 2 x 2, điện thoại 1 cột. */
+  .sv-who {
+    padding: 0 0 clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .sv-who-grid {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .sv-who-grid article {
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .sv-who-grid h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.08rem;
+  }
+
+  .sv-who-grid p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.95rem;
   }
 
   /* Items: numbered columns, no boxes */
@@ -744,7 +792,8 @@ const faqLd = {
       display: none;
     }
 
-    .sv-items-grid {
+    .sv-items-grid,
+    .sv-who-grid {
       grid-template-columns: 1fr;
       gap: 1.25rem;
     }
