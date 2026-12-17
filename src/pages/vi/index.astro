@@ -299,9 +299,18 @@ const models = [
   }
 
   /* Desktop: photo sits right of the copy so text never covers the people */
+  .hh-copy {
+    max-width: 600px;
+  }
+
   @media (min-width: 861px) {
     .hh {
       background: #fff;
+    }
+
+    /* Ảnh bắt đầu ở 48% bề ngang: chữ phải dừng trước đó (lỗi đè ảnh ở 861–1250px). */
+    .hh-copy {
+      max-width: min(600px, calc(48vw - 4rem));
     }
 
     .hh-media {
@@ -321,10 +330,6 @@ const models = [
     position: relative;
     z-index: 1;
     padding: 3.5rem 0;
-  }
-
-  .hh-copy {
-    max-width: 600px;
   }
 
   .hh-kicker {
