@@ -2,6 +2,9 @@
  * Public traffic stats for /api/stats/
  * Prefers Cloudflare Web Analytics (RUM), then Zone Analytics, then Worker KV counters.
  * Env: CF_API_TOKEN, CF_ACCOUNT_ID (optional), STATS_KV (optional binding)
+ *
+ * Views per page come only from Web Analytics (requestPath). Page titles come from
+ * /_stats/page-titles.json, written at build time by the integration in astro.config.mjs.
  */
 
 const HOST = 'kittech.vn';
@@ -69,7 +72,80 @@ function sumDays(days, n) {
   };
 }
 
-function payloadFromDays(days, source) {
+/** The stats pages themselves are not counted in the per-page table. */
+const STATS_PAGE = /^\/(vi|en)\/(thong-ke|stats)\//;
+const TOP_PAGES_LIMIT = 200;
+
+function normPath(raw) {
+  let path = String(raw || '/');
+  if (!path.startsWith('/')) path = `/${path}`;
+  if (!/\.[a-z0-9]+$/i.test(path) && !path.endsWith('/')) path = `${path}/`;
+  return path;
+}
+
+/** Merge rows that differ only by the trailing slash; most viewed first. */
+function mergePages(groups = [], titles = {}) {
+  const byPath = new Map();
+  for (const g of groups) {
+    const path = normPath(g.dimensions?.requestPath);
+    if (STATS_PAGE.test(path)) continue;
+    const row = byPath.get(path) || { path, title: titles[path] || '', pageViews: 0, entries: 0 };
+    row.pageViews += g.count ?? 0;
+    row.entries += g.sum?.visits ?? 0;
+    byPath.set(path, row);
+  }
+  return [...byPath.values()].sort((a, b) => b.pageViews - a.pageViews || b.entries - a.entries);
+}
+
+async function fetchRumTopPages(token, accountTag, siteTag, titles) {
+  const dates = dayRange(30);
+  const fields = (alias, since) =>
+    `${alias}: rumPageloadEventsAdaptiveGroups(
+            limit: ${TOP_PAGES_LIMIT}
+            filter: { siteTag: $siteTag, date_geq: ${since} }
+            orderBy: [count_DESC]
+          ) {
+            count
+            sum { visits }
+            dimensions { requestPath }
+          }`;
+  const query = `query($accountTag: string, $siteTag: string, $today: Date, $since7: Date, $since30: Date) {
+      viewer {
+        accounts(filter: { accountTag: $accountTag }) {
+          ${fields('today', '$today')}
+          ${fields('d7', '$since7')}
+          ${fields('d30', '$since30')}
+        }
+      }
+    }`;
+  const data = await graphql(token, query, {
+    accountTag,
+    siteTag,
+    today: dates[dates.length - 1],
+    since7: dates[dates.length - 7],
+    since30: dates[0],
+  });
+  const acc = data?.viewer?.accounts?.[0] || {};
+  return {
+    today: mergePages(acc.today, titles),
+    last7Days: mergePages(acc.d7, titles),
+    last30Days: mergePages(acc.d30, titles),
+  };
+}
+
+async function loadPageTitles(env, requestUrl) {
+  if (!env.ASSETS) return {};
+  try {
+    const res = await env.ASSETS.fetch(new URL('/_stats/page-titles.json', requestUrl));
+    if (!res.ok) return {};
+    const data = await res.json();
+    return data && typeof data === 'object' ? data : {};
+  } catch {
+    return {};
+  }
+}
+
+function payloadFromDays(days, source, pages = null) {
   const today = days[days.length - 1] || { date: ymd(new Date()), requests: 0, pageViews: 0, visitors: 0 };
   return {
     ok: true,
@@ -85,6 +161,7 @@ function payloadFromDays(days, source) {
     last7Days: sumDays(days, 7),
     last30Days: sumDays(days, 30),
     series: days,
+    pages,
   };
 }
 
@@ -265,7 +342,7 @@ export async function handleStatsApi(request, env) {
   }
 
   const cache = caches.default;
-  const cacheKey = new Request(new URL('/api/stats/cache-v2', request.url).toString(), request);
+  const cacheKey = new Request(new URL('/api/stats/cache-v3', request.url).toString(), request);
   const cached = await cache.match(cacheKey);
   if (cached) return cached;
 
@@ -277,7 +354,14 @@ export async function handleStatsApi(request, env) {
       const accountTag = await resolveAccountId(token, env);
       const siteTag = await resolveSiteTag(token, accountTag);
       const days = await fetchRumDays(token, accountTag, siteTag);
-      const response = json(payloadFromDays(days, 'web_analytics'));
+      // The per-page table is extra: if it fails, the totals still show.
+      let pages = null;
+      try {
+        pages = await fetchRumTopPages(token, accountTag, siteTag, await loadPageTitles(env, request.url));
+      } catch (err) {
+        console.error('[stats] pages', err instanceof Error ? err.message : String(err));
+      }
+      const response = json(payloadFromDays(days, 'web_analytics', pages));
       try {
         await cache.put(cacheKey, response.clone());
       } catch {

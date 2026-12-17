@@ -1,6 +1,50 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { PRIVACY_POLICY_DRAFT } from './src/lib/consent.ts';
+
+/**
+ * Writes dist/_stats/page-titles.json ({ "/vi/…/": "Tiêu đề" }) so the stats page
+ * can show page titles instead of bare paths (read by workers/stats-api.mjs).
+ */
+function pageTitles() {
+  const decode = (t) =>
+    t
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#0?39;|&apos;/g, "'")
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+  return {
+    name: 'kit-page-titles',
+    hooks: {
+      'astro:build:done': async ({ dir, pages }) => {
+        const titles = {};
+        for (const { pathname } of pages) {
+          const trimmed = pathname.replace(/^\/+|\/+$/g, '');
+          const rel = trimmed ? `${trimmed}/` : '';
+          const path = `/${rel}`;
+          let html;
+          try {
+            html = await readFile(new URL(`${rel}index.html`, dir), 'utf8');
+          } catch {
+            continue;
+          }
+          const m = html.match(/<title>([^<]*)<\/title>/i);
+          if (!m) continue;
+          const title = decode(m[1])
+            .replace(/\s+[—–|-]\s+KIT Technology\s*$/, '')
+            .trim();
+          if (!title || title.startsWith('Redirecting to')) continue;
+          titles[path] = title;
+        }
+        await mkdir(new URL('_stats/', dir), { recursive: true });
+        await writeFile(new URL('_stats/page-titles.json', dir), JSON.stringify(titles));
+      },
+    },
+  };
+}
 
 /** Priority / changefreq hints for Google (VI indexable URLs only). */
 function sitemapItem(page) {
@@ -46,6 +90,7 @@ export default defineConfig({
   // Accept both /en and /en/ in local preview; Workers still 301 → trailing slash in prod.
   trailingSlash: 'ignore',
   integrations: [
+    pageTitles(),
     sitemap({
       // EN pages are noindex — keep them out of the sitemap.
       // Match path prefixes only: a bare '/en' substring also hits /vi/blog/engineering/
