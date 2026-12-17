@@ -51,7 +51,7 @@ Nếu nhà thuốc đang sử dụng phần mềm cũ hoặc file Excel, quá tr
 ### 2. Thiết lập quy trình vận hành và phân quyền
 Novixa cho phép tùy chỉnh linh hoạt các luồng công việc để phù hợp với từng quy mô nhà thuốc:
 * **Cấu hình phân quyền:** Phân rõ vai trò của Quản lý chuỗi, Dược sĩ chủ trì, Dược sĩ bán hàng, và Nhân viên kiểm kho. Điều này bảo mật thông tin giá vốn và hạn chế thao tác sai lệch.
-* **Tích hợp cổng liên thông:** Tích hợp tài khoản Cơ sở dữ liệu Dược quốc gia để tự động đồng bộ đơn thuốc bán ra theo quy định của Bộ Y tế.
+* **Kết nối dữ liệu dược:** Nếu nhà thuốc cần, cài đặt tài khoản Hệ thống Cơ sở dữ liệu về dược để gửi dữ liệu nhập, bán thuốc từ phần mềm.
 * **Thiết lập thuật toán AI:** Cấu hình các ngưỡng cảnh báo tồn kho tối thiểu/tối đa, cảnh báo thuốc sắp hết hạn (FEFO - First Expired, First Out) và gợi ý bán hàng kèm (up-selling/cross-selling) dựa trên hành vi người tiêu dùng.
 
 ## Giai đoạn 3: Đào tạo nhân sự và vận hành thử nghiệm (Pilot)

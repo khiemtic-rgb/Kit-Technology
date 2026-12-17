@@ -35,9 +35,9 @@ Trước khi áp dụng công nghệ số, doanh nghiệp cần nắm vững cá
 
 ### 2. Phương pháp phân tích ABC (ABC Analysis)
 Phương pháp này phân loại hàng tồn kho thành ba nhóm dựa trên giá trị và mức độ tiêu thụ:
-*   **Nhóm A:** Chiếm khoảng 70-80% giá trị nhưng chỉ chiếm 10-20% số lượng. Nhóm này cần được giám sát chặt chẽ, kiểm kho thường xuyên và dự báo nhu cầu chính xác.
-*   **Nhóm B:** Chiếm khoảng 15-20% giá trị và 30% số lượng. Cần quản lý ở mức độ trung bình.
-*   **Nhóm C:** Chiếm giá trị rất thấp (5-10%) nhưng chiếm tới 50% số lượng. Có thể quản lý lỏng hơn, đặt hàng với số lượng lớn để giảm chi phí giao dịch.
+*   **Nhóm A:** Ít mã hàng nhưng chiếm phần lớn giá trị tồn kho. Nhóm này cần được giám sát chặt chẽ, kiểm kho thường xuyên và dự báo nhu cầu chính xác.
+*   **Nhóm B:** Số mã hàng và giá trị ở mức trung bình. Cần quản lý ở mức độ trung bình.
+*   **Nhóm C:** Nhiều mã hàng nhưng giá trị nhỏ. Có thể quản lý lỏng hơn, đặt hàng với số lượng lớn để giảm chi phí giao dịch.
 
 ### 3. Thiết lập mức tồn kho tối thiểu (Safety Stock) và Điểm đặt hàng lại (Reorder Point)
 Tồn kho an toàn là lượng hàng dự phòng để tránh rủi ro đứt hàng khi có biến động đột xuất từ thị trường hoặc nhà cung cấp. Điểm đặt hàng lại là mốc số lượng mà khi hàng tồn kho chạm đến, hệ thống sẽ tự động đưa ra cảnh báo hoặc tạo đơn mua hàng mới.

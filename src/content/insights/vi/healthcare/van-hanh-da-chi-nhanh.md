@@ -60,7 +60,7 @@ Novixa không đơn thuần là một phần mềm quản lý bán hàng (POS), 
 * **Quản lý kho thông minh theo Lô & Hạn sử dụng:** Theo dõi chi tiết từng lô hàng, cảnh báo sớm thuốc cận date theo nhiều cấp độ và tự động đề xuất phương án xử lý hàng tồn.
 * **Hệ thống phân quyền đa cấp:** Phân quyền chi tiết tới từng vai trò: Chủ chuỗi, Quản lý vùng, Dược sĩ trưởng, Dược sĩ bán hàng. Đảm bảo an toàn dữ liệu và tính minh bạch trong vận hành.
 * **Kết nối đa kênh & Chăm sóc khách hàng tập trung:** Tích hợp dữ liệu khách hàng (CRM) dùng chung cho toàn hệ thống. Khách hàng tích điểm tại chi nhánh A hoàn toàn có thể sử dụng điểm thưởng để mua sắm tại chi nhánh B.
-* **Sẵn sàng kết nối dữ liệu Dược quốc gia:** Đảm bảo tuân thủ đầy đủ các quy định pháp lý của Bộ Y tế về quản lý và liên thông đơn thuốc điện tử.
+* **Kết nối dữ liệu dược:** Có chức năng kết nối Hệ thống Cơ sở dữ liệu về dược, nhà thuốc bật khi cần.
 
 ## Lộ trình 4 bước chuyển đổi mô hình vận hành đa chi nhánh
 

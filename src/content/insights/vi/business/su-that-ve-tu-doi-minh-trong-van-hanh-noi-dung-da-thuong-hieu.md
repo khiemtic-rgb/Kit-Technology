@@ -1,6 +1,6 @@
 ---
 title: "Sự thật về tự dối mình trong vận hành nội dung đa thương hiệu"
-description: "Thay đổi tư duy làm nội dung đa brand thay vì tự dối mình bằng việc copy-paste bài viết. Tìm hiểu cách vận hành nội dung chuẩn Brand Brain cùng KIT Te"
+description: "Copy một bài cho mọi thương hiệu là tự dối mình. Cách vận hành nội dung đa thương hiệu: một ý tưởng lõi, mỗi thương hiệu một góc nhìn và giọng riêng."
 locale: vi
 category: business
 section: insights

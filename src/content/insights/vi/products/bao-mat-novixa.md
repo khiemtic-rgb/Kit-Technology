@@ -65,7 +65,7 @@ Hạ tầng đám mây được chọn theo tiêu chí ổn định và sẵn s�
 Bảo mật không chỉ là câu chuyện kỹ thuật, mà còn là cam kết pháp lý. KIT Technology phát triển Novixa nhằm hỗ trợ các nhà thuốc trong việc tuân thủ:
 
 *   **Tuân thủ Nghị định 13/2023/NĐ-CP:** Novixa hỗ trợ nhà thuốc thu thập, xử lý và lưu trữ dữ liệu người mua thuốc đúng quy trình pháp luật. Các tính năng như xin chấp thuận xử lý dữ liệu, quyền xóa dữ liệu cá nhân hay quyền xuất dữ liệu của khách hàng đều được tích hợp sẵn trong quy trình nghiệp vụ.
-*   **Kết nối an toàn với Cơ sở dữ liệu Dược quốc gia:** Việc liên thông dữ liệu đơn thuốc quốc gia là bắt buộc đối với nhà thuốc GPP. Novixa sử dụng kênh kết nối mã hóa an toàn do Bộ Y tế quy định, đảm bảo dữ liệu gửi đi chính xác, không bị can thiệp hay giả mạo trên đường truyền.
+*   **Kết nối Hệ thống Cơ sở dữ liệu về dược:** Liên thông dữ liệu dược thực hiện theo quy định hiện hành. Novixa gửi dữ liệu qua kết nối có mã hóa.
 
 ## Trách nhiệm chung: Hướng dẫn thực hành an toàn thông tin cho nhà thuốc
 

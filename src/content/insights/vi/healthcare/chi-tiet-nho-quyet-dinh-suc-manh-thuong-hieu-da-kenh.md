@@ -1,6 +1,6 @@
 ---
 title: "Chi tiết nhỏ quyết định sức mạnh thương hiệu đa kênh"
-description: "Chi tiết nhỏ quyết định sức mạnh thương hiệu đa kênh: Sự cẩn trọng trong từng quy trình nội dung giúp doanh nghiệp vận hành mượt mà và giữ vững bản sắ"
+description: "Cẩn trọng trong từng bước làm nội dung giúp doanh nghiệp vận hành trơn tru và giữ bản sắc thương hiệu trên mọi kênh."
 locale: vi
 category: healthcare
 section: insights

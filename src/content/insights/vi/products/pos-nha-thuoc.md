@@ -31,7 +31,7 @@ Một phần mềm POS nhà thuốc chuyên sâu chính là hạ tầng công ng
 Để đáp ứng đầy đủ nghiệp vụ ngành Dược và tuân thủ pháp lý, một hệ thống POS nhà thuốc tiêu chuẩn cần sở hữu các nhóm tính năng quan trọng sau:
 
 ### 1. Quản lý danh mục dược phẩm và quy đổi đơn vị linh hoạt
-* **Cơ sở dữ liệu thuốc dùng chung:** Tích hợp sẵn hàng chục nghìn mã thuốc, biệt dược, hoạt chất, hàm lượng, nhà sản xuất và nước sản xuất theo danh mục chuẩn của Bộ Y tế.
+* **Cơ sở dữ liệu thuốc dùng chung:** Tra cứu thuốc theo tên, hoạt chất, hàm lượng, nhà sản xuất và nước sản xuất từ danh mục thuốc dùng chung.
 * **Quy đổi đa đơn vị tính:** Tự động thiết lập tỷ lệ quy đổi (ví dụ: 1 Hộp = 10 Vỉ = 100 Viên) và tự động trừ tồn kho chính xác theo từng đơn vị bán lẻ.
 
 ### 2. Quản lý lô, hạn dùng và nguyên tắc FEFO
@@ -39,9 +39,8 @@ Một phần mềm POS nhà thuốc chuyên sâu chính là hạ tầng công ng
 * Cảnh báo tự động các lô hàng sắp hết hạn trước 3, 6 hoặc 9 tháng để nhà thuốc có kế hoạch xả hàng hoặc trả lại nhà cung cấp.
 * Tự động gợi ý xuất kho các lô có hạn dùng ngắn hơn trước (nguyên tắc FEFO) khi bán hàng.
 
-### 3. Liên thông Cục Quản lý Dược (Cơ sở dữ liệu Dược Quốc gia)
-* Tự động đồng bộ hóa đơn bán hàng và thông tin nhập kho lên hệ thống của Bộ Y tế chỉ với một thao tác.
-* Tra cứu mã liên thông, kê đơn thuốc điện tử đúng quy định pháp luật mà không cần thao tác bổ sung trên các cổng độc lập.
+### 3. Kết nối Hệ thống Cơ sở dữ liệu về dược
+* Có chức năng kết nối Hệ thống Cơ sở dữ liệu về dược để gửi dữ liệu nhập, bán thuốc từ phần mềm, nhà thuốc bật khi cần.
 
 ### 4. Bán hàng nhanh chóng và quản lý đơn thuốc
 * Tích hợp máy quét mã vạch giúp tìm kiếm sản phẩm và thanh toán trong vài giây.
@@ -65,7 +64,7 @@ Không dừng lại ở các tính năng POS truyền thống, Novixa mang đế
 
 ### Kiến trúc Cloud-native hiện đại và an toàn
 * **Truy cập mọi lúc, mọi nơi:** Chủ nhà thuốc có thể theo dõi doanh thu, tồn kho và hoạt động bán hàng realtime ngay trên điện thoại di động mà không cần có mặt tại quầy.
-* **Đồng bộ đa chi nhánh:** Dễ dàng mở rộng từ 1 nhà thuốc lên chuỗi 10, 50 hay 100 nhà thuốc. Dữ liệu kho hàng, giá bán, chương trình khuyến mãi và thông tin khách hàng được đồng bộ tập trung.
+* **Đồng bộ đa chi nhánh:** Mở rộng từ 1 nhà thuốc lên nhiều cơ sở. Dữ liệu kho hàng, giá bán, chương trình khuyến mãi và thông tin khách hàng được đồng bộ tập trung.
 * **Bảo mật chuẩn y tế:** Dữ liệu bệnh án và lịch sử giao dịch được mã hóa an toàn, đáp ứng các tiêu chuẩn bảo vệ dữ liệu y tế khắt khe.
 
 ## Tối ưu quy trình vận hành nhà thuốc chuẩn GPP với POS Novixa

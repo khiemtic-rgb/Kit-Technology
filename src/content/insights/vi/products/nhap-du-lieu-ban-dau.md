@@ -94,7 +94,7 @@ Trong thực tế vận hành, việc nhập dữ liệu ban đầu thường g�
 
 Khác biệt lớn nhất của Novixa so với các phần mềm truyền thống là việc ứng dụng Trí tuệ nhân tạo (AI) vào quá trình quản trị và khởi tạo dữ liệu. Nhờ đó, công đoạn nhập dữ liệu ban đầu vốn tốn nhiều tuần lễ có thể rút ngắn xuống chỉ còn vài ngày.
 
-1. **Cơ sở dữ liệu dược thông minh có sẵn:** Novixa tích hợp sẵn danh mục hàng chục ngàn loại thuốc chuẩn hóa theo Cục Quản lý Dược. Khi người dùng gõ tên thuốc hoặc quét mã vạch, hệ thống sẽ tự động điền các thông tin như hoạt chất, đường dùng, hàm lượng, giúp tiết kiệm thời gian nhập tay.
+1. **Cơ sở dữ liệu dược thông minh có sẵn:** Novixa có danh mục thuốc dùng chung để tra cứu. Khi người dùng gõ tên thuốc hoặc quét mã vạch, hệ thống sẽ tự động điền các thông tin như hoạt chất, đường dùng, hàm lượng, giúp tiết kiệm thời gian nhập tay.
 2. **Công nghệ OCR bóc tách hóa đơn nhập hàng:** Đối với hàng hóa mới nhập về, dược sĩ chỉ cần chụp ảnh hóa đơn VAT hoặc phiếu giao hàng. Công nghệ OCR (Nhận dạng ký tự quang học) của AI sẽ tự động đọc tên thuốc, số lô, hạn dùng, giá nhập và gợi ý đưa thẳng vào danh mục kho.
 3. **Cảnh báo thông minh khi phát hiện bất thường:** Trong quá trình nhập dữ liệu tồn kho đầu kỳ, nếu người dùng nhập sai lệch giá bán thấp hơn giá nhập, hoặc hạn sử dụng rơi vào quá khứ, AI của Novixa sẽ ngay lập tức phát cảnh báo để ngăn chặn rủi ro dữ liệu sai.
 

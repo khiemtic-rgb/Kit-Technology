@@ -67,7 +67,7 @@ Nhận thấy những khoảng trống lớn trong việc quản lý và chăm s
 Khác biệt với các phần mềm quản lý nhà thuốc truyền thống vốn chỉ tập trung vào việc quản lý kho và thanh toán hóa đơn, Novixa tích hợp sâu sắc tư duy CRM vào từng điểm chạm của quy trình vận hành:
 
 *   **Nhận diện và thấu hiểu khách hàng tức thì:** Novixa giúp dược sĩ dễ dàng ghi nhận thông tin khách hàng ngay tại màn hình bán hàng mà không làm gián đoạn tốc độ thanh toán. Hệ thống tự động gợi ý các sản phẩm bổ sung phù hợp dựa trên đơn thuốc hiện tại của khách.
-*   **Chăm sóc khách hàng tự động qua Zalo ZNS:** Tận dụng sự phổ biến của Zalo tại Việt Nam, Novixa hỗ trợ gửi hóa đơn điện tử, hướng dẫn sử dụng thuốc chi tiết và nhắc lịch uống thuốc hoàn toàn tự động trực tiếp vào Zalo của khách hàng.
+*   **Chăm sóc khách hàng tự động qua Zalo ZNS:** Tận dụng sự phổ biến của Zalo tại Việt Nam, Novixa hỗ trợ gửi hướng dẫn sử dụng thuốc chi tiết và nhắc lịch uống thuốc hoàn toàn tự động trực tiếp vào Zalo của khách hàng.
 *   **Giao diện trực quan, dễ sử dụng:** Chúng tôi hiểu rằng dược sĩ cần tập trung vào chuyên môn y tế chứ không phải thao tác công nghệ phức tạp. Do đó, giao diện CRM của Novixa được tối giản hóa tối đa, giúp mọi nhân viên nhà thuốc có thể làm quen và sử dụng thành thạo chỉ sau vài giờ đào tạo.
 *   **Bảo mật thông tin chuẩn y tế:** Được xây dựng trên nền tảng công nghệ hiện đại của KIT Technology, Novixa áp dụng các biện pháp bảo vệ dữ liệu khách hàng và lịch sử mua thuốc, giúp nhà thuốc xây dựng uy tín vững chắc trong lòng người bệnh.
 

@@ -40,9 +40,9 @@ Novixa — giải pháp phần mềm chuyên biệt dành cho ngành dược do 
 Novixa là giải pháp phần mềm quản lý nhà thuốc dạng SaaS (Software-as-a-Service), được thiết kế dựa trên các chuẩn mực vận hành nhà thuốc đạt chuẩn GPP. Thay vì chỉ là một bảng tính thụ động như Excel, Novixa là một hệ thống quản trị chủ động.
 
 Các tính năng cốt lõi của Novixa bao gồm:
-- **Tự động liên thông Dược Quốc gia**: Đồng bộ hóa dữ liệu hóa đơn nhập/bán hàng lên hệ thống quản lý của Bộ Y tế chỉ với một vài thao tác đơn giản.
+- **Kết nối dữ liệu dược**: Có chức năng kết nối Hệ thống Cơ sở dữ liệu về dược để gửi dữ liệu nhập, bán thuốc, nhà thuốc bật khi cần.
 - **Quản lý tồn kho theo lô và hạn dùng**: Cảnh báo sớm các mặt hàng sắp cận date để nhà thuốc có kế hoạch xả hàng hoặc trả nhà cung cấp.
-- **Tích hợp cơ sở dữ liệu danh mục thuốc chuẩn**: Có sẵn hàng chục nghìn mã thuốc, biệt dược, hoạt chất, giúp việc nhập kho và bán hàng diễn ra nhanh chóng.
+- **Tích hợp cơ sở dữ liệu danh mục thuốc chuẩn**: Có danh mục thuốc dùng chung để tra cứu theo tên, biệt dược, hoạt chất, giúp việc nhập kho và bán hàng diễn ra nhanh chóng.
 - **Bán hàng thông minh và đa nền tảng**: Tích hợp quét mã vạch, tự động quy đổi đơn vị tính (hộp, vỉ, viên), hoạt động trơn tru trên cả máy tính, máy tính bảng và điện thoại.
 
 ## 3. Bảng so sánh chi tiết: Novixa vs. Excel
@@ -54,7 +54,7 @@ Các tính năng cốt lõi của Novixa bao gồm:
 | **Tốc độ bán hàng** | Chậm, phải tìm dòng và nhập thủ công | Nhanh, quét mã vạch hoặc tìm kiếm từ khóa thông minh |
 | **Quản lý Lô & Hạn dùng** | Phụ thuộc vào việc tự lọc thủ công | Tự động cảnh báo thuốc cận date theo thời gian thực |
 | **Quy đổi đơn vị tính** | Phải tự nhân/chia công thức thủ công | Tự động quy đổi (Ví dụ: 1 Hộp = 10 Vỉ = 100 Viên) |
-| **Liên thông Dược Quốc gia** | Không hỗ trợ | Đồng bộ tự động chuẩn quy định Bộ Y tế |
+| **Kết nối dữ liệu dược** | Không hỗ trợ | Có chức năng kết nối, bật khi cần |
 | **Báo cáo doanh thu & Lãi lỗ** | Phải tự tạo công thức, dễ lỗi file | Báo cáo tự động, trực quan, cập nhật tức thời |
 | **Bảo mật & Phân quyền** | Thấp, dễ bị sao chép hoặc sửa dữ liệu | Phân quyền chi tiết (chủ nhà thuốc, dược sĩ bán hàng) |
 | **Sao lưu dữ liệu** | Phụ thuộc vào thiết bị cá nhân | Tự động sao lưu trên đám mây |

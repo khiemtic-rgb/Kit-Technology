@@ -15,7 +15,7 @@ targetWords: 1100
 
 ## Tại sao Zalo OA là kênh chăm sóc khách hàng chiến lược cho doanh nghiệp Việt
 
-Trong bối cảnh chuyển đổi số diễn ra mạnh mẽ tại Việt Nam, việc tiếp cận và duy trì mối quan hệ với khách hàng trên các nền tảng tin nhắn phổ biến đã trở thành yêu cầu bắt buộc. Với hơn 75 triệu người dùng hoạt động hàng tháng, Zalo không chỉ là một ứng dụng nhắn tin cá nhân mà đã phát triển thành một hệ sinh thái kinh doanh toàn diện thông qua Zalo Official Account (Zalo OA).
+Trong bối cảnh chuyển đổi số diễn ra mạnh mẽ tại Việt Nam, việc tiếp cận và duy trì mối quan hệ với khách hàng trên các nền tảng tin nhắn phổ biến đã trở thành yêu cầu bắt buộc. Là ứng dụng nhắn tin quen thuộc với nhiều người Việt, Zalo không chỉ là một ứng dụng nhắn tin cá nhân mà đã phát triển thành một hệ sinh thái kinh doanh toàn diện thông qua Zalo Official Account (Zalo OA).
 
 Đối với các chuỗi bán lẻ, siêu thị và đặc biệt là ngành dược phẩm (nhà thuốc), Zalo OA đóng vai trò là cầu nối trực tiếp giữa thương hiệu và người tiêu dùng. So với các kênh truyền thống như SMS Brandname hay Email Marketing, Zalo OA sở hữu những ưu thế vượt trội:
 
@@ -35,7 +35,7 @@ Mọi tương tác của khách hàng trên Zalo OA từ lịch sử trò chuy�
 ### 2. Tự động hóa các điểm chạm chăm sóc (Automated Customer Touchpoints)
 
 Thay vì phải nhập liệu và gửi tin nhắn thủ công cho từng người, hệ thống được tích hợp API Zalo OA sẽ tự động kích hoạt gửi tin nhắn dựa trên các kịch bản thiết lập sẵn:
-*   Tự động gửi hóa đơn điện tử và xác nhận đơn hàng ngay sau khi thanh toán tại quầy.
+*   Tự động gửi xác nhận đơn hàng ngay sau khi thanh toán tại quầy.
 *   Tự động cập nhật điểm thưởng và hạng thẻ thành viên.
 *   Tự động gửi thông báo lịch giao hàng và mã vận đơn.
 

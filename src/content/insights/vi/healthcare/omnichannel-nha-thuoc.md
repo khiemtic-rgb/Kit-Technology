@@ -54,7 +54,6 @@ Novixa không chỉ dừng lại ở một phần mềm quản lý bán hàng (P
 *   **Đồng bộ tồn kho thông minh:** Tự động cập nhật số lượng tồn kho theo thời gian thực trên tất cả các kênh bán hàng trực tuyến ngay khi có giao dịch phát sinh tại quầy. Hệ thống cảnh báo thông minh các mặt hàng cận date hoặc dưới định mức an toàn.
 *   **Hồ sơ khách hàng hợp nhất (CDP cho nhà thuốc):** Thu thập và chuẩn hóa dữ liệu khách hàng từ mọi điểm chạm. Novixa giúp nhà thuốc phân nhóm khách hàng tự động dựa trên hành vi mua sắm và lịch sử đơn thuốc, từ đó hỗ trợ dược sĩ thực hiện các chiến dịch chăm sóc khách hàng tự động (gợi ý tái mua thuốc định kỳ, chúc mừng sinh nhật, gửi chương trình khuyến mãi cá nhân hóa).
 *   **Hỗ trợ dược sĩ bằng AI:** Tích hợp trợ lý AI giúp tra cứu nhanh tương tác thuốc, liều dùng khuyến cáo và gợi ý các sản phẩm bổ trợ (up-sell/cross-sell) một cách khoa học, nâng cao chất lượng tư vấn của dược sĩ trẻ.
-*   **Kết nối đa nền tảng mượt mà:** Novixa sẵn sàng tích hợp với các hệ thống phổ biến như Zalo ZNS, các sàn TMĐT lớn, và hệ thống hóa đơn điện tử, giúp tối ưu hóa quy trình vận hành từ bước tiếp cận khách hàng đến khi hoàn tất đơn hàng.
 
 ## Lộ Trình Chuyển Đổi Số Cho Nhà Thuốc Vừa Và Nhỏ
 

@@ -73,7 +73,7 @@ Nhiều nhà thuốc truyền thống hiện nay vẫn đang quản lý thông t
 Để chương trình Loyalty đi vào thực tế và mang lại hiệu quả kinh tế rõ rệt, chủ nhà thuốc cần tuân thủ quy trình triển khai bài bản sau:
 
 ### Bước 1: Xác định mục tiêu và ngân sách
-Bạn muốn tăng tần suất mua hàng hay tăng giá trị trung bình trên một đơn hàng? Ngân sách trích cho quỹ Loyalty (chiết khấu, quà tặng) nên dao động trong khoảng từ 1% đến 3% tổng doanh thu để đảm bảo biên lợi nhuận an toàn cho nhà thuốc.
+Bạn muốn tăng tần suất mua hàng hay tăng giá trị trung bình trên một đơn hàng? Hãy đặt trước mức trần ngân sách cho quỹ Loyalty (chiết khấu, quà tặng), tính theo phần trăm doanh thu, và xem lại hằng tháng để không ăn mòn biên lợi nhuận.
 
 ### Bước 2: Thiết lập quy trình thu thập thông tin đơn giản
 Tránh bắt khách hàng điền các tờ khai giấy dài dòng khi họ đang mệt mỏi chờ lấy thuốc. Hãy tối giản hóa quy trình đăng ký thành viên bằng cách chỉ yêu cầu Số điện thoại và Tên. Các thông tin khác như ngày sinh, địa chỉ có thể được cập nhật dần thông qua các tương tác sau đó trên hệ thống Novixa.

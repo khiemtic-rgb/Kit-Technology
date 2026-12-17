@@ -68,7 +68,7 @@ Không còn những bảng biểu Excel khô khan và phức tạp, Novixa cung 
 Tận dụng thế mạnh về AI của KIT Technology, Novixa hỗ trợ phân tích dữ liệu lịch sử bán hàng kết hợp với các yếu tố mùa vụ dịch bệnh để đưa ra dự báo nhu cầu tiêu thụ dược phẩm. Tính năng này giúp nhà thuốc chủ động lên kế hoạch nhập hàng, tối ưu hóa dòng vốn lưu động và giảm thiểu tối đa tình trạng tồn kho quá mức hoặc thiếu hàng.
 
 ### Tự động hóa báo cáo liên thông GPP
-Novixa tích hợp sẵn tính năng đồng bộ dữ liệu tự động lên hệ thống Cổng Dược Quốc gia chỉ với một cú click chuột. Mọi báo cáo xuất - nhập - tồn, báo cáo bán thuốc theo đơn đều được chuẩn hóa theo đúng quy định của Bộ Y tế, giúp nhà thuốc luôn sẵn sàng cho các đợt thanh kiểm tra định kỳ.
+Novixa có chức năng kết nối Hệ thống Cơ sở dữ liệu về dược để gửi dữ liệu nhập, bán thuốc, nhà thuốc bật khi cần. Báo cáo xuất - nhập - tồn và báo cáo bán thuốc theo đơn được lưu sẵn trên phần mềm, giúp nhà thuốc chuẩn bị tốt hơn cho các đợt kiểm tra.
 
 ### Quản lý chuỗi tập trung dễ dàng
 Đối với các chuỗi nhà thuốc, Novixa cho phép tổng hợp báo cáo đa chi nhánh trên một nền tảng duy nhất. Chủ doanh nghiệp có thể so sánh hiệu suất giữa các cửa hàng, luân chuyển hàng hóa tồn kho giữa các chi nhánh một cách linh hoạt để tối ưu hóa hiệu quả sử dụng sản phẩm cận hạn.

@@ -40,7 +40,7 @@ Không đơn thuần là một phần mềm kế toán bán hàng thông thườ
 Novixa Cloud tập trung giải quyết trực diện các điểm nghẽn trong vận hành hằng ngày của dược sĩ và nhà quản lý thông qua bộ tính năng chuyên sâu:
 
 ### Tự động liên thông CSDL Dược Quốc gia
-* Tự động đồng bộ hóa dữ liệu hóa đơn mua vào, bán ra và đơn thuốc điện tử lên hệ thống của Cục Quản lý Dược chỉ với vài cú nhấp chuột.
+* Có chức năng kết nối Hệ thống Cơ sở dữ liệu về dược để gửi dữ liệu nhập, bán thuốc, nhà thuốc bật khi cần.
 * Giảm thiểu tối đa thời gian nhập liệu trùng lặp và loại bỏ các lỗi sai sót do thao tác thủ công.
 
 ### Quản lý tồn kho thông minh & Cảnh báo Hạn sử dụng (FEFO)
@@ -52,9 +52,8 @@ Novixa Cloud tập trung giải quyết trực diện các điểm nghẽn trong
 * **Gợi ý sản phẩm tương đương:** Khi một mặt hàng hết kho, trợ lý AI trên Novixa Cloud sẽ gợi ý các sản phẩm có cùng hoạt chất, hàm lượng hoặc công dụng tương đương để dược sĩ tư vấn cho khách hàng.
 * **Dự báo nhu cầu tồn kho:** Dựa trên dữ liệu bán hàng lịch sử và yếu tố mùa vụ, hệ thống đề xuất số lượng đặt hàng tối ưu, giúp nhà thuốc tránh tình trạng đứt gãy hàng hóa hoặc ngâm vốn quá lâu.
 
-### Bán hàng đa kênh và Tích hợp hóa đơn điện tử
+### Bán hàng tại quầy
 * Hỗ trợ tạo đơn hàng nhanh chóng với giao diện tối ưu cho màn hình cảm ứng tại điểm bán (POS).
-* Tích hợp sẵn với các đơn vị phát hành Hóa đơn điện tử phổ biến và các cổng thanh toán QR code, giúp rút ngắn thời gian chờ đợi của khách hàng.
 
 ## 4. Lợi ích thực tế cho chủ nhà thuốc và chuỗi bán lẻ
 

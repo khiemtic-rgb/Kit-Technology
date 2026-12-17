@@ -1,6 +1,6 @@
 ---
 title: "Đằng Sau Nội Dung Nhất Quán Là Một Hệ Thống Vận Hành Đa Thương Hiệu"
-description: ""
+description: "Nội dung nhất quán trên nhiều thương hiệu cần một hệ thống: tách lõi ý tưởng khỏi lớp thể hiện, tự động hóa có kiểm soát, sản xuất theo hàng đợi."
 locale: vi
 category: products
 section: insights

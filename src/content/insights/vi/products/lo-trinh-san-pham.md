@@ -28,7 +28,7 @@ Mục tiêu tiên quyết của Novixa là giúp các nhà thuốc xử lý các
 Các tính năng trọng tâm bao gồm:
 
 * **Quản lý kho theo lô và hạn dùng (Batch & Expiry Tracking):** Cơ chế cảnh báo sớm cận date nhiều tầng, hỗ trợ kiểm soát chặt chẽ hàng tồn kho và áp dụng nguyên tắc FEFO (First Expired, First Out) tự động.
-* **Liên thông Cơ sở Dữ liệu Dược Quốc gia:** Tích hợp trực tiếp cổng liên thông của Cục Quản lý Dược, tự động đồng bộ hóa đơn nhập/xuất, giảm thiểu tối đa thao tác thủ công và sai sót số liệu.
+* **Kết nối Hệ thống Cơ sở dữ liệu về dược:** Gửi dữ liệu nhập, bán thuốc từ phần mềm, nhà thuốc bật khi cần, giảm thao tác nhập tay.
 * **Điểm bán hàng (POS) tối ưu cho dược phẩm:** Giao diện bán hàng thông minh, hỗ trợ tra cứu tương tác thuốc, hoạt chất, quy cách đóng gói linh hoạt (vỉ, viên, hộp, liều điều trị).
 * **Báo cáo doanh thu và công nợ minh bạch:** Cung cấp hệ thống báo cáo tài chính, tồn kho thời gian thực, hỗ trợ phân quyền chi tiết cho nhân viên và quản lý.
 
