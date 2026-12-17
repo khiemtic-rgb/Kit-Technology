@@ -1,5 +1,6 @@
 /**
- * Nội dung địa phương cho 11 trang dịch vụ (SEO "dịch vụ + Thái Nguyên").
+ * Nội dung địa phương cho các trang dịch vụ (SEO "dịch vụ + Thái Nguyên").
+ * 'ha-tang-thiet-bi', 'dien-nhe-he-thong-thong-minh': tạm ẩn 17/12/2026, giữ nguyên để mở lại.
  *
  * Quy ước:
  * - Chỉ ghi điều đã được xác nhận (Ban Giám đốc, 16/12/2026):
@@ -8,7 +9,7 @@
  *   trước khi đi, đơn vị đồng ý mới khảo sát (câu chốt ngày 16/12/2026, dùng đúng nguyên văn);
  *   KHÔNG ghi con số thời gian có mặt (ghi theo hợp đồng của từng đơn vị);
  *   chưa nêu tên dự án, khách hàng (chờ danh sách đã được đồng ý).
- * - Mỗi trang một đoạn viết riêng cho dịch vụ đó. Không chép một đoạn chung cho 11 trang.
+ * - Mỗi trang một đoạn viết riêng cho dịch vụ đó. Không chép một đoạn chung cho mọi trang.
  * - Từ khóa chính của từng trang nằm ở `keyword` trong services.ts; mỗi từ khóa chỉ một trang.
  */
 import type { ServiceFaq } from './services';
@@ -95,19 +96,20 @@ export const serviceLocal: Record<string, ServiceLocal> = {
     ],
   },
 
+  // Bản cũ (có máy chủ, NAS đặt tại văn phòng): services-archive.ts, CLOUD_LOCAL_V1.
   'cloud-may-chu': {
-    title: 'Máy chủ ở văn phòng và máy chủ thuê ngoài',
-    body: 'Nhiều đơn vị trong tỉnh có cả hai loại máy chủ: một máy đặt ở văn phòng chạy phần mềm kế toán hoặc lưu file chung, và máy chủ thuê ngoài cho website, email. Cả hai cần cùng một người theo dõi, sao lưu và cập nhật. KIT nhận quản trị cả máy chủ đặt tại văn phòng lẫn máy chủ thuê ngoài, đến tận nơi khi việc cần làm tại chỗ.',
+    title: 'Máy chủ thuê ngoài, tài khoản đứng tên đơn vị',
+    body: 'Nhiều đơn vị trong tỉnh có website, email, phần mềm chạy trên máy chủ thuê ở nhiều nơi, mỗi thứ do một người đăng ký. Khi người đó nghỉ, không ai biết mật khẩu hay ngày hết hạn. KIT gom lại thành một danh sách, chuyển tài khoản gốc về đứng tên đơn vị, rồi theo dõi, sao lưu và cập nhật theo lịch.',
     survey: [
-      'Kiểm tra máy chủ, NAS đặt tại văn phòng: nơi đặt, nguồn điện, bộ lưu điện, ổ cứng còn tốt không.',
-      'Liệt kê tên miền, hosting, VPS, email đang dùng và tài khoản quản trị đang đứng tên ai.',
+      'Liệt kê tên miền, hosting, VPS, email đang dùng, nhà cung cấp và ngày hết hạn.',
+      'Xem tài khoản quản trị đang đứng tên ai, ai đang giữ mật khẩu.',
       'Xem dữ liệu đang được sao lưu ở đâu, bao lâu một lần và đã từng thử khôi phục chưa.',
       'Đề xuất cách vận hành và chi phí hằng tháng, hằng năm cho từng hệ thống.',
     ],
     faq: [
       {
-        q: 'Máy chủ đặt tại văn phòng ở Thái Nguyên hỏng ổ cứng thì sao?',
-        a: 'Nếu đã có sao lưu ra nơi khác, KIT khôi phục dữ liệu lên ổ hoặc máy mới. Vì vậy việc đầu tiên khi nhận quản trị là lập sao lưu và thử khôi phục, trước khi có sự cố.',
+        q: 'Máy chủ thuê ngoài gặp sự cố hoặc mất dữ liệu thì sao?',
+        a: 'Nếu đã có bản sao lưu đặt ở nơi khác máy chủ chính, KIT khôi phục lên máy chủ mới. Vì vậy việc đầu tiên khi nhận quản trị là lập sao lưu và thử khôi phục, trước khi có sự cố.',
       },
       {
         q: 'Có cần thuê máy chủ ở nước ngoài không?',
@@ -221,23 +223,87 @@ export const serviceLocal: Record<string, ServiceLocal> = {
     ],
   },
 
+  // Bản cũ (bảo trì máy tính, máy in, ổ cứng): services-archive.ts, BAO_TRI_LOCAL_V1.
   'bao-tri-ho-tro-ky-thuat': {
-    title: 'Bảo trì định kỳ thay vì chờ máy hỏng',
-    body: 'Doanh nghiệp không có người CNTT riêng thường chỉ gọi thợ khi máy đã hỏng. Bảo trì theo hợp đồng thì khác: KIT đến định kỳ, kiểm tra từng máy, ghi sổ thiết bị, xử lý sớm ổ cứng sắp hỏng, máy nhiễm mã độc, phần mềm hết bản quyền. Khi có sự cố, đơn vị gọi một đầu mối duy nhất; thời gian có mặt ghi trong hợp đồng của từng đơn vị.',
+    title: 'Bảo trì phần mềm có người ở ngay trong tỉnh',
+    body: 'Nhiều đơn vị trong tỉnh đang dùng phần mềm do nơi khác làm, nhà cung cấp ở xa hoặc đã ngừng hỗ trợ. Có hợp đồng bảo trì thì đơn vị có một đầu mối ở Thái Nguyên: sửa lỗi, cập nhật phiên bản, hướng dẫn nhân viên tại chỗ khi cần. Thời gian phản hồi ghi trong hợp đồng của từng đơn vị.',
     survey: [
-      'Kiểm kê từng máy tính, máy in, thiết bị mạng: cấu hình, tuổi máy, tình trạng ổ cứng.',
-      'Kiểm tra phần mềm diệt virus, bản cập nhật Windows và bản quyền phần mềm đang dùng.',
-      'Xem cách đơn vị đang sao lưu dữ liệu trên máy nhân viên.',
-      'Đề xuất lịch bảo trì định kỳ và chi phí theo số máy, ghi rõ việc nào làm tại chỗ, việc nào làm từ xa.',
+      'Liệt kê phần mềm đang dùng, phiên bản, ai đang giữ mã nguồn và tài khoản quản trị.',
+      'Ghi lại các lỗi, vướng mắc người dùng đang gặp và các yêu cầu chỉnh sửa còn tồn.',
+      'Xem phần mềm đang được sao lưu, cập nhật thế nào và ai đang hỗ trợ người dùng.',
+      'Đề xuất phạm vi, lịch bảo trì và chi phí, ghi rõ việc nào làm tại chỗ, việc nào làm từ xa.',
     ],
     faq: [
       {
-        q: 'Bảo trì máy tính cho doanh nghiệp ở Thái Nguyên tính chi phí thế nào?',
-        a: 'Thường tính theo số máy và số lần đến định kỳ mỗi tháng hoặc mỗi quý, cộng linh kiện thay thế nếu có. KIT báo giá sau khi kiểm kê thiết bị tại đơn vị.',
+        q: 'Bảo trì phần mềm cho đơn vị ở Thái Nguyên tính chi phí thế nào?',
+        a: 'Thường tính theo số phần mềm, phạm vi bảo trì và số lần hỗ trợ tại chỗ mỗi tháng hoặc mỗi quý. Chỉnh sửa lớn ngoài phạm vi được báo giá riêng. KIT báo giá sau khi kiểm tra hiện trạng.',
       },
       {
-        q: 'Máy hỏng ngoài lịch bảo trì thì sao?',
-        a: 'Đơn vị gọi đầu mối của KIT. Việc xử lý được từ xa thì làm ngay qua điều khiển từ xa; việc cần có mặt thì KIT đến theo thời gian đã ghi trong hợp đồng.',
+        q: 'Phần mềm báo lỗi ngoài lịch bảo trì thì sao?',
+        a: 'Đơn vị gọi đầu mối của KIT. Việc xử lý được từ xa thì làm ngay; việc cần có mặt thì KIT đến theo thời gian đã ghi trong hợp đồng.',
+      },
+    ],
+  },
+
+  'tu-van-lap-du-an-cntt': {
+    title: 'Lập dự án cho cơ quan, đơn vị trong tỉnh',
+    body: 'Hồ sơ dự án tốt bắt đầu từ việc hiểu đúng đơn vị đang làm việc thế nào. KIT đến trụ sở để khảo sát, ngồi với bộ phận sẽ dùng hệ thống và bộ phận kế hoạch, tài chính, rồi mới viết hồ sơ. Với cơ quan nhà nước, KIT đối chiếu thêm với kế hoạch chuyển đổi số của tỉnh và của ngành để dự án không trùng, không lệch.',
+    survey: [
+      'Gặp lãnh đạo và bộ phận chủ trì để chốt mục tiêu, phạm vi, nguồn vốn dự kiến.',
+      'Xem phần mềm, dữ liệu và quy trình đang dùng; ghi lại phần dùng lại được và phần cần làm mới.',
+      'Thu thập văn bản giao nhiệm vụ, kế hoạch của tỉnh, của ngành và các hồ sơ liên quan đã có.',
+      'Thống nhất bước hồ sơ cần lập, lịch làm hồ sơ và lịch trình duyệt dự kiến.',
+    ],
+    faq: [
+      {
+        q: 'Cơ quan ở xã, phường xa trung tâm có được khảo sát tận nơi không?',
+        a: 'Có. KIT khảo sát tận nơi trên toàn tỉnh Thái Nguyên, gồm cả các xã, phường thuộc Bắc Kạn cũ. Lịch đi được hẹn trước để gặp đủ người cần trao đổi.',
+      },
+      {
+        q: 'Lập hồ sơ dự án mất bao lâu?',
+        a: 'Tùy quy mô dự án và bước hồ sơ cần lập. KIT báo lịch cụ thể sau buổi khảo sát. Thời gian thẩm định do cơ quan thẩm định quyết định.',
+      },
+    ],
+  },
+
+  'tu-van-giam-sat-du-an-cntt': {
+    title: 'Có mặt tại nơi triển khai',
+    body: 'Dự án CNTT của cơ quan, đơn vị trong tỉnh thường triển khai ở nhiều nơi: trụ sở, các phòng ban, có khi cả các xã, phường trực thuộc. KIT ở ngay Thái Nguyên nên có mặt được ở các buổi họp, buổi chạy thử và buổi nghiệm thu tại chỗ, không chỉ đọc báo cáo nhà thầu gửi về.',
+    survey: [
+      'Nghiên cứu hợp đồng, thiết kế đã duyệt và kế hoạch triển khai của nhà thầu.',
+      'Gặp chủ đầu tư và nhà thầu để thống nhất cách báo cáo, mốc kiểm tra, đầu mối liên hệ.',
+      'Xem các điểm triển khai và nhóm người dùng sẽ tham gia chạy thử.',
+      'Gửi kế hoạch giám sát và chi phí để chủ đầu tư duyệt.',
+    ],
+    faq: [
+      {
+        q: 'Dự án triển khai ở nhiều xã, phường trong tỉnh có giám sát được không?',
+        a: 'Được. KIT nhận giám sát trên toàn tỉnh Thái Nguyên, gồm cả các xã, phường thuộc Bắc Kạn cũ. Lịch có mặt tại từng điểm ghi trong kế hoạch giám sát.',
+      },
+      {
+        q: 'Chi phí giám sát tính thế nào?',
+        a: 'Theo quy mô, thời gian và phạm vi giám sát của dự án. Với dự án dùng vốn nhà nước, chi phí xác định theo quy định hiện hành và dự toán đã duyệt. KIT báo chi phí sau khi xem hồ sơ dự án.',
+      },
+    ],
+  },
+
+  'tu-van-kiem-thu-phan-mem': {
+    title: 'Kiểm thử cùng người dùng tại đơn vị',
+    body: 'Kiểm thử chấp nhận chỉ có ý nghĩa khi chính người sẽ dùng phần mềm ngồi chạy thử những việc họ làm hằng ngày. KIT ở Thái Nguyên nên tổ chức được các buổi chạy thử ngay tại cơ quan, doanh nghiệp trong tỉnh, hướng dẫn người dùng theo kịch bản và ghi lỗi tại chỗ.',
+    survey: [
+      'Đọc tài liệu yêu cầu, thiết kế và hợp đồng để biết phần mềm phải làm được gì.',
+      'Xem môi trường chạy thử, tài khoản thử và dữ liệu mẫu đơn vị có thể cung cấp.',
+      'Chọn người dùng tham gia kiểm thử chấp nhận theo từng vai trò.',
+      'Gửi kế hoạch, phạm vi kiểm thử và chi phí để đơn vị duyệt.',
+    ],
+    faq: [
+      {
+        q: 'Buổi kiểm thử chấp nhận có tổ chức tại xã, phường được không?',
+        a: 'Được. KIT tổ chức tại trụ sở đơn vị trên toàn tỉnh Thái Nguyên, gồm cả các xã, phường thuộc Bắc Kạn cũ, miễn là có máy tính và mạng để chạy phần mềm.',
+      },
+      {
+        q: 'Kiểm thử phần mềm do đơn vị khác làm được không?',
+        a: 'Được, đó là trường hợp chính của dịch vụ này. Đơn vị cung cấp tài liệu yêu cầu hoặc thiết kế và bản phần mềm để chạy thử.',
       },
     ],
   },

@@ -10,7 +10,15 @@
  */
 import type { IconName } from './icons';
 
-export type ServiceItem = { id: string; title: string; body: string };
+export type ServiceItem = {
+  id: string;
+  title: string;
+  body: string;
+  /** Mục tạm ẩn: không hiện trên trang, không vào dữ liệu cấu trúc. Bỏ cờ để mở lại. */
+  hidden?: boolean;
+  /** Liên kết sang trang dịch vụ khác (đường dẫn trong site). */
+  link?: { href: string; label: string };
+};
 export type ServiceFaq = { q: string; a: string };
 
 export type ServiceGroup = {
@@ -52,6 +60,12 @@ export const SERVICES_PATH = '/vi/dich-vu/';
 export const REQUEST_PATH = '/vi/yeu-cau/';
 export const PROCESS_PATH = '/vi/quy-trinh-hop-tac/';
 
+/** Câu hỏi chung của ba trang tư vấn dự án (lập dự án, giám sát, kiểm thử). */
+const INDEPENDENCE_FAQ: ServiceFaq = {
+  q: 'KIT có vừa làm vừa giám sát không?',
+  a: 'Không. KIT không nhận giám sát hoặc kiểm thử độc lập phần việc do chính KIT triển khai. Dự án dùng ngân sách thực hiện theo quy định về đấu thầu, trong đó có yêu cầu về tính độc lập giữa các nhà thầu.',
+};
+
 export const serviceGroups: ServiceGroup[] = [
   {
     n: '01',
@@ -64,14 +78,14 @@ export const serviceGroups: ServiceGroup[] = [
     status: 'live',
     seoTitle: 'Tư vấn chuyển đổi số Thái Nguyên cho doanh nghiệp, cơ quan',
     seoDescription:
-      'Tư vấn chuyển đổi số tại Thái Nguyên: KIT khảo sát tận nơi, phân tích nghiệp vụ, lập lộ trình và hồ sơ dự án CNTT cho doanh nghiệp, cơ quan trên toàn tỉnh.',
+      'Tư vấn chuyển đổi số tại Thái Nguyên: KIT khảo sát tận nơi, phân tích nghiệp vụ, lập lộ trình theo giai đoạn và so sánh giải pháp cho doanh nghiệp, cơ quan trên toàn tỉnh.',
     keyword: 'tư vấn chuyển đổi số Thái Nguyên',
     h1: 'Tư vấn chuyển đổi số tại Thái Nguyên',
     lead: 'Nhiều đơn vị đã mua phần mềm, thiết bị, nhưng dữ liệu vẫn rời rạc và công việc vẫn chạy bằng giấy, Excel, Zalo. Trước khi đầu tư thêm, cần biết rõ mình đang ở đâu và nên làm gì trước.',
     situations: [
       'Lãnh đạo muốn chuyển đổi số nhưng chưa biết bắt đầu từ việc gì.',
       'Mỗi phòng ban dùng một phần mềm riêng, số liệu không khớp nhau.',
-      'Cần lập dự án CNTT để trình duyệt, nhưng chưa có người viết hồ sơ kỹ thuật.',
+      'Có kế hoạch đầu tư CNTT nhưng chưa rõ nên làm phần nào trước, phần nào sau.',
       'Nhận được nhiều báo giá giải pháp khác nhau, không biết so sánh thế nào.',
       'Đã đầu tư hệ thống nhưng người dùng không dùng, hoặc dùng không hết.',
     ],
@@ -103,8 +117,9 @@ export const serviceGroups: ServiceGroup[] = [
       },
       {
         id: 'bao-cao-kinh-te-ky-thuat',
-        title: 'Lập báo cáo kinh tế kỹ thuật dự án CNTT',
-        body: 'Phối hợp lập hồ sơ dự án CNTT theo yêu cầu của đơn vị: hiện trạng, sự cần thiết, giải pháp kỹ thuật, khái toán. Phần cần chứng chỉ hành nghề do đơn vị tư vấn có đủ điều kiện thực hiện.',
+        title: 'Chuyển sang lập dự án CNTT',
+        body: 'Khi lộ trình cần thành dự án để trình duyệt, việc lập hồ sơ được làm theo dịch vụ tư vấn lập dự án CNTT.',
+        link: { href: '/vi/dich-vu/tu-van-lap-du-an-cntt/', label: 'Tư vấn lập dự án CNTT' },
       },
       {
         id: 'lua-chon-giai-phap',
@@ -116,7 +131,7 @@ export const serviceGroups: ServiceGroup[] = [
       { title: "Trao đổi mục tiêu", body: "Lãnh đạo nói rõ muốn giải quyết việc gì, ngân sách và thời gian dự kiến." },
       { title: "Khảo sát hiện trạng", body: "Xem thiết bị, phần mềm, dữ liệu và cách các phòng ban đang làm việc thật." },
       { title: "Đề xuất lộ trình", body: "Xếp việc theo thứ tự ưu tiên, chia giai đoạn, kèm khái toán và các phương án để so sánh." },
-      { title: "Bàn giao và đồng hành", body: "Trình bày kết quả, hỗ trợ đơn vị chọn nhà cung cấp hoặc lập hồ sơ trình duyệt nếu cần." },
+      { title: "Bàn giao và đồng hành", body: "Trình bày kết quả, hỗ trợ đơn vị chọn nhà cung cấp hoặc chuyển sang lập dự án nếu cần." },
     ],
     deliverables: [
       "Biên bản khảo sát hiện trạng.",
@@ -124,7 +139,7 @@ export const serviceGroups: ServiceGroup[] = [
       "Lộ trình theo giai đoạn kèm khái toán.",
       "Bảng so sánh các phương án theo cùng tiêu chí.",
     ],
-    related: ['phan-mem-ung-dung', 'so-hoa-du-lieu', 'dao-tao-chuyen-giao'],
+    related: ['tu-van-lap-du-an-cntt', 'phan-mem-ung-dung', 'so-hoa-du-lieu'],
     faq: [
       {
         q: 'Đơn vị nhỏ có cần tư vấn chuyển đổi số không?',
@@ -137,6 +152,253 @@ export const serviceGroups: ServiceGroup[] = [
       {
         q: 'Khảo sát hiện trạng mất bao lâu?',
         a: 'Tùy quy mô và số địa điểm. KIT báo thời gian cụ thể sau buổi trao đổi đầu tiên.',
+      },
+    ],
+  },
+
+  /*
+   * Ba trang tư vấn dự án CNTT (thêm 17/12/2026).
+   * Văn bản hiện hành: Nghị định 224/2026/NĐ-CP, hiệu lực 01/7/2026. Đã đối chiếu tên Điều 42–48 trên văn bản
+   * (thiết kế dự án, chủ trương đầu tư, quyết định đầu tư, nội dung BCNCKT / BC KT-KT, thiết kế cơ sở, thiết kế chi tiết,
+   * yêu cầu kỹ thuật phần mềm nội bộ). Chưa đối chiếu được Điều 55 (giám sát, kiểm thử) và Điều 90–91, nên trang
+   * giám sát và kiểm thử chỉ ghi "theo quy định hiện hành". Không dẫn NĐ 73/2019, 82/2024, 45/2026.
+   * Không ghi kiểm thử xâm nhập, đánh giá an toàn thông tin hay chứng nhận phần mềm. Không cam kết dự án được duyệt.
+   */
+  {
+    n: '13',
+    slug: 'tu-van-lap-du-an-cntt',
+    label: 'Lập dự án CNTT',
+    name: 'Tư vấn lập dự án CNTT',
+    short: 'Khảo sát nhu cầu, báo cáo chủ trương, báo cáo khả thi, thiết kế, khái toán và dự toán',
+    icon: 'document',
+    status: 'live',
+    seoTitle: 'Tư vấn lập dự án CNTT Thái Nguyên: báo cáo, thiết kế, dự toán',
+    seoDescription:
+      'Tư vấn lập dự án CNTT tại Thái Nguyên: khảo sát nhu cầu, báo cáo đề xuất chủ trương đầu tư, báo cáo nghiên cứu khả thi hoặc kinh tế - kỹ thuật, thiết kế, khái toán, dự toán.',
+    keyword: 'tư vấn lập dự án CNTT Thái Nguyên',
+    h1: 'Tư vấn lập dự án CNTT tại Thái Nguyên',
+    lead: 'Dự án CNTT dùng vốn nhà nước phải qua nhiều bước hồ sơ trước khi được triển khai. Hồ sơ thiếu căn cứ hoặc viết chung chung thường bị yêu cầu sửa khi thẩm định, làm chậm cả kế hoạch của đơn vị.',
+    situations: [
+      'Đơn vị được giao chuẩn bị dự án CNTT nhưng không có người viết hồ sơ kỹ thuật.',
+      'Có ý tưởng đầu tư nhưng chưa rõ quy mô, phạm vi và mức kinh phí.',
+      'Cần báo cáo đề xuất chủ trương đầu tư để trình cấp có thẩm quyền.',
+      'Hồ sơ đã nộp nhận ý kiến thẩm định, cần chỉnh sửa và giải trình.',
+      'Cần khái toán, dự toán có căn cứ, không chỉ là bảng báo giá của nhà cung cấp.',
+    ],
+    items: [
+      {
+        id: 'khao-sat-nhu-cau',
+        title: 'Khảo sát và xác định nhu cầu',
+        body: 'Khảo sát hiện trạng, quy trình và dữ liệu; làm rõ mục tiêu, phạm vi, người dùng và các hệ thống phải kết nối.',
+      },
+      {
+        id: 'bao-cao-chu-truong',
+        title: 'Báo cáo đề xuất chủ trương đầu tư',
+        body: 'Sự cần thiết đầu tư, mục tiêu, quy mô, sơ bộ tổng mức đầu tư và thời gian thực hiện, để cấp có thẩm quyền xem xét chủ trương.',
+      },
+      {
+        id: 'bao-cao-kha-thi',
+        title: 'Báo cáo nghiên cứu khả thi hoặc báo cáo kinh tế - kỹ thuật',
+        body: 'Giải pháp kỹ thuật, phương án triển khai, tổng mức đầu tư và hiệu quả dự kiến. Dự án thiết kế một bước lập báo cáo kinh tế - kỹ thuật.',
+      },
+      {
+        id: 'thiet-ke',
+        title: 'Thiết kế cơ sở, thiết kế chi tiết',
+        body: 'Kiến trúc hệ thống, chức năng, dữ liệu, kết nối và yêu cầu kỹ thuật của phần mềm, lập theo một bước hoặc hai bước tùy quy mô dự án.',
+      },
+      {
+        id: 'khai-toan-du-toan',
+        title: 'Khái toán, dự toán',
+        body: 'Tính chi phí theo khối lượng và đơn giá có nguồn, ghi rõ căn cứ của từng khoản để người thẩm định kiểm tra lại được.',
+      },
+      {
+        id: 'giai-trinh-tham-dinh',
+        title: 'Giải trình, chỉnh sửa theo ý kiến thẩm định',
+        body: 'Lập bảng tiếp thu từng ý kiến: đã sửa ở đâu, giữ nguyên thì vì sao; chỉnh hồ sơ theo các ý kiến đó.',
+      },
+    ],
+    note: 'Hồ sơ được lập theo Nghị định 224/2026/NĐ-CP quy định chi tiết Luật Chuyển đổi số (hiệu lực từ 01/7/2026), các Điều 42–48 về thiết kế dự án, chủ trương đầu tư, báo cáo nghiên cứu khả thi, báo cáo kinh tế - kỹ thuật, thiết kế cơ sở và thiết kế chi tiết. Phần việc cần điều kiện năng lực hoặc chứng chỉ theo quy định do tổ chức, cá nhân đủ điều kiện thực hiện. Việc phê duyệt dự án do cơ quan có thẩm quyền quyết định.',
+    steps: [
+      { title: 'Khảo sát', body: 'Gặp lãnh đạo và bộ phận sẽ dùng hệ thống, xem hiện trạng, dữ liệu và văn bản giao nhiệm vụ.' },
+      { title: 'Chốt phạm vi và phương án', body: 'Thống nhất mục tiêu, quy mô, bước hồ sơ cần lập và các phương án để so sánh.' },
+      { title: 'Lập hồ sơ', body: 'Viết báo cáo, thiết kế, khái toán hoặc dự toán; đơn vị đọc và góp ý trước khi trình.' },
+      { title: 'Trình và giải trình', body: 'Tiếp thu ý kiến thẩm định, chỉnh sửa hồ sơ và lập bảng giải trình.' },
+    ],
+    deliverables: [
+      'Biên bản khảo sát.',
+      'Bộ hồ sơ dự án theo bước đơn vị cần trình.',
+      'Bảng khái toán hoặc dự toán, ghi rõ căn cứ từng khoản.',
+      'Bảng tiếp thu, giải trình ý kiến thẩm định.',
+    ],
+    related: ['tu-van-chuyen-doi-so', 'tu-van-giam-sat-du-an-cntt', 'tu-van-kiem-thu-phan-mem'],
+    faq: [
+      INDEPENDENCE_FAQ,
+      {
+        q: 'KIT có cam kết dự án được phê duyệt không?',
+        a: 'Không. Việc thẩm định và phê duyệt do cơ quan có thẩm quyền quyết định. KIT lập hồ sơ có căn cứ rõ ràng và giải trình đầy đủ các ý kiến thẩm định.',
+      },
+      {
+        q: 'Doanh nghiệp tự bỏ vốn có cần làm đủ các bước hồ sơ này không?',
+        a: 'Thường không. Doanh nghiệp tự bỏ vốn có thể chỉ dùng phần khảo sát, thiết kế và dự toán để tự quyết định đầu tư. Các bước trình duyệt áp dụng cho dự án dùng vốn nhà nước theo quy định hiện hành.',
+      },
+    ],
+  },
+  {
+    n: '14',
+    slug: 'tu-van-giam-sat-du-an-cntt',
+    label: 'Giám sát dự án CNTT',
+    name: 'Tư vấn giám sát dự án CNTT',
+    short: 'Kế hoạch, nhật ký, báo cáo giám sát, theo dõi phát sinh và hỗ trợ nghiệm thu',
+    icon: 'monitor',
+    status: 'live',
+    seoTitle: 'Tư vấn giám sát dự án CNTT Thái Nguyên: tiến độ, khối lượng, nghiệm thu',
+    seoDescription:
+      'Tư vấn giám sát dự án CNTT tại Thái Nguyên: lập kế hoạch giám sát, đối chiếu triển khai với hợp đồng và thiết kế, theo dõi tiến độ, khối lượng, nhật ký, báo cáo, hỗ trợ nghiệm thu.',
+    keyword: 'tư vấn giám sát dự án CNTT Thái Nguyên',
+    h1: 'Tư vấn giám sát dự án CNTT tại Thái Nguyên',
+    lead: 'Chủ đầu tư thường không có người chuyên môn để theo dõi nhà thầu CNTT hằng ngày. Đến lúc nghiệm thu mới thấy phần mềm thiếu chức năng, dữ liệu chưa chuyển đủ hoặc hồ sơ không khớp hợp đồng.',
+    situations: [
+      'Dự án CNTT đã chọn được nhà thầu, chủ đầu tư cần đơn vị giám sát độc lập.',
+      'Không có cán bộ đủ chuyên môn để kiểm tra việc nhà thầu làm có đúng thiết kế không.',
+      'Tiến độ chậm, nhà thầu báo xong nhưng người dùng chưa dùng được.',
+      'Có yêu cầu thay đổi giữa chừng, cần ghi nhận và đánh giá ảnh hưởng.',
+      'Sắp nghiệm thu, cần người kiểm tra hồ sơ và số liệu trước khi ký.',
+    ],
+    items: [
+      {
+        id: 'ke-hoach-giam-sat',
+        title: 'Lập kế hoạch giám sát',
+        body: 'Nội dung, cách làm, mốc kiểm tra và cách phối hợp giữa chủ đầu tư, nhà thầu và đơn vị giám sát, thống nhất ngay từ đầu.',
+      },
+      {
+        id: 'doi-chieu',
+        title: 'Đối chiếu triển khai với hợp đồng và thiết kế',
+        body: 'Kiểm tra chức năng, dữ liệu, tài liệu nhà thầu bàn giao so với hợp đồng và thiết kế đã duyệt; ghi rõ chỗ chưa khớp.',
+      },
+      {
+        id: 'tien-do-khoi-luong',
+        title: 'Theo dõi tiến độ, khối lượng',
+        body: 'So khối lượng thực hiện với kế hoạch, báo sớm khi có nguy cơ chậm để chủ đầu tư kịp xử lý.',
+      },
+      {
+        id: 'nhat-ky-bao-cao',
+        title: 'Nhật ký và báo cáo giám sát',
+        body: 'Ghi nhật ký giám sát và gửi báo cáo định kỳ cho chủ đầu tư: việc đã làm, việc chưa đạt, đề xuất xử lý.',
+      },
+      {
+        id: 'loi-thay-doi',
+        title: 'Theo dõi lỗi, thay đổi, phát sinh',
+        body: 'Lập danh sách tồn tại, yêu cầu thay đổi và phát sinh; theo dõi từng mục đến khi được xử lý hoặc chủ đầu tư quyết định.',
+      },
+      {
+        id: 'nghiem-thu',
+        title: 'Kiểm tra hồ sơ và hỗ trợ nghiệm thu',
+        body: 'Xem xét hồ sơ nghiệm thu, biên bản kiểm thử, tài liệu bàn giao và nêu ý kiến trước khi chủ đầu tư ký.',
+      },
+    ],
+    note: 'Công tác giám sát thực hiện theo quy định hiện hành về quản lý đầu tư chuyển đổi số và theo hợp đồng giám sát. Phần việc cần điều kiện năng lực hoặc chứng chỉ theo quy định do tổ chức, cá nhân đủ điều kiện thực hiện.',
+    steps: [
+      { title: 'Nghiên cứu hồ sơ', body: 'Đọc hợp đồng, thiết kế đã duyệt và kế hoạch triển khai của nhà thầu.' },
+      { title: 'Lập kế hoạch giám sát', body: 'Thống nhất mốc kiểm tra, cách báo cáo và đầu mối với chủ đầu tư, nhà thầu.' },
+      { title: 'Giám sát triển khai', body: 'Đối chiếu, ghi nhật ký, báo cáo định kỳ, theo dõi tồn tại và phát sinh.' },
+      { title: 'Hỗ trợ nghiệm thu', body: 'Kiểm tra hồ sơ nghiệm thu, nêu ý kiến để chủ đầu tư quyết định.' },
+    ],
+    deliverables: [
+      'Kế hoạch giám sát.',
+      'Nhật ký giám sát.',
+      'Báo cáo giám sát định kỳ.',
+      'Danh sách tồn tại và tình trạng xử lý.',
+      'Ý kiến về hồ sơ nghiệm thu.',
+    ],
+    related: ['tu-van-lap-du-an-cntt', 'tu-van-kiem-thu-phan-mem', 'tu-van-chuyen-doi-so'],
+    faq: [
+      INDEPENDENCE_FAQ,
+      {
+        q: 'Giám sát khác gì kiểm thử?',
+        a: 'Giám sát theo dõi toàn bộ việc triển khai so với hợp đồng và thiết kế: tiến độ, khối lượng, hồ sơ, phát sinh. Kiểm thử là chạy phần mềm theo kịch bản để tìm lỗi. Một dự án có thể cần cả hai.',
+      },
+      {
+        q: 'Đơn vị giám sát có quyết định nghiệm thu không?',
+        a: 'Không. Chủ đầu tư quyết định nghiệm thu. Đơn vị giám sát kiểm tra và nêu ý kiến để chủ đầu tư có căn cứ.',
+      },
+    ],
+  },
+  {
+    n: '15',
+    slug: 'tu-van-kiem-thu-phan-mem',
+    label: 'Kiểm thử phần mềm',
+    name: 'Kiểm thử phần mềm',
+    short: 'Kế hoạch, kịch bản, kiểm thử chức năng, tích hợp, hiệu năng và kiểm thử chấp nhận',
+    icon: 'check',
+    status: 'live',
+    seoTitle: 'Kiểm thử phần mềm Thái Nguyên: chức năng, tích hợp, hiệu năng',
+    seoDescription:
+      'Kiểm thử phần mềm tại Thái Nguyên: kế hoạch và kịch bản kiểm thử, kiểm thử chức năng, tích hợp, dữ liệu, hiệu năng, kiểm thử chấp nhận cùng người dùng, kiểm tra lại sau sửa lỗi.',
+    keyword: 'kiểm thử phần mềm Thái Nguyên',
+    h1: 'Kiểm thử phần mềm tại Thái Nguyên',
+    lead: 'Phần mềm được báo là xong nhưng người dùng vừa dùng đã gặp lỗi, số liệu báo cáo không khớp. Kiểm thử theo kịch bản trước khi nghiệm thu cho chủ đầu tư biết phần mềm đạt đến đâu, lỗi nào phải sửa trước khi dùng thật.',
+    situations: [
+      'Sắp nghiệm thu phần mềm, cần kiểm tra độc lập trước khi ký.',
+      'Phần mềm kết nối với nhiều hệ thống khác, dữ liệu qua lại hay sai.',
+      'Lo phần mềm chậm hoặc treo khi nhiều người dùng cùng lúc.',
+      'Người dùng cần được hướng dẫn để tự chạy thử trước khi chấp nhận.',
+      'Nhà thầu báo đã sửa lỗi, cần kiểm tra lại cho chắc.',
+    ],
+    items: [
+      {
+        id: 'ke-hoach-kich-ban',
+        title: 'Kế hoạch và kịch bản kiểm thử',
+        body: 'Phạm vi, môi trường, dữ liệu thử và bộ kịch bản viết từ tài liệu yêu cầu, thiết kế; chủ đầu tư duyệt trước khi chạy.',
+      },
+      {
+        id: 'chuc-nang',
+        title: 'Kiểm thử chức năng',
+        body: 'Chạy từng chức năng theo kịch bản, so kết quả với yêu cầu; ghi lỗi kèm bước tái hiện và ảnh màn hình.',
+      },
+      {
+        id: 'tich-hop-du-lieu',
+        title: 'Kiểm thử tích hợp, dữ liệu',
+        body: 'Kiểm tra dữ liệu đi qua lại giữa các hệ thống, dữ liệu chuyển từ hệ thống cũ, số liệu báo cáo có khớp với dữ liệu gốc.',
+      },
+      {
+        id: 'hieu-nang',
+        title: 'Kiểm thử hiệu năng',
+        body: 'Đo thời gian phản hồi khi nhiều người dùng cùng lúc, theo mức tải chủ đầu tư dự kiến, để biết phần mềm chịu được đến đâu.',
+      },
+      {
+        id: 'chap-nhan',
+        title: 'Hỗ trợ kiểm thử chấp nhận cùng người dùng',
+        body: 'Chuẩn bị kịch bản theo công việc hằng ngày, hướng dẫn người dùng tự chạy thử, ghi nhận ý kiến và lỗi tại chỗ.',
+      },
+      {
+        id: 'kiem-tra-lai',
+        title: 'Kiểm tra lại sau sửa lỗi',
+        body: 'Chạy lại kịch bản liên quan khi nhà thầu báo đã sửa, kiểm tra lỗi cũ không quay lại và phần khác không bị ảnh hưởng.',
+      },
+    ],
+    note: 'Kết quả kiểm thử là báo cáo về các kịch bản đã chạy và các lỗi tìm thấy trong phạm vi đó. Với dự án dùng vốn nhà nước, kiểm thử thực hiện theo quy định hiện hành. Phần việc cần điều kiện năng lực hoặc chứng chỉ theo quy định do tổ chức, cá nhân đủ điều kiện thực hiện.',
+    steps: [
+      { title: 'Đọc yêu cầu và thiết kế', body: 'Xác định phần mềm phải làm được gì và phần nào quan trọng nhất.' },
+      { title: 'Lập kế hoạch, kịch bản', body: 'Chủ đầu tư duyệt phạm vi, kịch bản và dữ liệu thử trước khi chạy.' },
+      { title: 'Kiểm thử và ghi lỗi', body: 'Chạy kịch bản, ghi lỗi theo mức độ, gửi danh sách cho nhà thầu sửa.' },
+      { title: 'Kiểm tra lại và báo cáo', body: 'Kiểm tra lại sau sửa lỗi, tổng hợp kết quả gửi chủ đầu tư.' },
+    ],
+    deliverables: [
+      'Kế hoạch kiểm thử.',
+      'Bộ kịch bản kiểm thử.',
+      'Danh sách lỗi theo mức độ nghiêm trọng.',
+      'Báo cáo kết quả kiểm thử.',
+    ],
+    related: ['tu-van-giam-sat-du-an-cntt', 'tu-van-lap-du-an-cntt', 'bao-tri-ho-tro-ky-thuat'],
+    faq: [
+      INDEPENDENCE_FAQ,
+      {
+        q: 'Kiểm thử có tìm ra hết lỗi không?',
+        a: 'Không. Kiểm thử chỉ phát hiện lỗi trong phạm vi các kịch bản đã chạy. Vì vậy kịch bản được chủ đầu tư duyệt trước, để phần quan trọng nhất được kiểm kỹ nhất.',
+      },
+      {
+        q: 'Cần chuẩn bị gì trước khi kiểm thử?',
+        a: 'Tài liệu yêu cầu hoặc thiết kế, bản phần mềm chạy trên môi trường thử, tài khoản thử và dữ liệu mẫu. KIT không kiểm thử trên dữ liệu thật khi chưa được đơn vị đồng ý.',
       },
     ],
   },
@@ -235,7 +497,8 @@ export const serviceGroups: ServiceGroup[] = [
     name: 'Hạ tầng và thiết bị CNTT',
     short: 'Máy chủ, máy trạm, mạng LAN/Wi-Fi, lưu trữ và phòng máy',
     icon: 'server',
-    status: 'live',
+    // Tạm ẩn theo yêu cầu Ban Giám đốc 17/12/2026. Đổi lại 'live' để mở (và bỏ chuyển hướng 302 trong workers/site.mjs).
+    status: 'hidden',
     seoTitle: 'Lắp đặt mạng văn phòng Thái Nguyên: LAN, Wi-Fi, máy chủ, thiết bị',
     seoDescription:
       'Lắp đặt mạng văn phòng tại Thái Nguyên: khảo sát, đo sóng Wi-Fi, thi công mạng LAN, Wi-Fi, lắp máy chủ, NAS, máy tính cho doanh nghiệp, cơ quan, trường học.',
@@ -325,7 +588,7 @@ export const serviceGroups: ServiceGroup[] = [
     status: 'live',
     seoTitle: 'Quản trị máy chủ Thái Nguyên: VPS, email, sao lưu dữ liệu',
     seoDescription:
-      'Quản trị máy chủ tại Thái Nguyên: máy chủ đặt ở văn phòng và máy chủ thuê ngoài, VPS, tên miền, email doanh nghiệp, sao lưu và khôi phục dữ liệu, giám sát định kỳ.',
+      'Quản trị máy chủ tại Thái Nguyên: máy chủ thuê ngoài, VPS, hosting, tên miền, email doanh nghiệp, sao lưu và khôi phục dữ liệu, giám sát định kỳ.',
     keyword: 'quản trị máy chủ Thái Nguyên',
     h1: 'Quản trị máy chủ, cloud và email doanh nghiệp tại Thái Nguyên',
     lead: 'Website, phần mềm và email chạy được là nhờ máy chủ. Khi máy chủ không ai theo dõi, sự cố thường chỉ được phát hiện lúc khách hàng đã báo lỗi.',
@@ -369,8 +632,8 @@ export const serviceGroups: ServiceGroup[] = [
       },
       {
         id: 'van-hanh',
-        title: 'Vận hành hạ tầng',
-        body: 'Nhận vận hành định kỳ theo hợp đồng: kiểm tra, cập nhật, sao lưu, báo cáo tình trạng hệ thống cho đơn vị.',
+        title: 'Vận hành định kỳ',
+        body: 'Nhận vận hành theo hợp đồng: kiểm tra, cập nhật, sao lưu, báo cáo tình trạng máy chủ thuê ngoài, website và email cho đơn vị.',
       },
     ],
     steps: [
@@ -770,7 +1033,8 @@ export const serviceGroups: ServiceGroup[] = [
     name: 'Điện nhẹ và hệ thống thông minh',
     short: 'Camera, kiểm soát ra vào, chấm công, hội nghị trực tuyến, LED, IoT',
     icon: 'monitoring',
-    status: 'live',
+    // Tạm ẩn theo yêu cầu Ban Giám đốc 17/12/2026. Đổi lại 'live' để mở (và bỏ chuyển hướng 302 trong workers/site.mjs).
+    status: 'hidden',
     seoTitle: 'Lắp đặt camera Thái Nguyên cho văn phòng, cửa hàng, nhà xưởng',
     seoDescription:
       'Lắp đặt camera tại Thái Nguyên: khảo sát góc quan sát, lắp camera, đầu ghi, xem qua điện thoại; kiểm soát ra vào, chấm công, hội nghị trực tuyến.',
@@ -852,46 +1116,32 @@ export const serviceGroups: ServiceGroup[] = [
   },
   {
     n: '11',
-    image: 'dv-11',
+    // Ảnh cũ 'dv-11' (thùng máy tính mở nắp) là ảnh phần cứng; tạm dùng ảnh màn hình số liệu. Bản cũ: services-archive.ts (BAO_TRI_V1).
+    image: 'cum-phan-mem',
     slug: 'bao-tri-ho-tro-ky-thuat',
-    label: 'Bảo trì CNTT',
-    name: 'Dịch vụ kỹ thuật và bảo trì',
-    short: 'IT helpdesk, bảo trì máy tính, máy chủ, phần mềm và hỗ trợ người dùng',
+    label: 'Bảo trì phần mềm',
+    name: 'Bảo trì phần mềm và hỗ trợ kỹ thuật',
+    short: 'Bảo trì phần mềm, IT helpdesk, hỗ trợ người dùng và nhân sự CNTT thuê ngoài',
     icon: 'workflow',
     status: 'live',
-    seoTitle: 'Bảo trì máy tính doanh nghiệp Thái Nguyên theo hợp đồng',
+    seoTitle: 'Bảo trì phần mềm Thái Nguyên theo hợp đồng, hỗ trợ người dùng',
     seoDescription:
-      'Bảo trì máy tính doanh nghiệp tại Thái Nguyên theo hợp đồng: kiểm tra định kỳ, xử lý sự cố, sửa chữa nâng cấp, IT helpdesk và một đầu mối hỗ trợ.',
-    keyword: 'bảo trì máy tính doanh nghiệp Thái Nguyên',
-    h1: 'Bảo trì máy tính doanh nghiệp tại Thái Nguyên',
-    lead: 'Đơn vị không có người CNTT riêng thì mỗi lần máy hỏng, mạng rớt lại phải đi tìm người sửa. Bảo trì định kỳ giúp phát hiện sự cố trước khi công việc bị dừng.',
+      'Bảo trì phần mềm tại Thái Nguyên theo hợp đồng: sửa lỗi, cập nhật phiên bản, điều chỉnh nhỏ, IT helpdesk, hỗ trợ người dùng và một đầu mối tiếp nhận yêu cầu.',
+    keyword: 'bảo trì phần mềm Thái Nguyên',
+    h1: 'Bảo trì phần mềm và hỗ trợ kỹ thuật tại Thái Nguyên',
+    lead: 'Phần mềm dùng hằng ngày nhưng nhà cung cấp cũ không còn hỗ trợ, lỗi nhỏ để lâu thành lỗi lớn, nhân viên mới không ai hướng dẫn. Bảo trì theo hợp đồng giúp phần mềm được sửa, được cập nhật và có người trả lời khi cần.',
     situations: [
-      'Không có nhân viên CNTT, mỗi lần có sự cố phải gọi người quen.',
-      'Máy tính chạy chậm, nhiễm mã độc, phần mềm hay báo lỗi.',
-      'Máy chủ, đầu ghi camera, thiết bị mạng không ai kiểm tra định kỳ.',
-      'Nhân viên mới cần được cài máy và hướng dẫn dùng phần mềm.',
+      'Phần mềm đang dùng hay báo lỗi, nhà cung cấp cũ không còn hỗ trợ.',
+      'Cần sửa nhỏ, thêm báo cáo hoặc trường dữ liệu mà không muốn làm lại phần mềm.',
+      'Không có nhân viên CNTT, mỗi lần vướng phần mềm lại phải gọi người quen.',
+      'Nhân viên mới cần được hướng dẫn dùng phần mềm.',
       'Nhân sự CNTT nghỉ việc, cần người thay thế tạm thời.',
     ],
     items: [
       {
         id: 'helpdesk',
         title: 'IT Helpdesk',
-        body: 'Một đầu mối tiếp nhận sự cố qua điện thoại, tin nhắn; xử lý từ xa khi được, đến tận nơi khi cần.',
-      },
-      {
-        id: 'bao-tri-may-tinh',
-        title: 'Bảo trì máy tính',
-        body: 'Kiểm tra định kỳ phần cứng, hệ điều hành, phần mềm diệt virus, dọn dẹp và cập nhật để máy chạy ổn định.',
-      },
-      {
-        id: 'bao-tri-may-chu',
-        title: 'Bảo trì máy chủ',
-        body: 'Kiểm tra ổ cứng, nguồn, nhiệt độ, nhật ký lỗi, bản sao lưu; cập nhật bảo mật theo lịch.',
-      },
-      {
-        id: 'sua-chua-nang-cap',
-        title: 'Sửa chữa và nâng cấp thiết bị',
-        body: 'Thay linh kiện, nâng cấp ổ cứng, bộ nhớ để kéo dài tuổi thọ thiết bị trước khi phải mua mới.',
+        body: 'Một đầu mối tiếp nhận yêu cầu và sự cố phần mềm qua điện thoại, tin nhắn; xử lý từ xa khi được, đến tận nơi khi cần.',
       },
       {
         id: 'bao-tri-phan-mem',
@@ -901,39 +1151,58 @@ export const serviceGroups: ServiceGroup[] = [
       {
         id: 'ho-tro-nguoi-dung',
         title: 'Hỗ trợ người dùng',
-        body: 'Cài đặt máy cho nhân viên mới, hướng dẫn dùng phần mềm, xử lý các vướng mắc hằng ngày.',
+        body: 'Tạo tài khoản, phân quyền cho nhân viên mới, hướng dẫn dùng phần mềm, giải đáp các vướng mắc hằng ngày.',
       },
       {
         id: 'thue-ngoai-nhan-su',
         title: 'Thuê ngoài nhân sự CNTT',
         body: 'Cung cấp nhân sự CNTT làm việc theo lịch tại đơn vị hoặc từ xa, theo hợp đồng có phạm vi công việc rõ ràng.',
       },
+      // Ba mục phần cứng: tạm ẩn theo yêu cầu Ban Giám đốc 17/12/2026. Bỏ `hidden` để mở lại.
+      {
+        id: 'bao-tri-may-tinh',
+        title: 'Bảo trì máy tính',
+        body: 'Kiểm tra định kỳ phần cứng, hệ điều hành, phần mềm diệt virus, dọn dẹp và cập nhật để máy chạy ổn định.',
+        hidden: true,
+      },
+      {
+        id: 'bao-tri-may-chu',
+        title: 'Bảo trì máy chủ',
+        body: 'Kiểm tra ổ cứng, nguồn, nhiệt độ, nhật ký lỗi, bản sao lưu; cập nhật bảo mật theo lịch.',
+        hidden: true,
+      },
+      {
+        id: 'sua-chua-nang-cap',
+        title: 'Sửa chữa và nâng cấp thiết bị',
+        body: 'Thay linh kiện, nâng cấp ổ cứng, bộ nhớ để kéo dài tuổi thọ thiết bị trước khi phải mua mới.',
+        hidden: true,
+      },
     ],
     steps: [
-      { title: "Kiểm kê hiện trạng", body: "Lập danh sách máy tính, máy chủ, thiết bị mạng, phần mềm cần bảo trì." },
-      { title: "Thống nhất phạm vi", body: "Chốt lịch kiểm tra, cách báo sự cố và thời gian phản hồi." },
-      { title: "Bảo trì và xử lý sự cố", body: "Kiểm tra định kỳ, xử lý từ xa hoặc đến tận nơi khi cần." },
-      { title: "Báo cáo định kỳ", body: "Báo tình trạng thiết bị và việc cần làm tiếp sau mỗi kỳ." },
+      { title: 'Kiểm tra hiện trạng', body: 'Lập danh sách phần mềm cần bảo trì, phiên bản, mã nguồn và tài liệu đang có, lỗi đang gặp.' },
+      { title: 'Thống nhất phạm vi', body: 'Chốt việc nằm trong phạm vi, cách báo yêu cầu và thời gian phản hồi.' },
+      { title: 'Bảo trì và xử lý yêu cầu', body: 'Sửa lỗi, cập nhật theo lịch; xử lý từ xa hoặc đến tận nơi khi cần.' },
+      { title: 'Báo cáo định kỳ', body: 'Báo việc đã làm, lỗi còn tồn và việc cần làm tiếp sau mỗi kỳ.' },
     ],
     deliverables: [
-      "Danh sách thiết bị và phần mềm được bảo trì.",
-      "Lịch kiểm tra định kỳ.",
-      "Một đầu mối báo sự cố.",
-      "Báo cáo sau mỗi kỳ bảo trì.",
+      'Danh sách phần mềm được bảo trì và phạm vi của từng phần mềm.',
+      'Lịch bảo trì, cập nhật định kỳ.',
+      'Một đầu mối tiếp nhận yêu cầu, sự cố.',
+      'Báo cáo sau mỗi kỳ bảo trì.',
     ],
-    related: ['ha-tang-thiet-bi', 'cloud-may-chu', 'dien-nhe-he-thong-thong-minh'],
+    related: ['phan-mem-ung-dung', 'cloud-may-chu', 'dao-tao-chuyen-giao'],
     faq: [
       {
-        q: 'Hợp đồng bảo trì gồm những gì?',
-        a: 'Danh sách thiết bị và phần mềm được bảo trì, lịch kiểm tra định kỳ, cách báo sự cố và thời gian phản hồi. Các mục này thống nhất khi ký hợp đồng.',
+        q: 'Hợp đồng bảo trì phần mềm gồm những gì?',
+        a: 'Danh sách phần mềm được bảo trì, việc nào nằm trong phạm vi (sửa lỗi, cập nhật, điều chỉnh nhỏ), cách báo yêu cầu và thời gian phản hồi. Các mục này thống nhất khi ký hợp đồng.',
       },
       {
         q: 'Ngoài giờ hành chính có hỗ trợ không?',
-        a: 'Thỏa thuận theo hợp đồng, tùy mức độ quan trọng của hệ thống đối với đơn vị.',
+        a: 'Thỏa thuận theo hợp đồng, tùy mức độ quan trọng của phần mềm đối với công việc của đơn vị.',
       },
       {
-        q: 'Thiết bị không do KIT cung cấp có nhận bảo trì không?',
-        a: 'Có. KIT kiểm tra hiện trạng trước khi nhận để thống nhất phạm vi bảo trì.',
+        q: 'Phần mềm không do KIT làm có nhận bảo trì không?',
+        a: 'Có, nếu có mã nguồn hoặc quyền quản trị cần thiết. KIT kiểm tra hiện trạng trước khi nhận để thống nhất phạm vi bảo trì.',
       },
     ],
   },
@@ -1007,7 +1276,7 @@ export const serviceGroups: ServiceGroup[] = [
     faq: [
       {
         q: 'Đào tạo tại chỗ hay trực tuyến?',
-        a: 'Cả hai. Thực hành phần mềm và thiết bị nên học tại chỗ; phần kiến thức chung có thể học trực tuyến.',
+        a: 'Cả hai. Thực hành phần mềm nên học tại chỗ; phần kiến thức chung có thể học trực tuyến.',
       },
       {
         q: 'Có cấp chứng nhận sau khóa học không?',
@@ -1043,8 +1312,10 @@ export type ServiceCluster = {
 const clusterDefs = [
   { key: 'phan-mem', title: 'Phần mềm và AI', image: 'cum-phan-mem', lead: 'Phần mềm quản lý, ứng dụng theo yêu cầu, trợ lý AI và dữ liệu cho lãnh đạo.', slugs: ['phan-mem-ung-dung', 'ai-tu-dong-hoa', 'so-hoa-du-lieu'] },
   { key: 'website', title: 'Website và truyền thông', image: 'cum-website', lead: 'Website, bán hàng trực tuyến, nội dung, video và quảng bá trên kênh số.', slugs: ['website-thuong-mai-dien-tu', 'truyen-thong-noi-dung-so'] },
-  { key: 'ha-tang', title: 'Hạ tầng và vận hành', image: 'cum-ha-tang', lead: 'Máy tính, mạng, máy chủ, camera và bảo trì để hệ thống chạy ổn định mỗi ngày.', slugs: ['ha-tang-thiet-bi', 'cloud-may-chu', 'dien-nhe-he-thong-thong-minh', 'bao-tri-ho-tro-ky-thuat'] },
-  { key: 'tu-van', title: 'Tư vấn và đào tạo', image: 'cum-dao-tao', lead: 'Khảo sát hiện trạng, lập lộ trình chuyển đổi số và đào tạo người dùng.', slugs: ['tu-van-chuyen-doi-so', 'dao-tao-chuyen-giao'] },
+  // Cụm 'ha-tang' giữ key (neo /vi/dich-vu/#ha-tang). 'ha-tang-thiet-bi', 'dien-nhe-he-thong-thong-minh' tạm ẩn 17/12/2026, vẫn để trong danh sách để tự hiện lại khi mở.
+  // Ảnh cũ 'cum-ha-tang' (cắm dây mạng) là ảnh phần cứng; tạm dùng 'dv-04' (phòng máy chủ của nhà cung cấp) cho tới khi có ảnh mới.
+  { key: 'ha-tang', title: 'Vận hành hệ thống', image: 'dv-04', lead: 'Máy chủ thuê ngoài, email, sao lưu và bảo trì phần mềm để hệ thống chạy ổn định mỗi ngày.', slugs: ['ha-tang-thiet-bi', 'cloud-may-chu', 'dien-nhe-he-thong-thong-minh', 'bao-tri-ho-tro-ky-thuat'] },
+  { key: 'tu-van', title: 'Tư vấn dự án và đào tạo', image: 'cum-dao-tao', lead: 'Lộ trình chuyển đổi số, lập dự án CNTT, giám sát, kiểm thử phần mềm và đào tạo người dùng.', slugs: ['tu-van-chuyen-doi-so', 'tu-van-lap-du-an-cntt', 'tu-van-giam-sat-du-an-cntt', 'tu-van-kiem-thu-phan-mem', 'dao-tao-chuyen-giao'] },
 ];
 
 /** Bốn cụm dịch vụ: nguồn chung cho menu, trang chủ, /vi/dich-vu/, footer và form. Nhóm ẩn tự bị loại. */

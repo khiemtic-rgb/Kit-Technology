@@ -26,6 +26,15 @@ export const IMAGE_DIR = '/images/site/';
 export const PROMPT_STYLE =
   'Photorealistic editorial photo, natural daylight, contemporary Vietnam, clean modern setting, subtle blue accents, realistic equipment and cables, shallow depth of field, no visible faces, no text, no logos, no watermark, no holograms, no glowing interfaces, no robots.';
 
+/*
+ * Ảnh cần tạo (17/12/2026, sau khi tạm ẩn phần cứng). Đang dùng ảnh tạm như ghi bên cạnh:
+ * - Cụm 'Vận hành hệ thống' (/vi/dich-vu/#ha-tang, trang chủ): đang dùng 'dv-04'. Cần ảnh màn hình theo dõi máy chủ, email, sao lưu.
+ *   Ảnh cũ 'cum-ha-tang' (cắm dây mạng) không còn dùng.
+ * - 'bao-tri-ho-tro-ky-thuat': đang dùng 'cum-phan-mem'. Cần ảnh danh sách yêu cầu hỗ trợ phần mềm trên màn hình.
+ *   Ảnh cũ 'dv-11' (thùng máy tính mở nắp) không còn dùng.
+ * - 'tu-van-lap-du-an-cntt', 'tu-van-giam-sat-du-an-cntt', 'tu-van-kiem-thu-phan-mem': chưa có ảnh, trang để không ảnh.
+ *   Ảnh minh họa đồ vật (hồ sơ, bảng kịch bản kiểm thử). Không dùng ảnh AI giả đội ngũ hay dự án của KIT.
+ */
 export const siteImages = {
   hero: {
     file: 'hero.webp',
@@ -65,7 +74,7 @@ export const siteImages = {
   'dv-01': { file: 'dv-01.webp', alt: 'Bàn họp có sơ đồ và giấy ghi chú', kind: 'ai', ratio: '16:9', prompt: 'Notebook, process sketches and a laptop on a meeting table' },
   'dv-02': { file: 'dv-02.webp', alt: 'Hai màn hình: một màn hiển thị mã nguồn, một màn hiển thị thiết kế ứng dụng', kind: 'ai', ratio: '16:9', prompt: 'Developer desk with two monitors: code and an app layout, blurred' },
   'dv-03': { file: 'dv-03.webp', alt: 'Máy tính, bộ chuyển mạch và thùng carton của thiết bị mới', kind: 'ai', ratio: '16:9', prompt: 'New desktop computers, a network switch and carton boxes being set up' },
-  'dv-04': { file: 'dv-04.webp', alt: 'Phòng máy chủ với các tủ rack', kind: 'ai', ratio: '16:9', prompt: 'Clean server room aisle, neutral lighting' },
+  'dv-04': { file: 'dv-04.webp', alt: 'Dãy tủ máy chủ trong trung tâm dữ liệu', kind: 'ai', ratio: '16:9', prompt: 'Clean server room aisle, neutral lighting' },
   'dv-06': { file: 'dv-06.webp', alt: 'Chồng hóa đơn đặt cạnh máy tính xách tay', kind: 'ai', ratio: '16:9', prompt: 'Paper invoices beside a laptop, documents blurred' },
   'dv-07': { file: 'dv-07.webp', alt: 'Máy quét tài liệu cạnh kệ hồ sơ', kind: 'ai', ratio: '16:9', prompt: 'Document scanner with stacks of archive folders' },
   'dv-08': { file: 'dv-08.webp', alt: 'Máy tính xách tay và điện thoại hiển thị cửa hàng trực tuyến', kind: 'ai', ratio: '16:9', prompt: 'Laptop and phone with a blurred online shop layout' },
