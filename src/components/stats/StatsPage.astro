@@ -10,7 +10,32 @@ const vi = locale === 'vi';
 const copy = vi
   ? {
       title: 'Thống kê truy cập',
-      lead: 'Số liệu Cloudflare cho kittech.vn — chỉ dành cho quản trị (làm mới khoảng 15 phút).',
+      lead: 'Số liệu truy cập kittech.vn — chỉ dành cho quản trị.',
+      cfTitle: 'Số Cloudflare (lấy mẫu, để đối chiếu)',
+      cfLead: 'Cloudflare Web Analytics, làm mới khoảng 15 phút. Ngày ít khách có thể hiện 0 dù có người xem.',
+      exact: {
+        title: 'Lượt xem kittech.vn (đếm chính xác)',
+        lead: 'Mỗi lần một trang hiện trên màn hình người xem được tính một lượt. Ngày tính theo giờ Việt Nam. Không tính máy đọc tự động (Google, Facebook, công cụ quét), trình duyệt do máy điều khiển, các trang thống kê và trình duyệt đã đăng nhập trang này.',
+        since: 'Bắt đầu đếm từ {d}. Số trước ngày này chỉ có ở phần Cloudflare bên dưới.',
+        loading: 'Đang tải lượt xem…',
+        error: 'Chưa lấy được lượt xem. Bấm Tải lại sau ít phút.',
+        empty: 'Chưa có lượt nào.',
+        colPeriod: 'Khoảng',
+        colDay: 'Ngày',
+        colViews: 'Lượt xem',
+        colMay: 'Máy',
+        colMayNgay: 'Máy (cộng theo ngày)',
+        colPage: 'Trang',
+        today: 'Hôm nay',
+        d7: '7 ngày gần nhất',
+        d30: '30 ngày gần nhất',
+        byDay: 'Theo ngày (30 ngày gần nhất)',
+        byPage: 'Theo trang',
+        mayNote:
+          '«Máy» là số trình duyệt xem ít nhất một trang trong ngày. Một người dùng điện thoại và máy tính tính là hai máy. Ở hàng 7 ngày và 30 ngày, số máy là cộng của từng ngày: người quay lại ba ngày được tính ba lần.',
+        selfNote: 'Trình duyệt này đã đăng nhập trang thống kê nên không được đếm khi xem kittech.vn.',
+        capped: 'Ngày chạm trần chống lạm dụng, số đếm thiếu: {d}',
+      },
       passwordLabel: 'Mật khẩu xem thống kê',
       passwordPlaceholder: 'Nhập mật khẩu',
       loginBtn: 'Xem thống kê',
@@ -81,7 +106,32 @@ const copy = vi
     }
   : {
       title: 'Traffic statistics',
-      lead: 'Cloudflare metrics for kittech.vn — admin only (refreshed about every 15 minutes).',
+      lead: 'Traffic for kittech.vn — admin only.',
+      cfTitle: 'Cloudflare figures (sampled, for comparison)',
+      cfLead: 'Cloudflare Web Analytics, refreshed about every 15 minutes. Quiet days may show 0 even with visitors.',
+      exact: {
+        title: 'kittech.vn page views (exact count)',
+        lead: 'Each time a page is shown on a visitor’s screen counts as one view. Days in Vietnam time. Crawlers (Google, Facebook, scanners), automated browsers, the stats pages and browsers that signed in to this page are not counted.',
+        since: 'Counting started on {d}. Earlier figures are only in the Cloudflare section below.',
+        loading: 'Loading page views…',
+        error: 'Could not load page views. Refresh in a few minutes.',
+        empty: 'Nothing yet.',
+        colPeriod: 'Period',
+        colDay: 'Day',
+        colViews: 'Views',
+        colMay: 'Browsers',
+        colMayNgay: 'Browsers (sum of days)',
+        colPage: 'Page',
+        today: 'Today',
+        d7: 'Last 7 days',
+        d30: 'Last 30 days',
+        byDay: 'By day (last 30 days)',
+        byPage: 'By page',
+        mayNote:
+          '“Browsers” counts browsers that viewed at least one page that day. The 7- and 30-day rows add up the daily counts, so someone who came back on three days counts three times.',
+        selfNote: 'This browser signed in to the stats page, so its kittech.vn visits are not counted.',
+        capped: 'Days that hit the abuse cap (counts are short): {d}',
+      },
       passwordLabel: 'Password to view stats',
       passwordPlaceholder: 'Enter password',
       loginBtn: 'View stats',
@@ -178,6 +228,26 @@ const copy = vi
         <p class="stats-status" data-stats-status></p>
         <button type="button" class="btn btn-secondary" data-stats-refresh>{copy.refresh}</button>
       </div>
+
+      <div class="stats-pages stats-soat stats-luot" data-luot hidden data-luot-copy={JSON.stringify(copy.exact)}>
+        <h2>{copy.exact.title}</h2>
+        <p class="stats-pages-hint">{copy.exact.lead}</p>
+        <p class="stats-pages-msg" data-luot-msg></p>
+        <div data-luot-body hidden>
+          <p class="stats-pages-hint" data-luot-since hidden></p>
+          <div class="stats-scroll"><table class="stats-table" data-luot-sum></table></div>
+          <h3>{copy.exact.byDay}</h3>
+          <div class="stats-scroll"><table class="stats-table" data-luot-days></table></div>
+          <h3>{copy.exact.byPage}</h3>
+          <div class="stats-scroll stats-luot-pages"><table class="stats-table" data-luot-pages></table></div>
+          <p class="stats-pages-msg" data-luot-capped hidden></p>
+          <p class="stats-note">{copy.exact.mayNote}</p>
+          <p class="stats-note">{copy.exact.selfNote}</p>
+        </div>
+      </div>
+
+      <h2 class="stats-cf-title">{copy.cfTitle}</h2>
+      <p class="stats-pages-hint">{copy.cfLead}</p>
 
       <div class="stats-grid" data-stats-cards hidden>
         <article class="stats-card">
@@ -417,7 +487,7 @@ const copy = vi
     }
     var SOAT_COLS = ['mo-trang', 'soat-xong', 'sua', 'tai-file', 'bao-sai'];
 
-    function soatTable(sel, head, rows) {
+    function soatTable(sel, head, rows, emptyText) {
       var table = root.querySelector(sel);
       if (!table) return;
       table.textContent = '';
@@ -437,7 +507,7 @@ const copy = vi
         var r0 = document.createElement('tr');
         var c0 = document.createElement('td');
         c0.colSpan = head.length;
-        c0.textContent = soatCopy.empty || '';
+        c0.textContent = emptyText !== undefined ? emptyText : soatCopy.empty || '';
         r0.appendChild(c0);
         tbody.appendChild(r0);
       }
@@ -535,6 +605,89 @@ const copy = vi
       }
     }
 
+    // --- Lượt xem chính xác (/api/stats/luot-xem/): lỗi ở đây không làm hỏng phần còn lại ---
+    var luotBox = root.querySelector('[data-luot]');
+    var luotMsg = root.querySelector('[data-luot-msg]');
+    var luotBody = root.querySelector('[data-luot-body]');
+    var luotSince = root.querySelector('[data-luot-since]');
+    var luotCapped = root.querySelector('[data-luot-capped]');
+    var luotCopy = {};
+    try {
+      luotCopy = JSON.parse((luotBox && luotBox.getAttribute('data-luot-copy')) || '{}');
+    } catch (e) {
+      luotCopy = {};
+    }
+
+    async function loadLuot(key) {
+      if (!luotBox) return;
+      luotBox.hidden = false;
+      if (luotMsg) {
+        luotMsg.hidden = false;
+        luotMsg.textContent = luotCopy.loading || '';
+      }
+      try {
+        var res = await fetch('/api/stats/luot-xem/', {
+          headers: { accept: 'application/json', authorization: 'Bearer ' + key },
+          cache: 'no-store',
+        });
+        var data = await res.json();
+        if (!res.ok || !data || !data.ok) throw new Error('luot');
+        var n = function (v) { return Number(v) || 0; };
+        var t = data.today || {};
+        var w = data.last7Days || {};
+        var m = data.last30Days || {};
+        soatTable(
+          '[data-luot-sum]',
+          [luotCopy.colPeriod, luotCopy.colViews, luotCopy.colMayNgay],
+          [
+            [luotCopy.today, n(t.luot), n(t.may)],
+            [luotCopy.d7, n(w.luot), n(w.mayNgay)],
+            [luotCopy.d30, n(m.luot), n(m.mayNgay)],
+          ],
+          luotCopy.empty,
+        );
+        var days = (Array.isArray(data.days) ? data.days : []).filter(function (d) {
+          return n(d.luot) + n(d.may) > 0;
+        });
+        soatTable(
+          '[data-luot-days]',
+          [luotCopy.colDay, luotCopy.colViews, luotCopy.colMay],
+          days.map(function (d) {
+            return [vnDate(d.date), n(d.luot), n(d.may)];
+          }),
+          luotCopy.empty,
+        );
+        var pages = (Array.isArray(data.pages) ? data.pages : []).filter(function (p) {
+          return n(p.last30Days) > 0;
+        });
+        soatTable(
+          '[data-luot-pages]',
+          [luotCopy.colPage, luotCopy.today, luotCopy.d7, luotCopy.d30],
+          pages.map(function (p) {
+            return [p.title ? p.title + ' (' + p.path + ')' : p.path, n(p.today), n(p.last7Days), n(p.last30Days)];
+          }),
+          luotCopy.empty,
+        );
+        if (luotSince) {
+          luotSince.hidden = !data.since;
+          luotSince.textContent = data.since ? String(luotCopy.since || '{d}').replace('{d}', vnDate(data.since)) : '';
+        }
+        var capped = Array.isArray(data.cappedDays) ? data.cappedDays : [];
+        if (luotCapped) {
+          luotCapped.hidden = !capped.length;
+          luotCapped.textContent = capped.length ? String(luotCopy.capped || '{d}').replace('{d}', capped.map(vnDate).join(', ')) : '';
+        }
+        if (luotMsg) luotMsg.hidden = true;
+        if (luotBody) luotBody.hidden = false;
+      } catch (e) {
+        if (luotBody) luotBody.hidden = true;
+        if (luotMsg) {
+          luotMsg.hidden = false;
+          luotMsg.textContent = luotCopy.error || '';
+        }
+      }
+    }
+
     function showLoginError(message) {
       if (!loginError) return;
       loginError.textContent = message || '';
@@ -616,6 +769,13 @@ const copy = vi
       if (chart) chart.removeAttribute('hidden');
       pagesData = data.pages && typeof data.pages === 'object' ? data.pages : null;
       renderPages();
+      // Trình duyệt của người xem thống kê không được tính vào lượt xem kittech.vn (src/components/DemLuotXem.astro).
+      try {
+        localStorage.setItem('kt-dem-tat', '1');
+      } catch (e) {
+        // bỏ qua
+      }
+      loadLuot(key);
       loadSoat(key);
     }
 
@@ -1022,6 +1182,21 @@ const copy = vi
     .stats-soat-two {
       grid-template-columns: 1fr;
     }
+  }
+
+  .stats-luot {
+    margin-top: 0;
+    margin-bottom: 2rem;
+  }
+
+  .stats-luot-pages .stats-table :global(th[scope='row']) {
+    white-space: normal;
+  }
+
+  .stats-cf-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+    color: var(--color-navy);
   }
 
   /* .btn sets display, which would override the hidden attribute. */

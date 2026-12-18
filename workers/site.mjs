@@ -8,6 +8,7 @@
 import { bumpPageView, handleStatsApi } from './stats-api.mjs';
 import { LEAD_PATH, handleLeadPost, leadsMaintenance } from './leads.mjs';
 import { handleSoatVanBanStats } from './soat-van-ban-stats.mjs';
+import { DEM_PATH, handleDemPost, handleLuotXemStats } from './dem-luot-xem.mjs';
 
 /**
  * Temporary (302) redirects for pages that are being updated.
@@ -122,6 +123,10 @@ export default {
     if (slashPath === LEAD_PATH) {
       return handleLeadPost(request, env, ctx);
     }
+    // Bộ đếm lượt xem chính xác (D1 kittech-dem). Trang gửi tới đúng /api/dem/.
+    if (url.pathname === DEM_PATH) {
+      return handleDemPost(request, env);
+    }
     const oldTarget = OLD_PAGE_REDIRECTS[slashPath];
     if (oldTarget) {
       return Response.redirect(`${url.origin}${oldTarget}`, 301);
@@ -142,6 +147,11 @@ export default {
     // Lượt dùng công cụ Soát văn bản (D1 kit-soat-van-ban-dem, chỉ đọc), cùng mật khẩu với /api/stats/.
     if (url.pathname === '/api/stats/soat-van-ban/') {
       return handleSoatVanBanStats(request, env);
+    }
+
+    // Lượt xem chính xác của kittech.vn (D1 kittech-dem), cùng mật khẩu với /api/stats/.
+    if (url.pathname === '/api/stats/luot-xem/') {
+      return handleLuotXemStats(request, env);
     }
 
     if (url.pathname === '/api/stats/' || url.pathname === '/api/stats') {
