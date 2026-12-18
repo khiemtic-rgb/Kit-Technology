@@ -14,7 +14,8 @@
   "send_email": [{ "name": "LEAD_EMAIL" }],
   "kv_namespaces": [{ "binding": "STATS_KV", "id": "92a5d8cb88f149dda0cb76eab14ababd" }],
   "d1_databases": [
-    { "binding": "LEADS_DB", "database_name": "kittech-leads", "database_id": "426d25ee-cce2-4e6f-b663-604fb1ecbaad" }
+    { "binding": "LEADS_DB", "database_name": "kittech-leads", "database_id": "426d25ee-cce2-4e6f-b663-604fb1ecbaad" },
+    { "binding": "SOAT_DB", "database_name": "kit-soat-van-ban-dem", "database_id": "61cb2cee-68e9-4a8b-9c8e-3e2afdc68108" }
   ],
   "triggers": {
     "crons": ["0 22 * * *", "0 23 * * *", "0 0 * * *"]

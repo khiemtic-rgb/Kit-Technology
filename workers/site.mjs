@@ -7,6 +7,7 @@
  */
 import { bumpPageView, handleStatsApi } from './stats-api.mjs';
 import { LEAD_PATH, handleLeadPost, leadsMaintenance } from './leads.mjs';
+import { handleSoatVanBanStats } from './soat-van-ban-stats.mjs';
 
 /**
  * Temporary (302) redirects for pages that are being updated.
@@ -136,6 +137,11 @@ export default {
     if (!isFile && !url.pathname.endsWith('/')) {
       url.pathname = `${url.pathname}/`;
       return Response.redirect(url.toString(), 301);
+    }
+
+    // Lượt dùng công cụ Soát văn bản (D1 kit-soat-van-ban-dem, chỉ đọc), cùng mật khẩu với /api/stats/.
+    if (url.pathname === '/api/stats/soat-van-ban/') {
+      return handleSoatVanBanStats(request, env);
     }
 
     if (url.pathname === '/api/stats/' || url.pathname === '/api/stats') {

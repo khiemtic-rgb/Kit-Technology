@@ -40,6 +40,44 @@ const copy = vi
       showLess: 'Thu gọn',
       sampleNote:
         'Cloudflare đếm theo mẫu nên số nhỏ thường tròn chục: dùng để so các trang với nhau, không phải đếm chính xác từng người. Ngày tính theo giờ UTC (hôm nay bắt đầu lúc 7 giờ sáng giờ Việt Nam).',
+      soat: {
+        title: 'Công cụ Soát văn bản',
+        lead: 'Lượt dùng soatvanban.kittech.vn. Đếm chính xác, không lấy mẫu; ngày tính theo giờ Việt Nam. Không tính trình duyệt đã tắt đếm, bản chạy thử trên máy và trình duyệt tự động.',
+        loading: 'Đang tải số liệu Soát văn bản…',
+        error: 'Chưa lấy được số liệu Soát văn bản. Bấm Tải lại sau ít phút.',
+        empty: 'Chưa có lượt nào.',
+        colPeriod: 'Khoảng',
+        colDay: 'Ngày',
+        colMay: 'Máy',
+        cols: { 'mo-trang': 'Mở trang', 'soat-xong': 'Soát xong', sua: 'Sửa', 'tai-file': 'Tải file', 'bao-sai': 'Báo sai' },
+        today: 'Hôm nay',
+        d7: '7 ngày gần nhất',
+        month: 'Tháng này',
+        byDay: 'Theo ngày (30 ngày gần nhất)',
+        byType: 'Soát xong theo loại văn bản (30 ngày)',
+        byRule: 'Bấm «Báo lỗi này không đúng» theo quy tắc (30 ngày)',
+        colType: 'Loại văn bản',
+        colRule: 'Quy tắc',
+        colCount: 'Số lượt',
+        types: { 'cong-van': 'Công văn', 'quyet-dinh': 'Quyết định', 'hop-dong': 'Hợp đồng' },
+        rules: {
+          'kho-giay-le-trang': 'Khổ giấy và lề trang',
+          'phong-co-chu-gian-dong': 'Phông chữ, cỡ chữ và giãn dòng',
+          'quoc-hieu-tieu-ngu': 'Quốc hiệu, Tiêu ngữ',
+          'so-ky-hieu': 'Số và ký hiệu văn bản',
+          'dia-danh-ngay-thang': 'Địa danh, ngày tháng ban hành',
+          'noi-nhan': 'Nơi nhận và dòng lưu',
+          'so-trang': 'Số trang',
+          'ngay-thu-hop-le': 'Ngày không tồn tại, thứ không khớp ngày',
+          'so-tien-bang-chu': 'Số tiền bằng số và bằng chữ',
+          'danh-so-cum-tu': 'Đánh số Điều, khoản; cụm từ cần thay',
+          'can-chinh-doan': 'Căn chỉnh đoạn nội dung',
+          'chinh-ta': 'Gợi ý chính tả',
+        },
+        mayNote:
+          '«Máy» là số trình duyệt mở trang: trong ngày ở hàng Hôm nay và bảng theo ngày, trong tháng ở hàng Tháng này. Hàng 7 ngày không có số máy vì trình duyệt chỉ báo lần đầu trong ngày và trong tháng. Một người dùng hai trình duyệt tính là hai máy.',
+        capped: 'Ngày chạm trần chống lạm dụng, số đếm thiếu: {d}',
+      },
     }
   : {
       title: 'Traffic statistics',
@@ -72,6 +110,31 @@ const copy = vi
       showLess: 'Show less',
       sampleNote:
         'Cloudflare samples traffic, so small numbers are often rounded to tens: compare pages with each other rather than reading exact counts. Days are in UTC.',
+      soat: {
+        title: 'Document check tool',
+        lead: 'Usage of soatvanban.kittech.vn. Exact counts, not sampled; days in Vietnam time. Browsers that turned counting off, local test runs and automated browsers are not counted.',
+        loading: 'Loading document check figures…',
+        error: 'Could not load document check figures. Refresh in a few minutes.',
+        empty: 'Nothing yet.',
+        colPeriod: 'Period',
+        colDay: 'Day',
+        colMay: 'Browsers',
+        cols: { 'mo-trang': 'Opened', 'soat-xong': 'Checked', sua: 'Fixed', 'tai-file': 'Downloaded', 'bao-sai': 'Reported wrong' },
+        today: 'Today',
+        d7: 'Last 7 days',
+        month: 'This month',
+        byDay: 'By day (last 30 days)',
+        byType: 'Checks by document type (30 days)',
+        byRule: '“This finding is wrong” reports by rule (30 days)',
+        colType: 'Document type',
+        colRule: 'Rule',
+        colCount: 'Count',
+        types: { 'cong-van': 'Official letter', 'quyet-dinh': 'Decision', 'hop-dong': 'Contract' },
+        rules: {},
+        mayNote:
+          '“Browsers” counts browsers that opened the tool: per day in the Today row and the daily table, per month in the This month row. The 7-day row has no browser count because browsers only report their first visit of the day and of the month.',
+        capped: 'Days that hit the abuse cap (counts are short): {d}',
+      },
     };
 ---
 
@@ -199,6 +262,29 @@ const copy = vi
         <button type="button" class="btn btn-secondary stats-more" data-stats-more hidden></button>
       </div>
 
+      <div class="stats-pages stats-soat" data-soat hidden data-soat-copy={JSON.stringify(copy.soat)}>
+        <h2>{copy.soat.title}</h2>
+        <p class="stats-pages-hint">{copy.soat.lead}</p>
+        <p class="stats-pages-msg" data-soat-msg></p>
+        <div data-soat-body hidden>
+          <div class="stats-scroll"><table class="stats-table" data-soat-sum></table></div>
+          <h3>{copy.soat.byDay}</h3>
+          <div class="stats-scroll"><table class="stats-table" data-soat-days></table></div>
+          <div class="stats-soat-two">
+            <div>
+              <h3>{copy.soat.byType}</h3>
+              <table class="stats-table" data-soat-types></table>
+            </div>
+            <div>
+              <h3>{copy.soat.byRule}</h3>
+              <table class="stats-table" data-soat-rules></table>
+            </div>
+          </div>
+          <p class="stats-pages-msg" data-soat-capped hidden></p>
+          <p class="stats-note">{copy.soat.mayNote}</p>
+        </div>
+      </div>
+
       <p class="stats-note">{copy.note}</p>
       <p class="stats-note">{copy.sampleNote}</p>
     </div>
@@ -318,6 +404,137 @@ const copy = vi
 
     var fmt = new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 });
 
+    // --- Công cụ Soát văn bản (/api/stats/soat-van-ban/): lỗi ở đây không làm hỏng phần số liệu kittech.vn ---
+    var soatBox = root.querySelector('[data-soat]');
+    var soatMsg = root.querySelector('[data-soat-msg]');
+    var soatBody = root.querySelector('[data-soat-body]');
+    var soatCapped = root.querySelector('[data-soat-capped]');
+    var soatCopy = {};
+    try {
+      soatCopy = JSON.parse((soatBox && soatBox.getAttribute('data-soat-copy')) || '{}');
+    } catch (e) {
+      soatCopy = {};
+    }
+    var SOAT_COLS = ['mo-trang', 'soat-xong', 'sua', 'tai-file', 'bao-sai'];
+
+    function soatTable(sel, head, rows) {
+      var table = root.querySelector(sel);
+      if (!table) return;
+      table.textContent = '';
+      var thead = document.createElement('thead');
+      var tr = document.createElement('tr');
+      head.forEach(function (h, i) {
+        var th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = h;
+        if (i > 0) th.className = 'num';
+        tr.appendChild(th);
+      });
+      thead.appendChild(tr);
+      table.appendChild(thead);
+      var tbody = document.createElement('tbody');
+      if (!rows.length) {
+        var r0 = document.createElement('tr');
+        var c0 = document.createElement('td');
+        c0.colSpan = head.length;
+        c0.textContent = soatCopy.empty || '';
+        r0.appendChild(c0);
+        tbody.appendChild(r0);
+      }
+      rows.forEach(function (cells) {
+        var r = document.createElement('tr');
+        cells.forEach(function (v, i) {
+          var c = document.createElement(i === 0 ? 'th' : 'td');
+          if (i === 0) c.scope = 'row';
+          else c.className = 'num';
+          c.textContent = v === null ? '—' : typeof v === 'number' ? fmt.format(v) : String(v);
+          r.appendChild(c);
+        });
+        tbody.appendChild(r);
+      });
+      table.appendChild(tbody);
+    }
+
+    function soatRow(label, o) {
+      return [label, o.may === null || o.may === undefined ? null : Number(o.may) || 0].concat(
+        SOAT_COLS.map(function (k) {
+          return Number(o[k]) || 0;
+        }),
+      );
+    }
+
+    function vnDate(d) {
+      var p = String(d || '').split('-');
+      return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : String(d || '');
+    }
+
+    async function loadSoat(key) {
+      if (!soatBox) return;
+      soatBox.hidden = false;
+      if (soatMsg) {
+        soatMsg.hidden = false;
+        soatMsg.textContent = soatCopy.loading || '';
+      }
+      try {
+        var res = await fetch('/api/stats/soat-van-ban/', {
+          headers: { accept: 'application/json', authorization: 'Bearer ' + key },
+          cache: 'no-store',
+        });
+        var data = await res.json();
+        if (!res.ok || !data || !data.ok) throw new Error('soat');
+        var cols = soatCopy.cols || {};
+        var head = [soatCopy.colPeriod, soatCopy.colMay].concat(
+          SOAT_COLS.map(function (k) {
+            return cols[k] || k;
+          }),
+        );
+        soatTable('[data-soat-sum]', head, [
+          soatRow(soatCopy.today, data.today || {}),
+          soatRow(soatCopy.d7, data.last7Days || {}),
+          soatRow(soatCopy.month, data.thisMonth || {}),
+        ]);
+        var days = (Array.isArray(data.days) ? data.days : []).filter(function (d) {
+          return (Number(d.may) || 0) + SOAT_COLS.reduce(function (a, k) { return a + (Number(d[k]) || 0); }, 0) > 0;
+        });
+        soatTable(
+          '[data-soat-days]',
+          [soatCopy.colDay].concat(head.slice(1)),
+          days.map(function (d) {
+            return soatRow(vnDate(d.date), d);
+          }),
+        );
+        var types = soatCopy.types || {};
+        var rules = soatCopy.rules || {};
+        soatTable(
+          '[data-soat-types]',
+          [soatCopy.colType, soatCopy.colCount],
+          (data.byType || []).map(function (t) {
+            return [types[t.key] || t.key, Number(t.count) || 0];
+          }),
+        );
+        soatTable(
+          '[data-soat-rules]',
+          [soatCopy.colRule, soatCopy.colCount],
+          (data.byRule || []).map(function (t) {
+            return [rules[t.key] ? rules[t.key] + ' (' + t.key + ')' : t.key, Number(t.count) || 0];
+          }),
+        );
+        var capped = Array.isArray(data.cappedDays) ? data.cappedDays : [];
+        if (soatCapped) {
+          soatCapped.hidden = !capped.length;
+          soatCapped.textContent = capped.length ? String(soatCopy.capped || '{d}').replace('{d}', capped.map(vnDate).join(', ')) : '';
+        }
+        if (soatMsg) soatMsg.hidden = true;
+        if (soatBody) soatBody.hidden = false;
+      } catch (e) {
+        if (soatBody) soatBody.hidden = true;
+        if (soatMsg) {
+          soatMsg.hidden = false;
+          soatMsg.textContent = soatCopy.error || '';
+        }
+      }
+    }
+
     function showLoginError(message) {
       if (!loginError) return;
       loginError.textContent = message || '';
@@ -399,6 +616,7 @@ const copy = vi
       if (chart) chart.removeAttribute('hidden');
       pagesData = data.pages && typeof data.pages === 'object' ? data.pages : null;
       renderPages();
+      loadSoat(key);
     }
 
     async function login() {
@@ -748,6 +966,62 @@ const copy = vi
 
   .stats-more {
     margin-top: 1rem;
+  }
+
+  .stats-soat h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 0.98rem;
+    color: var(--color-navy);
+  }
+
+  .stats-scroll {
+    overflow-x: auto;
+  }
+
+  /* Seven columns: let the number columns size to their content. */
+  .stats-soat .stats-table :global(.num) {
+    width: auto;
+    padding-left: 0.75rem;
+  }
+
+  .stats-soat .stats-table :global(thead th) {
+    padding: 0.6rem 0 0.5rem 0;
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .stats-soat .stats-table :global(thead th.num) {
+    text-align: right;
+    padding-left: 0.75rem;
+  }
+
+  .stats-soat .stats-table :global(th[scope='row']) {
+    text-align: left;
+    padding: 0.6rem 0.5rem 0.6rem 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-navy);
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .stats-soat-two {
+    display: grid;
+    gap: 0 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-soat-two .stats-table :global(th[scope='row']) {
+    white-space: normal;
+  }
+
+  @media (max-width: 900px) {
+    .stats-soat-two {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* .btn sets display, which would override the hidden attribute. */
