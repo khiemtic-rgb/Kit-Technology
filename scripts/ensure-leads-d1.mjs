@@ -2,7 +2,7 @@
  * Ensure the D1 database for form submissions (binding LEADS_DB) before deploy.
  * - creates database `kittech-leads` if it does not exist;
  * - applies migrations/leads/*.sql (all statements are CREATE ... IF NOT EXISTS);
- * - patches wrangler.jsonc with the d1_databases binding.
+ * - patches wrangler.jsonc with the LEADS_DB binding (other d1_databases entries are kept).
  * If wrangler.jsonc already pins a LEADS_DB binding and the token cannot read D1 (code 10000),
  * the pinned binding is kept and the deploy continues (schema is managed with wrangler d1 execute).
  * Any other error fails the deploy (exit 1): without LEADS_DB the contact form cannot save requests.
@@ -71,7 +71,11 @@ try {
 
   const raw = readFileSync(WRANGLER, 'utf8');
   const conf = JSON.parse(raw.replace(/^﻿/, '').replace(/^\s*\/\/.*$/gm, ''));
-  conf.d1_databases = [{ binding: BINDING, database_name: NAME, database_id: db.uuid }];
+  // Only replace LEADS_DB: other D1 bindings (SOAT_DB, read by /api/stats/soat-van-ban/) stay as pinned.
+  conf.d1_databases = [
+    ...(conf.d1_databases || []).filter((d) => d.binding !== BINDING),
+    { binding: BINDING, database_name: NAME, database_id: db.uuid },
+  ];
   writeFileSync(WRANGLER, `${JSON.stringify(conf, null, 2)}\n`);
   console.log(`[leads-d1] wrote ${BINDING} into ${WRANGLER}`);
 } catch (err) {
