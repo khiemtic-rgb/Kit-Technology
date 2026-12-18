@@ -1,0 +1,46 @@
+---
+/**
+ * Bộ đếm lượt xem chính xác (gửi tới /api/dem/, xem workers/dem-luot-xem.mjs).
+ * - Chỉ chạy trên kittech.vn: máy dựng thử, localhost không được tính.
+ * - Không cookie. localStorage giữ một khóa "kt-dem-ngay" là ngày (giờ VN) trình duyệt đã được đếm,
+ *   để đếm số máy mỗi ngày. "kt-dem-tat" = "1" thì không đếm (trang thống kê tự đặt khi đăng nhập).
+ * - Chỉ gửi đường dẫn trang và cờ "máy mới hôm nay". Không gửi tham số URL, nguồn giới thiệu hay mã gì khác.
+ * - Trình duyệt do máy điều khiển (navigator.webdriver) và trang chưa hiện trên màn hình (prerender) không gửi.
+ */
+---
+
+<script is:inline>
+  (function () {
+    try {
+      if (location.hostname !== 'kittech.vn' || navigator.webdriver) return;
+      var p = location.pathname;
+      if (/^\/(vi|en)\/(thong-ke|stats)\//.test(p)) return;
+      var ls = window.localStorage;
+      if (ls.getItem('kt-dem-tat') === '1') return;
+      var d = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+      var gui = function () {
+        var m = ls.getItem('kt-dem-ngay') === d ? 0 : 1;
+        if (m) ls.setItem('kt-dem-ngay', d);
+        fetch('/api/dem/', {
+          method: 'POST',
+          keepalive: true,
+          credentials: 'omit',
+          headers: { 'content-type': 'text/plain' },
+          body: JSON.stringify({ p: p, m: m }),
+        }).catch(function () {});
+      };
+      if (document.visibilityState === 'visible') {
+        gui();
+      } else {
+        var khiHien = function () {
+          if (document.visibilityState !== 'visible') return;
+          document.removeEventListener('visibilitychange', khiHien);
+          gui();
+        };
+        document.addEventListener('visibilitychange', khiHien);
+      }
+    } catch (e) {
+      // localStorage bị chặn hay lỗi khác: không đếm, trang vẫn chạy bình thường.
+    }
+  })();
+</script>

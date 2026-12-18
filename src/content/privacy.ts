@@ -7,6 +7,8 @@ import type { Locale } from '../i18n';
  *    notification email goes through Cloudflare Email Routing to the Worker secret LEAD_TO;
  *  - D1 rows are deleted 24 months after submission (daily cron);
  *  - the site runs on Cloudflare (Workers, Web Analytics, a daily page-view counter);
+ *  - an exact page-view counter (src/components/DemLuotXem.astro → workers/dem-luot-xem.mjs, D1 kittech-dem):
+ *    sends only the page path and a "first visit today" flag; localStorage keys kt-dem-ngay / kt-dem-tat; no cookie, no IP;
  *  - pages load Google Fonts; the contact page embeds a Google Maps iframe.
  */
 
@@ -56,7 +58,7 @@ const vi: PolicyContent = {
         'Dữ liệu bạn nhập vào form: họ tên, số điện thoại, email (không bắt buộc), nội dung yêu cầu; với form gửi yêu cầu còn có tên đơn vị, nhóm nhu cầu, ngân sách dự kiến, tỉnh/thành và đường dẫn tài liệu bạn chọn chia sẻ (các ô này không bắt buộc, trừ tên đơn vị ở một số loại yêu cầu).',
         'Bằng chứng đồng ý: thời điểm bạn bấm gửi và phiên bản nội dung đồng ý bạn đã đọc.',
         'Khi bạn gửi form, hệ thống lưu thêm trang bạn gửi, loại trình duyệt và một mã băm một chiều của địa chỉ IP (không lưu địa chỉ IP gốc) để chống gửi lặp và thư rác.',
-        'Dữ liệu kỹ thuật do hạ tầng xử lý khi bạn truy cập: địa chỉ IP, loại trình duyệt, trang đã xem. Website dùng Cloudflare Web Analytics và một bộ đếm tổng số lượt xem theo ngày; bộ đếm này không lưu dữ liệu nhận diện từng người.',
+        'Dữ liệu kỹ thuật do hạ tầng xử lý khi bạn truy cập: địa chỉ IP, loại trình duyệt, trang đã xem. Website dùng Cloudflare Web Analytics và bộ đếm lượt xem của riêng KIT. Bộ đếm của KIT chỉ nhận đường dẫn trang bạn xem và cho biết đây có phải lần đầu trình duyệt vào website trong ngày; nó chỉ lưu số lượt cộng dồn theo ngày và theo trang, không lưu địa chỉ IP, loại trình duyệt hay cookie. Để không đếm trùng trong ngày, trình duyệt của bạn giữ ngày truy cập gần nhất trong bộ nhớ của trình duyệt (localStorage, khóa kt-dem-ngay); bạn có thể xóa bằng cách xóa dữ liệu trang web trong trình duyệt.',
       ],
       paragraphs: [
         'Website không yêu cầu bạn cung cấp dữ liệu cá nhân nhạy cảm. Vui lòng không gửi dữ liệu sức khỏe, tài chính hoặc giấy tờ tùy thân qua form.',
@@ -150,7 +152,7 @@ const en: PolicyContent = {
         'What you type into the form: name, phone number, email (optional), message; the request form also asks for organisation name, type of need, expected budget, province and a link to documents you choose to share (optional, except organisation name for some request types).',
         'Proof of consent: the time you submitted and the version of the consent wording you agreed to.',
         'When you submit a form we also store the page you used, your browser type and a one-way hash of your IP address (not the IP address itself) to prevent duplicate submissions and spam.',
-        'Technical data handled by our infrastructure when you visit: IP address, browser type, pages viewed. The site uses Cloudflare Web Analytics and a daily total page-view counter that does not identify individuals.',
+        'Technical data handled by our infrastructure when you visit: IP address, browser type, pages viewed. The site uses Cloudflare Web Analytics and KIT’s own page-view counter. KIT’s counter receives only the path of the page you view and whether this is the browser’s first visit to the site that day; it stores only running totals per day and per page, with no IP address, browser type or cookie. To avoid counting you twice in a day, your browser keeps the date of your last visit in its local storage (localStorage, key kt-dem-ngay); you can remove it by clearing site data in your browser.',
       ],
       paragraphs: [
         'Please do not send sensitive data (health, financial or identity documents) through the forms.',
