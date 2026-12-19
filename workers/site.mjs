@@ -107,6 +107,18 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // Bộ đếm lượt xem chính xác (D1 kittech-dem). Trước chuyển hướng www: 301 làm mất gói POST từ www.
+    if (url.pathname === DEM_PATH) {
+      return handleDemPost(request, env);
+    }
+
+    const slashPath = url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`;
+
+    // Before the www and trailing-slash 301s: a redirect would turn the POST into a GET.
+    if (slashPath === LEAD_PATH) {
+      return handleLeadPost(request, env, ctx);
+    }
+
     // Prefer apex host (avoid www + non-www duplicates in Google).
     if (url.hostname === 'www.kittech.vn') {
       url.hostname = 'kittech.vn';
@@ -117,16 +129,6 @@ export default {
       return Response.redirect(`${url.origin}/vi/`, 301);
     }
 
-    const slashPath = url.pathname.endsWith('/') ? url.pathname : `${url.pathname}/`;
-
-    // Before the trailing-slash 301: a redirect would turn the POST into a GET.
-    if (slashPath === LEAD_PATH) {
-      return handleLeadPost(request, env, ctx);
-    }
-    // Bộ đếm lượt xem chính xác (D1 kittech-dem). Trang gửi tới đúng /api/dem/.
-    if (url.pathname === DEM_PATH) {
-      return handleDemPost(request, env);
-    }
     const oldTarget = OLD_PAGE_REDIRECTS[slashPath];
     if (oldTarget) {
       return Response.redirect(`${url.origin}${oldTarget}`, 301);
