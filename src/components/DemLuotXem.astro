@@ -1,7 +1,7 @@
 ---
 /**
  * Bộ đếm lượt xem chính xác (gửi tới /api/dem/, xem workers/dem-luot-xem.mjs).
- * - Chỉ chạy trên kittech.vn: máy dựng thử, localhost không được tính.
+ * - Chỉ chạy trên kittech.vn và www.kittech.vn (tệp tĩnh được phục vụ trước Worker nên www không bị chuyển hướng): máy dựng thử, localhost không được tính.
  * - Không cookie. localStorage giữ một khóa "kt-dem-ngay" là ngày (giờ VN) trình duyệt đã được đếm,
  *   để đếm số máy mỗi ngày. "kt-dem-tat" = "1" thì không đếm (trang thống kê tự đặt khi đăng nhập).
  * - Chỉ gửi đường dẫn trang và cờ "máy mới hôm nay". Không gửi tham số URL, nguồn giới thiệu hay mã gì khác.
@@ -12,7 +12,7 @@
 <script is:inline>
   (function () {
     try {
-      if (location.hostname !== 'kittech.vn' || navigator.webdriver) return;
+      if (!/^(www\.)?kittech\.vn$/.test(location.hostname) || navigator.webdriver) return;
       var p = location.pathname;
       if (/^\/(vi|en)\/(thong-ke|stats)\//.test(p)) return;
       var ls = window.localStorage;
