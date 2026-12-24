@@ -89,6 +89,13 @@ export const siteImages = {
     kind: 'that',
     ratio: '16:9',
   },
+  // Ảnh chụp trang đầu các website mẫu trên demo.kittech.vn (1280x860).
+  'demo-xay-dung': { file: 'demo-xay-dung.webp', alt: 'Trang đầu website mẫu xây dựng, nội thất trên demo.kittech.vn', kind: 'that', ratio: '3:2' },
+  'demo-dac-san': { file: 'demo-dac-san.webp', alt: 'Trang đầu website mẫu cửa hàng đặc sản trên demo.kittech.vn', kind: 'that', ratio: '3:2' },
+  'demo-nha-hang': { file: 'demo-nha-hang.webp', alt: 'Trang đầu website mẫu nhà hàng, quán ăn trên demo.kittech.vn', kind: 'that', ratio: '3:2' },
+  'demo-spa': { file: 'demo-spa.webp', alt: 'Trang đầu website mẫu spa, làm đẹp trên demo.kittech.vn', kind: 'that', ratio: '3:2' },
+  'demo-khach-san': { file: 'demo-khach-san.webp', alt: 'Trang đầu website mẫu khách sạn, du lịch trên demo.kittech.vn', kind: 'that', ratio: '3:2' },
+  'demo-cong-nghiep': { file: 'demo-cong-nghiep.webp', alt: 'Trang đầu website mẫu nhà máy, xưởng trên demo.kittech.vn', kind: 'that', ratio: '3:2' },
 } satisfies Record<string, SiteImage>;
 
 export type SiteImageKey = keyof typeof siteImages;

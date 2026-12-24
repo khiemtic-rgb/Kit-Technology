@@ -12,6 +12,8 @@ export type NavGroup = {
   items?: NavItem[];
   /** Dropdown panel rendered by Header.astro. */
   mega?: 'services';
+  /** Link sang trang khác (ví dụ demo.kittech.vn): mở tab mới. */
+  external?: boolean;
 };
 
 export type PageEntry = {
@@ -209,6 +211,7 @@ export const mainNav: Record<Locale, NavGroup[]> = {
     { label: 'Sản phẩm', href: pageUrl('vi', 'san-pham') },
     { label: 'Kiến thức', href: pageUrl('vi', 'blog') },
     { label: 'Giới thiệu', href: pageUrl('vi', 'gioi-thieu') },
+    { label: 'Xem demo', href: 'https://demo.kittech.vn/', external: true },
   ],
   en: [
     { label: 'Home', href: '/en/' },

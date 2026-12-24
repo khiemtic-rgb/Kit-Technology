@@ -106,6 +106,13 @@ const faqLd = {
         <div class="sv-actions">
           <a class="btn btn-primary" href={requestHref('tu-van', service.slug)}>Yêu cầu tư vấn <Icon name="arrowRight" size={16} /></a>
           <a class="btn btn-secondary" href={requestHref('bao-gia', service.slug)}>Nhận báo giá</a>
+          {
+            service.tryDemo && (
+              <a class="btn btn-secondary" href={service.tryDemo.href} target="_blank" rel="noopener noreferrer">
+                {service.tryDemo.label}
+              </a>
+            )
+          }
         </div>
         <p class="sv-call">Hoặc gọi <a href="tel:+84984660399">0984.660.399</a></p>
       </div>
@@ -183,6 +190,28 @@ const faqLd = {
       }
     </div>
   </section>
+
+  {
+    service.demoGallery && (
+      <section class="sv-demo" aria-labelledby="sv-demo-title">
+        <div class="container">
+          <h2 id="sv-demo-title">{service.demoGallery.title}</h2>
+          <ul class="sv-demo-grid">
+            {service.demoGallery.items.map((d) => (
+              <li>
+                <a href={d.href} target="_blank" rel="noopener noreferrer">
+                  <SiteImage name={d.image as SiteImageKey} class="sv-demo-img" sizes="(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw" />
+                  <span>
+                    {d.label} <Icon name="arrowRight" size={16} />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   {
     deliverables.length > 0 && (
@@ -511,6 +540,63 @@ const faqLd = {
     gap: 0.4rem 2rem;
   }
 
+  /* Demo: ô có ảnh, mở website mẫu trên demo.kittech.vn. Máy tính 3 cột, máy tính bảng 2, điện thoại 1. */
+  .sv-demo {
+    padding: clamp(3rem, 6vw, 4.5rem) 0;
+  }
+
+  .sv-demo-grid {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .sv-demo-grid a {
+    display: block;
+    height: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    color: var(--color-navy);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .sv-demo-grid a:hover {
+    border-color: rgba(10, 102, 255, 0.35);
+    box-shadow: 0 12px 30px rgba(8, 27, 58, 0.1);
+    text-decoration: none;
+  }
+
+  .sv-demo-grid a:hover span {
+    color: var(--color-primary);
+  }
+
+  .sv-demo-grid :global(.sv-demo-img) {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .sv-demo-grid :global(.sv-demo-img img) {
+    object-position: top;
+  }
+
+  .sv-demo-grid span {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.1rem;
+    font-weight: 700;
+  }
+
+  .sv-demo-grid span :global(svg) {
+    color: var(--color-primary);
+    flex: 0 0 auto;
+  }
+
   /* Deliverables: navy band */
   .sv-get {
     padding: clamp(3rem, 6vw, 4.5rem) 0;
@@ -787,7 +873,8 @@ const faqLd = {
       grid-template-columns: 1fr;
     }
 
-    .sv-items-grid {
+    .sv-items-grid,
+    .sv-demo-grid {
       grid-template-columns: 1fr 1fr;
     }
   }
@@ -807,7 +894,8 @@ const faqLd = {
     }
 
     .sv-items-grid,
-    .sv-who-grid {
+    .sv-who-grid,
+    .sv-demo-grid {
       grid-template-columns: 1fr;
       gap: 1.25rem;
     }

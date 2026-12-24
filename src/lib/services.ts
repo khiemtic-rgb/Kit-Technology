@@ -62,6 +62,10 @@ export type ServiceGroup = {
   note?: string;
   related: string[];
   faq: ServiceFaq[];
+  /** Nút thứ ba ở hero, mở bản dùng thử trên demo.kittech.vn (tab mới). */
+  tryDemo?: { label: string; href: string };
+  /** Mục "Xem thử theo ngành": các ô có ảnh, mỗi ô mở một website mẫu trên demo.kittech.vn. */
+  demoGallery?: { title: string; items: { label: string; href: string; image: string }[] };
 };
 
 export const SERVICES_PATH = '/vi/dich-vu/';
@@ -519,6 +523,7 @@ export const serviceGroups: ServiceGroup[] = [
       "Tài khoản quản trị và hướng dẫn sử dụng.",
       "Mã nguồn và tài liệu kỹ thuật, nếu hợp đồng có thỏa thuận.",
     ],
+    tryDemo: { label: 'Thử kết nối phần mềm', href: 'https://demo.kittech.vn/ket-noi/' },
     related: ['tu-van-chuyen-doi-so', 'ai-tu-dong-hoa', 'cloud-may-chu'],
     faq: [
       {
@@ -884,6 +889,7 @@ export const serviceGroups: ServiceGroup[] = [
       "Công cụ tra cứu hoặc dashboard theo yêu cầu.",
       "Biên bản đối chiếu số lượng hồ sơ.",
     ],
+    tryDemo: { label: 'Thử báo cáo từ Excel', href: 'https://demo.kittech.vn/bao-cao/' },
     related: ['tu-van-chuyen-doi-so', 'ai-tu-dong-hoa', 'phan-mem-ung-dung'],
     faq: [
       {
@@ -967,6 +973,17 @@ export const serviceGroups: ServiceGroup[] = [
       "Hướng dẫn sửa bài, thay ảnh, thêm trang.",
       "Form liên hệ gửi thẳng về email của đơn vị.",
     ],
+    demoGallery: {
+      title: 'Xem thử theo ngành',
+      items: [
+        { label: 'Xây dựng, nội thất', href: 'https://demo.kittech.vn/website/#xay-dung', image: 'demo-xay-dung' },
+        { label: 'Cửa hàng đặc sản', href: 'https://demo.kittech.vn/website/#dac-san', image: 'demo-dac-san' },
+        { label: 'Nhà hàng, quán ăn', href: 'https://demo.kittech.vn/website/#nha-hang', image: 'demo-nha-hang' },
+        { label: 'Spa, làm đẹp', href: 'https://demo.kittech.vn/website/#spa', image: 'demo-spa' },
+        { label: 'Khách sạn, du lịch', href: 'https://demo.kittech.vn/website/#khach-san', image: 'demo-khach-san' },
+        { label: 'Nhà máy, xưởng', href: 'https://demo.kittech.vn/website/#cong-nghiep', image: 'demo-cong-nghiep' },
+      ],
+    },
     related: ['truyen-thong-noi-dung-so', 'cloud-may-chu', 'phan-mem-ung-dung'],
     faq: [
       {

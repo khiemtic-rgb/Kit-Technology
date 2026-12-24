@@ -83,7 +83,12 @@ function isActive(href: string): boolean {
                 </div>
               </div>
             ) : (
-              <a class:list={['nav-top', { active: isActive(item.href) }]} href={item.href}>
+              <a
+                class:list={['nav-top', { active: !item.external && isActive(item.href) }]}
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
                 {item.label}
               </a>
             ),
