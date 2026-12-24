@@ -11,7 +11,7 @@ export type NavGroup = {
   href: string;
   items?: NavItem[];
   /** Dropdown panel rendered by Header.astro. */
-  mega?: 'services';
+  mega?: 'services' | 'demo';
   /** Link sang trang khác (ví dụ demo.kittech.vn): mở tab mới. */
   external?: boolean;
 };
@@ -211,7 +211,7 @@ export const mainNav: Record<Locale, NavGroup[]> = {
     { label: 'Sản phẩm', href: pageUrl('vi', 'san-pham') },
     { label: 'Kiến thức', href: pageUrl('vi', 'blog') },
     { label: 'Giới thiệu', href: pageUrl('vi', 'gioi-thieu') },
-    { label: 'Xem demo', href: 'https://demo.kittech.vn/', external: true },
+    { label: 'Dùng thử', href: 'https://demo.kittech.vn/', mega: 'demo', external: true },
   ],
   en: [
     { label: 'Home', href: '/en/' },
@@ -222,6 +222,14 @@ export const mainNav: Record<Locale, NavGroup[]> = {
     { label: 'Company', href: pageUrl('en', 'company') },
   ],
 };
+
+/** Menu "Dùng thử" (chỉ tiếng Việt): các bản dùng thử trên demo.kittech.vn, mở tab mới. */
+export const demoMenu: { label: string; desc: string; href: string }[] = [
+  { label: 'Website mẫu', desc: 'Sáu ngành, gõ tên anh chị vào xem thử', href: 'https://demo.kittech.vn/website/' },
+  { label: 'Báo cáo từ Excel', desc: 'Thả file, có ngay doanh thu, công nợ, hàng sắp hết', href: 'https://demo.kittech.vn/bao-cao/' },
+  { label: 'Kết nối phần mềm', desc: 'Nhập đơn một lần, kho và kế toán tự cập nhật', href: 'https://demo.kittech.vn/ket-noi/' },
+  { label: 'Chuông gọi bàn', desc: 'Khách quét mã tại bàn, chuông trong quầy kêu', href: 'https://demo.kittech.vn/chuong/' },
+];
 
 export function getHubChildren(locale: Locale, hubKey: string): PageEntry[] {
   const hub = pages.find((item) => item.key === hubKey);

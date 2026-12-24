@@ -89,6 +89,12 @@ export const siteImages = {
     kind: 'that',
     ratio: '16:9',
   },
+  'den-viet': {
+    file: 'den-viet.webp',
+    alt: 'Khu đền, chùa, đình 3D trong Đền Việt',
+    kind: 'that',
+    ratio: '16:9',
+  },
   // Ảnh chụp trang đầu các website mẫu trên demo.kittech.vn (1280x860).
   'demo-xay-dung': { file: 'demo-xay-dung.webp', alt: 'Trang đầu website mẫu xây dựng, nội thất trên demo.kittech.vn', kind: 'that', ratio: '3:2' },
   'demo-dac-san': { file: 'demo-dac-san.webp', alt: 'Trang đầu website mẫu cửa hàng đặc sản trên demo.kittech.vn', kind: 'that', ratio: '3:2' },

@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import { t, type Locale } from '../i18n';
 import { getAlternateLocalePath, contactPath, getLocaleFromPath } from '../lib/routes';
-import { mainNav } from '../lib/site-map';
+import { mainNav, demoMenu } from '../lib/site-map';
 import { serviceClusters, serviceHref, clusterHref, SERVICES_PATH, REQUEST_PATH } from '../lib/services';
 
 interface Props {
@@ -79,6 +79,33 @@ function isActive(href: string): boolean {
                   <div class="mega-foot">
                     <a href={SERVICES_PATH}>Xem tất cả dịch vụ <Icon name="arrowRight" size={14} /></a>
                     <span>KIT tư vấn và tổ chức triển khai, trực tiếp hoặc cùng đối tác chuyên môn.</span>
+                  </div>
+                </div>
+              </div>
+            ) : item.mega === 'demo' ? (
+              <div class="nav-mega" data-mega>
+                <a class="nav-top nav-top-mega" href={item.href} target="_blank" rel="noopener noreferrer" aria-haspopup="true">
+                  {item.label}
+                  <Icon name="arrowDown" size={14} />
+                </a>
+                <button type="button" class="nav-mega-toggle" aria-expanded="false" data-mega-toggle>
+                  <span class="sr-only">Mở danh sách dùng thử</span>
+                  <Icon name="arrowDown" size={16} />
+                </button>
+                <div class="mega-panel" data-mega-panel>
+                  <ul class="demo-grid">
+                    {demoMenu.map((d) => (
+                      <li>
+                        <a class="demo-item" href={d.href} target="_blank" rel="noopener noreferrer">
+                          <span class="demo-name">{d.label}</span>
+                          <span class="demo-desc">{d.desc}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="mega-foot">
+                    <a href={item.href} target="_blank" rel="noopener noreferrer">Xem tất cả bản dùng thử <Icon name="arrowRight" size={14} /></a>
+                    <span>Mở ở thẻ mới, dùng ngay trên trình duyệt.</span>
                   </div>
                 </div>
               </div>
@@ -441,6 +468,50 @@ function isActive(href: string): boolean {
     text-decoration: none;
   }
 
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .demo-item {
+    display: block;
+    height: 100%;
+    padding: 0.75rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    text-decoration: none;
+  }
+
+  .demo-item:hover,
+  .demo-item:focus-visible {
+    border-color: rgba(10, 102, 255, 0.35);
+    background: var(--color-accent-light);
+    text-decoration: none;
+  }
+
+  .demo-name {
+    display: block;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--color-navy);
+  }
+
+  .demo-item:hover .demo-name {
+    color: var(--color-primary);
+  }
+
+  .demo-desc {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+
   .mega-foot {
     display: flex;
     flex-wrap: wrap;
@@ -529,6 +600,14 @@ function isActive(href: string): boolean {
     .mega-grid {
       grid-template-columns: 1fr 1fr;
       gap: 0.75rem 1rem;
+    }
+
+    .demo-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .demo-item {
+      padding: 0.6rem 0.7rem;
     }
 
     .mega-cluster {

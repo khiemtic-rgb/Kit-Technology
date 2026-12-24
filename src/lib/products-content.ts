@@ -19,7 +19,7 @@ export function productsContent(locale: Locale) {
     },
     flagship: {
       eyebrow: vi ? 'Giải pháp trọng tâm' : 'Flagship solutions',
-      title: vi ? 'Hai sản phẩm đầu tiên' : 'Two first products',
+      title: vi ? 'Hai sản phẩm đầu tiên' : 'Our first products',
       cards: [
         {
           tone: 'novixa' as const,
@@ -46,6 +46,22 @@ export function productsContent(locale: Locale) {
           href: vi ? 'https://novixa.vn/vi' : 'https://novixa.vn/en',
           external: true,
           art: '/images/flagship/novixa-art.png',
+        },
+        {
+          tone: 'denviet' as const,
+          icon: 'globe' as IconName,
+          name: 'Đền Việt',
+          kind: vi ? 'Văn hóa' : 'Culture',
+          desc: vi
+            ? 'Đi lễ đền, chùa, đình trong không gian 3D, ngay trên trình duyệt. Miễn phí.'
+            : 'Visit Vietnamese temples, pagodas and communal houses in 3D, right in the browser. Free.',
+          points: vi
+            ? ['Có người dẫn qua từng bàn thờ', 'Chọn mâm lễ, thắp hương', 'Lịch âm và tính ngày giỗ']
+            : ['A guide at every altar', 'Choose offerings, light incense', 'Lunar calendar and memorial dates'],
+          cta: vi ? 'Xem Đền Việt' : 'Visit Đền Việt',
+          href: 'https://denvietso.vn/',
+          external: true,
+          art: '/images/site/den-viet.webp',
         },
         {
           tone: 'famixa' as const,

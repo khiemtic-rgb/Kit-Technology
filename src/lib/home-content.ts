@@ -14,7 +14,9 @@ export type FlagshipCard = {
   href: string;
   external?: boolean;
   cta: string;
-  tone: 'novixa' | 'famixa';
+  tone: 'novixa' | 'famixa' | 'denviet';
+  /** Image path; default /images/flagship/{tone}-art.png. */
+  art?: string;
 };
 
 const platformHref = (locale: Locale) => pageUrl(locale, locale === 'vi' ? 'nen-tang' : 'platform');
@@ -40,7 +42,7 @@ export function homeContent(locale: Locale) {
 
   const flagship = {
     eyebrow: vi ? 'Giải pháp trọng tâm' : 'Flagship solutions',
-    title: vi ? 'Hai giải pháp, một sứ mệnh' : 'Two solutions, one mission',
+    title: vi ? 'Hai giải pháp, một sứ mệnh' : 'Three products, one mission',
     cards: [
       {
         name: 'Novixa',
@@ -52,6 +54,18 @@ export function homeContent(locale: Locale) {
         external: true,
         cta: vi ? 'Tìm hiểu Novixa' : 'Explore Novixa',
         tone: 'novixa',
+      },
+      {
+        name: 'Đền Việt',
+        kind: vi ? 'Văn hóa' : 'Culture',
+        desc: vi
+          ? 'Đi lễ đền, chùa, đình trong không gian 3D, ngay trên trình duyệt. Miễn phí.'
+          : 'Visit Vietnamese temples, pagodas and communal houses in 3D, right in the browser. Free.',
+        href: 'https://denvietso.vn/',
+        external: true,
+        cta: vi ? 'Xem Đền Việt' : 'Visit Đền Việt',
+        tone: 'denviet',
+        art: '/images/site/den-viet.webp',
       },
       {
         name: 'Famixa',

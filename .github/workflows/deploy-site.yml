@@ -53,6 +53,9 @@ jobs:
           PUBLIC_CF_WEB_ANALYTICS_TOKEN: ${{ env.PUBLIC_CF_WEB_ANALYTICS_TOKEN || secrets.PUBLIC_CF_WEB_ANALYTICS_TOKEN }}
         run: npm run build
 
+      - name: Require Web Analytics beacon in the build
+        run: node scripts/check-analytics-beacon.mjs
+
       - name: Require final privacy policy
         run: node scripts/check-privacy-ready.mjs
 

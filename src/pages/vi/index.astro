@@ -12,7 +12,7 @@ import { getInsightSlug, getPublishedInsightsForLocale, insightPostPath } from '
 import { formatPublishDate } from '../../lib/publish';
 import { approvedProjects } from '../../lib/projects';
 import { PROCESS_PATH, REQUEST_PATH, SERVICES_PATH, serviceClusters, serviceHref, clusterHref, processSteps } from '../../lib/services';
-import { shownProducts, productGroups, productHref, ON_REQUEST_LABEL, ON_REQUEST_NOTE } from '../../lib/products';
+import { shownProducts, spotlightProducts, productGroups, productHref, ON_REQUEST_LABEL, ON_REQUEST_NOTE } from '../../lib/products';
 import type { SiteImageKey } from '../../lib/site-images';
 import '../../styles/kit.css';
 
@@ -22,7 +22,9 @@ const clusters = serviceClusters.map((c) => ({ ...c, image: c.image as SiteImage
 const [mainProduct, ...otherProducts] = shownProducts;
 const otherGroups = productGroups
   .map((g) => ({ ...g, items: otherProducts.filter((p) => p.group === g.key) }))
-  .filter((g) => g.items.length > 0);
+  .filter((g) => g.items.length > 0)
+  // Khối nhỏ của sản phẩm có spotlight (Đền Việt) đứng ngay sau nhóm ghi trong spotlight.after.
+  .map((g) => ({ ...g, spotlights: spotlightProducts.filter((p) => p.spotlight?.after === g.key) }));
 
 const listedNews = (await getPublishedInsightsForLocale('vi')).filter((e) => e.data.listed !== false);
 const newsKey = (e: (typeof listedNews)[number]) => `${e.data.category}/${getInsightSlug(e)}`;
@@ -151,6 +153,7 @@ const models = [
       )}
       <div class="hpr-groups">
         {otherGroups.map((g) => (
+          <Fragment>
           <div class="hpr-group">
             <h3>{g.title}</h3>
             <ul>
@@ -171,6 +174,23 @@ const models = [
               })}
             </ul>
           </div>
+          {g.spotlights.map((s) => {
+            const link = productHref(s);
+            return (
+              <div class="hpr-spot">
+                <SiteImage name={s.spotlight!.image as SiteImageKey} class="hpr-spot-img" sizes="(min-width: 861px) 22vw, 100vw" />
+                <div>
+                  <p class="hpr-spot-kicker">{s.use}</p>
+                  <h3>{s.name}</h3>
+                  <p class="hpr-spot-sum">{s.summary}</p>
+                  <a class="hpr-cta" href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>
+                    {link.cta} <Icon name="arrowRight" size={14} />
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+          </Fragment>
         ))}
       </div>
       <p class="hpr-note">{ON_REQUEST_LABEL}: {ON_REQUEST_NOTE.charAt(0).toLowerCase() + ON_REQUEST_NOTE.slice(1)}</p>
@@ -536,9 +556,10 @@ const models = [
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   }
 
+  /* 2 x 2: nhóm Nhà thuốc | Đền Việt, rồi hai nhóm còn lại. */
   .hpr-groups {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem 2.5rem;
     margin-top: 3rem;
     padding-top: 2.25rem;
@@ -607,6 +628,43 @@ const models = [
     font-size: 0.85rem;
     font-weight: 700;
     color: #fff;
+  }
+
+  /* Khối nhỏ của sản phẩm có spotlight (Đền Việt): ảnh + chữ, nhỏ hơn khối Novixa. */
+  .hpr-spot {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 1.1rem;
+    align-items: center;
+    align-self: start;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .hpr-spot :global(.hpr-spot-img) {
+    border-radius: 10px;
+  }
+
+  .hpr-spot-kicker {
+    margin: 0;
+    color: #7fb0ff;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+
+  .hpr-spot h3 {
+    margin: 0.15rem 0 0.35rem;
+    color: #fff;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hpr-spot-sum {
+    margin: 0 0 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 
   .hpr-note {
@@ -999,6 +1057,10 @@ const models = [
 
     .hpr-sum {
       display: none;
+    }
+
+    .hpr-spot {
+      grid-template-columns: 1fr;
     }
 
     .hpr-group a {

@@ -6,7 +6,8 @@ import Icon from '../../../components/Icon.astro';
 import SiteImage from '../../../components/kit/SiteImage.astro';
 import CtaBand from '../../../components/kit/CtaBand.astro';
 import Breadcrumbs from '../../../components/kit/Breadcrumbs.astro';
-import { shownProducts, productGroups, productHref, ON_REQUEST_LABEL, ON_REQUEST_NOTE } from '../../../lib/products';
+import { shownProducts, spotlightProducts, productGroups, productHref, ON_REQUEST_LABEL, ON_REQUEST_NOTE, type Product } from '../../../lib/products';
+import type { SiteImageKey } from '../../../lib/site-images';
 import '../../../styles/kit.css';
 
 const PATH = '/vi/san-pham/';
@@ -14,12 +15,23 @@ const [main, ...rest] = shownProducts;
 const groups = productGroups
   .map((g) => ({ ...g, items: rest.filter((p) => p.group === g.key) }))
   .filter((g) => g.items.length > 0);
-const mainLink = main ? productHref(main) : undefined;
+
+// Thứ tự trên trang: Novixa, rồi từng nhóm; khối lớn riêng (Đền Việt) chèn ngay sau nhóm ghi trong spotlight.after.
+type Feature = { kind: 'feature'; p: Product; image: SiteImageKey; first: boolean };
+type Group = { kind: 'group'; g: (typeof groups)[number]; alt: boolean };
+const blocks: (Feature | Group)[] = [];
+if (main) blocks.push({ kind: 'feature', p: main, image: 'novixa-man-hinh', first: true });
+groups.forEach((g, i) => {
+  blocks.push({ kind: 'group', g, alt: i % 2 === 0 });
+  for (const s of spotlightProducts.filter((p) => p.spotlight?.after === g.key)) {
+    blocks.push({ kind: 'feature', p: s, image: s.spotlight!.image as SiteImageKey, first: false });
+  }
+});
 ---
 
 <BaseLayout
   title="Sản phẩm do KIT phát triển"
-  description="Các phần mềm do KIT Technology phát triển: Novixa cho nhà thuốc, Novixa Clinic, Novixa Connect, Famixa, Thái Nguyên Life, KIT Content, KIT Video và KIT Sales."
+  description="Các phần mềm do KIT Technology phát triển: Novixa cho nhà thuốc, Novixa Clinic, Novixa Connect, Đền Việt, Famixa, Thái Nguyên Life, KIT Content, KIT Video và KIT Sales."
   locale="vi"
   canonicalPath={PATH}
 >
@@ -40,59 +52,63 @@ const mainLink = main ? productHref(main) : undefined;
   </section>
 
   {
-    main && mainLink && (
-      <section class="sp-main" aria-labelledby="sp-main-title">
-        <div class="container sp-main-grid">
-          <div>
-            <p class="sp-kicker">{main.use}</p>
-            <h2 id="sp-main-title">{main.name}</h2>
-            <p class="sp-lead">{main.summary}</p>
-            {main.points && (
-              <ul>
-                {main.points.map((pt) => (
-                  <li>
-                    <Icon name="check" size={18} />
-                    {pt}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <a class="btn btn-primary" href={mainLink.href} target={mainLink.external ? '_blank' : undefined} rel={mainLink.external ? 'noopener noreferrer' : undefined}>
-              {mainLink.cta} <Icon name="arrowRight" size={16} />
-            </a>
+    blocks.map((b) => {
+      if (b.kind === 'feature') {
+        const link = productHref(b.p);
+        const titleId = b.first ? 'sp-main-title' : `sp-f-${b.p.key}`;
+        return (
+          <section class="sp-main" aria-labelledby={titleId}>
+            <div class="container sp-main-grid">
+              <div>
+                <p class="sp-kicker">{b.p.use}</p>
+                <h2 id={titleId}>{b.p.name}</h2>
+                <p class="sp-lead">{b.p.summary}</p>
+                {b.p.points && (
+                  <ul>
+                    {b.p.points.map((pt) => (
+                      <li>
+                        <Icon name="check" size={18} />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <a class="btn btn-primary" href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>
+                  {link.cta} <Icon name="arrowRight" size={16} />
+                </a>
+              </div>
+              <SiteImage name={b.image} class="sp-shot" sizes="(min-width: 900px) 55vw, 100vw" />
+            </div>
+          </section>
+        );
+      }
+      const g = b.g;
+      return (
+        <section class:list={['sp-group', { 'sp-alt': b.alt }]} aria-labelledby={`sp-g-${g.key}`}>
+          <div class="container sp-group-grid">
+            <h2 id={`sp-g-${g.key}`}>{g.title}</h2>
+            <div class="sp-items">
+              {g.items.map((p) => {
+                const link = productHref(p);
+                return (
+                  <article>
+                    <p class="sp-use">{p.use}</p>
+                    <h3>
+                      {p.name}
+                      {p.status === 'theo-yeu-cau' && <span class="sp-badge">{ON_REQUEST_LABEL}</span>}
+                    </h3>
+                    <p>{p.summary}</p>
+                    <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>
+                      {link.cta} <Icon name="arrowRight" size={14} />
+                    </a>
+                  </article>
+                );
+              })}
+            </div>
           </div>
-          <SiteImage name="novixa-man-hinh" class="sp-shot" sizes="(min-width: 900px) 55vw, 100vw" />
-        </div>
-      </section>
-    )
-  }
-
-  {
-    groups.map((g, i) => (
-      <section class:list={['sp-group', { 'sp-alt': i % 2 === 0 }]} aria-labelledby={`sp-g-${g.key}`}>
-        <div class="container sp-group-grid">
-          <h2 id={`sp-g-${g.key}`}>{g.title}</h2>
-          <div class="sp-items">
-            {g.items.map((p) => {
-              const link = productHref(p);
-              return (
-                <article>
-                  <p class="sp-use">{p.use}</p>
-                  <h3>
-                    {p.name}
-                    {p.status === 'theo-yeu-cau' && <span class="sp-badge">{ON_REQUEST_LABEL}</span>}
-                  </h3>
-                  <p>{p.summary}</p>
-                  <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener noreferrer' : undefined}>
-                    {link.cta} <Icon name="arrowRight" size={14} />
-                  </a>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    ))
+        </section>
+      );
+    })
   }
 
   <section class="sp-note">

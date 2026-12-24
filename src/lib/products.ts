@@ -15,7 +15,8 @@ import { REQUEST_PATH } from './services';
 
 export type ProductStatus = 'dang-dung' | 'theo-yeu-cau' | 'noi-bo' | 'dang-phat-trien';
 
-export type ProductGroup = 'y-te' | 'doi-song' | 'doanh-nghiep';
+/** 'van-hoa' không có trong productGroups: Đền Việt hiện thành khối lớn riêng (spotlight), không nằm trong nhóm. */
+export type ProductGroup = 'y-te' | 'doi-song' | 'doanh-nghiep' | 'van-hoa';
 
 export type Product = {
   key: string;
@@ -32,6 +33,8 @@ export type Product = {
   page?: string;
   status: ProductStatus;
   group: ProductGroup;
+  /** Khối lớn riêng như Novixa, đặt ngay sau nhóm `after` (trang chủ: khối nhỏ hơn). image là key trong site-images.ts. */
+  spotlight?: { after: ProductGroup; image: string };
 };
 
 export const productGroups: { key: ProductGroup; title: string }[] = [
@@ -66,6 +69,17 @@ export const products: Product[] = [
     summary: 'Liên kết phòng khám, bác sĩ và nhà thuốc: giới thiệu bệnh nhân, đặt lịch, chuyển đơn thuốc.',
     status: 'theo-yeu-cau',
     group: 'y-te',
+  },
+  {
+    key: 'den-viet',
+    name: 'Đền Việt',
+    use: 'Văn hóa',
+    summary: 'Đi lễ đền, chùa, đình trong không gian 3D, ngay trên trình duyệt. Miễn phí.',
+    points: ['Có người dẫn qua từng bàn thờ', 'Chọn mâm lễ, thắp hương', 'Lịch âm và tính ngày giỗ'],
+    href: 'https://denvietso.vn/',
+    status: 'dang-dung',
+    group: 'van-hoa',
+    spotlight: { after: 'y-te', image: 'den-viet' },
   },
   {
     key: 'famixa',
@@ -114,6 +128,8 @@ export const products: Product[] = [
 /** Hiện trên website: đang dùng + triển khai theo yêu cầu. */
 export const shownProducts = products.filter((p) => p.status === 'dang-dung' || p.status === 'theo-yeu-cau');
 export const liveProducts = products.filter((p) => p.status === 'dang-dung');
+/** Sản phẩm có khối lớn riêng (trừ sản phẩm đầu tiên, vốn đã là khối lớn). */
+export const spotlightProducts = shownProducts.filter((p) => p.spotlight);
 
 export const ON_REQUEST_LABEL = 'Triển khai theo yêu cầu';
 export const ON_REQUEST_NOTE =

@@ -41,7 +41,7 @@ const { flagship, embedded = false } = Astro.props;
             </div>
             <div class="flagship-visual" aria-hidden="true">
               <img
-                src={`/images/flagship/${card.tone}-art.png`}
+                src={card.art ?? `/images/flagship/${card.tone}-art.png`}
                 alt=""
                 width="500"
                 height="420"
@@ -103,6 +103,11 @@ const { flagship, embedded = false } = Astro.props;
       grid-template-columns: 1fr 1fr;
       gap: 1.25rem;
     }
+
+    /* odd card count: last card takes the full row */
+    .flagship-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
 
   .flagship-card {
@@ -126,6 +131,18 @@ const { flagship, embedded = false } = Astro.props;
   .tone-novixa {
     background: linear-gradient(115deg, #eef8f4 0%, #f3faf7 45%, #f8fcfb 100%);
     border-color: rgba(22, 163, 74, 0.08);
+  }
+
+  .tone-denviet {
+    background: linear-gradient(115deg, #f8f1e7 0%, #fbf6ef 45%, #fdfaf6 100%);
+    border-color: rgba(146, 64, 14, 0.1);
+  }
+
+  .tone-denviet .flagship-visual img {
+    border-radius: 14px;
+    object-fit: cover;
+    aspect-ratio: 1200 / 630;
+    height: auto;
   }
 
   .tone-famixa {
@@ -152,6 +169,10 @@ const { flagship, embedded = false } = Astro.props;
 
   .tone-novixa .flagship-name {
     color: #168a42;
+  }
+
+  .tone-denviet .flagship-name {
+    color: #9a3412;
   }
 
   .tone-famixa .flagship-name {
@@ -194,6 +215,10 @@ const { flagship, embedded = false } = Astro.props;
 
   .tone-novixa .flagship-cta {
     color: #16a34a;
+  }
+
+  .tone-denviet .flagship-cta {
+    color: #9a3412;
   }
 
   .tone-famixa .flagship-cta {

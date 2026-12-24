@@ -271,6 +271,11 @@ const p = productsContent(locale);
       grid-template-columns: 1fr 1fr;
       gap: 1.15rem;
     }
+
+    /* odd card count: last card takes the full row */
+    .prd-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
 
   .prd-card {
@@ -300,6 +305,39 @@ const p = productsContent(locale);
   .prd-card.tone-famixa {
     background: linear-gradient(165deg, var(--prd-famixa-soft) 0%, #fff 58%);
     border-color: var(--prd-famixa-border);
+  }
+
+  .prd-card.tone-denviet {
+    background: linear-gradient(165deg, #f8efe4 0%, #fff 58%);
+    border-color: rgba(154, 52, 18, 0.16);
+  }
+
+  .tone-denviet .prd-card-icon {
+    background: #9a3412;
+    color: #fff;
+  }
+
+  .tone-denviet h3,
+  .tone-denviet .prd-card-cta {
+    color: #9a3412;
+  }
+
+  .tone-denviet .prd-card-points :global(svg) {
+    color: #9a3412;
+    flex: 0 0 auto;
+    margin-top: 0.12rem;
+  }
+
+  .tone-denviet .prd-card-art {
+    align-items: center;
+  }
+
+  .tone-denviet .prd-card-art img {
+    max-width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    aspect-ratio: 1200 / 630;
+    height: auto;
   }
 
   .prd-card-top {
