@@ -225,10 +225,10 @@ export const mainNav: Record<Locale, NavGroup[]> = {
 
 /** Menu "Dùng thử" (chỉ tiếng Việt): các bản dùng thử trên demo.kittech.vn, mở tab mới. */
 export const demoMenu: { label: string; desc: string; href: string }[] = [
-  { label: 'Website mẫu', desc: 'Sáu ngành, gõ tên anh chị vào xem thử', href: 'https://demo.kittech.vn/website/' },
-  { label: 'Báo cáo từ Excel', desc: 'Thả file, có ngay doanh thu, công nợ, hàng sắp hết', href: 'https://demo.kittech.vn/bao-cao/' },
-  { label: 'Kết nối phần mềm', desc: 'Nhập đơn một lần, kho và kế toán tự cập nhật', href: 'https://demo.kittech.vn/ket-noi/' },
-  { label: 'Chuông gọi bàn', desc: 'Khách quét mã tại bàn, chuông trong quầy kêu', href: 'https://demo.kittech.vn/chuong/' },
+  { label: 'Website mẫu', desc: 'Nhà hàng, khách sạn, cửa hàng, spa, xây dựng, nhà máy và nhiều ngành khác. Gõ tên của anh chị vào, website đổi theo ngay để xem có ưng không.', href: 'https://demo.kittech.vn/website/' },
+  { label: 'Báo cáo từ Excel', desc: 'Đang có file bán hàng, công nợ hay tồn kho? Thả vào đây là thấy hôm qua bán được bao nhiêu, ai còn nợ, hàng nào sắp hết.', href: 'https://demo.kittech.vn/bao-cao/' },
+  { label: 'Kết nối phần mềm', desc: 'Đỡ phải gõ một đơn vào hai, ba phần mềm. Nhập một lần, kho và kế toán tự có. Anh chị tạo thử một đơn xem nó chạy nhé.', href: 'https://demo.kittech.vn/ket-noi/' },
+  { label: 'Chuông gọi bàn', desc: 'Khách ngồi tại bàn quét mã, bấm gọi món hay tính tiền là trong quầy kêu chuông. Miễn phí cho quán đến 10 bàn.', href: 'https://demo.kittech.vn/chuong/' },
 ];
 
 export function getHubChildren(locale: Locale, hubKey: string): PageEntry[] {
