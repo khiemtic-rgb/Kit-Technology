@@ -11,7 +11,7 @@ export type NavGroup = {
   href: string;
   items?: NavItem[];
   /** Dropdown panel rendered by Header.astro. */
-  mega?: 'services' | 'demo';
+  mega?: 'services' | 'tools' | 'about';
   /** Link sang trang khác (ví dụ demo.kittech.vn): mở tab mới. */
   external?: boolean;
 };
@@ -207,11 +207,11 @@ export const mainNav: Record<Locale, NavGroup[]> = {
   vi: [
     { label: 'Dịch vụ', href: '/vi/dich-vu/', mega: 'services' },
     { label: 'Giải pháp', href: pageUrl('vi', 'giai-phap') },
-    { label: 'Quy trình', href: '/vi/quy-trinh-hop-tac/' },
     { label: 'Sản phẩm', href: pageUrl('vi', 'san-pham') },
+    { label: 'Website mẫu', href: 'https://demo.kittech.vn/website/', external: true },
+    { label: 'Tiện ích', href: '/vi/#tien-ich', mega: 'tools' },
     { label: 'Kiến thức', href: pageUrl('vi', 'blog') },
-    { label: 'Giới thiệu', href: pageUrl('vi', 'gioi-thieu') },
-    { label: 'Dùng thử', href: 'https://demo.kittech.vn/', mega: 'demo', external: true },
+    { label: 'Giới thiệu', href: pageUrl('vi', 'gioi-thieu'), mega: 'about' },
   ],
   en: [
     { label: 'Home', href: '/en/' },
@@ -223,12 +223,22 @@ export const mainNav: Record<Locale, NavGroup[]> = {
   ],
 };
 
-/** Menu "Dùng thử" (chỉ tiếng Việt): các bản dùng thử trên demo.kittech.vn, mở tab mới. */
-export const demoMenu: { label: string; desc: string; href: string }[] = [
-  { label: 'Website mẫu', desc: 'Nhà hàng, khách sạn, cửa hàng, spa, xây dựng, nhà máy và nhiều ngành khác. Gõ tên của anh chị vào, website đổi theo ngay để xem có ưng không.', href: 'https://demo.kittech.vn/website/' },
+/** Menu con "Tiện ích" (chỉ tiếng Việt): mở tab mới. */
+export const toolsMenu: { label: string; desc: string; href: string }[] = [
+  { label: 'Soát văn bản', desc: 'Sắp trình ký một công văn, quyết định? Thả file Word vào để xem có sai lề, sai cỡ chữ, thiếu nơi nhận hay nhầm ngày không. File không rời khỏi máy.', href: 'https://soatvanban.kittech.vn/' },
   { label: 'Báo cáo từ Excel', desc: 'Đang có file bán hàng, công nợ hay tồn kho? Thả vào đây là thấy hôm qua bán được bao nhiêu, ai còn nợ, hàng nào sắp hết.', href: 'https://demo.kittech.vn/bao-cao/' },
-  { label: 'Kết nối phần mềm', desc: 'Đỡ phải gõ một đơn vào hai, ba phần mềm. Nhập một lần, kho và kế toán tự có. Anh chị tạo thử một đơn xem nó chạy nhé.', href: 'https://demo.kittech.vn/ket-noi/' },
   { label: 'Chuông gọi bàn', desc: 'Khách ngồi tại bàn quét mã, bấm gọi món hay tính tiền là trong quầy kêu chuông. Miễn phí cho quán đến 10 bàn.', href: 'https://demo.kittech.vn/chuong/' },
+];
+
+/** Trang tổng các bản dùng thử. */
+export const DEMO_HOME = 'https://demo.kittech.vn/';
+
+/** Menu con "Giới thiệu" (chỉ tiếng Việt). */
+export const aboutMenu: NavItem[] = [
+  { label: 'Về KIT Technology', href: '/vi/gioi-thieu/' },
+  { label: 'Quy trình hợp tác', href: '/vi/quy-trinh-hop-tac/' },
+  { label: 'Tuyển dụng', href: '/vi/tuyen-dung/' },
+  { label: 'Liên hệ', href: '/vi/lien-he/' },
 ];
 
 export function getHubChildren(locale: Locale, hubKey: string): PageEntry[] {

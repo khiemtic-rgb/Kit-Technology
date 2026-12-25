@@ -33,6 +33,13 @@ const pickedNews = HOME_NEWS_VI.map((k) => listedNews.find((e) => newsKey(e) ===
 );
 const news = (pickedNews.length > 0 ? pickedNews : listedNews).slice(0, 3);
 
+// Dải Tiện ích (id="tien-ich"): menu "Tiện ích" trỏ về đây.
+const tools = [
+  { name: 'Soát văn bản', body: 'Soát thể thức công văn, quyết định theo Nghị định 30 trước khi trình ký, sửa giúp những lỗi sửa được an toàn.', cta: 'Soát thử một văn bản', href: 'https://soatvanban.kittech.vn/' },
+  { name: 'Báo cáo từ Excel', body: 'Thả file bán hàng, công nợ, tồn kho vào là có ngay báo cáo cho chủ.', cta: 'Thử với file Excel', href: 'https://demo.kittech.vn/bao-cao/' },
+  { name: 'Chuông gọi bàn', body: 'Khách quét mã ở bàn, trong quầy kêu chuông. Miễn phí cho quán đến 10 bàn.', cta: 'Bấm thử chuông', href: 'https://demo.kittech.vn/chuong/' },
+];
+
 const models = [
   { title: 'Dự án trọn gói', body: 'Một hợp đồng từ khảo sát đến nghiệm thu.' },
   { title: 'Theo hạng mục', body: 'Chọn từng việc cần làm, chi phí rõ từng phần.' },
@@ -98,6 +105,29 @@ const models = [
                   ))}
                 </ul>
               </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 2b. Tools anyone can open right away -->
+  <section id="tien-ich" class="ht" aria-labelledby="ht-title">
+    <div class="container">
+      <div class="hs-head">
+        <h2 id="ht-title">Tiện ích dùng được ngay</h2>
+        <p>Mở ra là dùng, không cần đăng ký.</p>
+      </div>
+      <div class="k-cards ht-cards">
+        {
+          tools.map((x) => (
+            <article class="k-card ht-card">
+              <h3>{x.name}</h3>
+              <p>{x.body}</p>
+              <a class="btn btn-secondary ht-btn" href={x.href} target="_blank" rel="noopener noreferrer">
+                {x.cta} <Icon name="arrowRight" size={16} />
+              </a>
             </article>
           ))
         }
@@ -491,6 +521,29 @@ const models = [
   .hs-body li a :global(svg) {
     color: var(--color-primary);
     flex: 0 0 auto;
+  }
+
+  /* 2b. Tools: plain cards on the gray band */
+  .ht {
+    padding: clamp(3rem, 6vw, 5rem) 0;
+    background: var(--color-gray);
+    /* the sticky header must not cover the title when jumping to #tien-ich */
+    scroll-margin-top: 4.5rem;
+  }
+
+  .ht-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ht-card p {
+    flex: 1;
+    margin-bottom: 1.1rem;
+  }
+
+  .ht-btn {
+    align-self: flex-start;
   }
 
   /* 3. Projects */

@@ -53,6 +53,9 @@ const rows = sectors.map((s) => ({
                 {s.links.map((l) => (
                   <a href={serviceHref(l!)}>{l!.label}</a>
                 ))}
+                {s.demo && (
+                  <a href={s.demo.href} target="_blank" rel="noopener noreferrer">{s.demo.label}</a>
+                )}
               </p>
             </li>
           ))
