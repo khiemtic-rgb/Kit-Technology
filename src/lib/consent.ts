@@ -6,10 +6,10 @@ import type { Locale } from '../i18n';
  * or the privacy policy changes. It is sent with every submission as
  * `consent_version`, together with `consent_at` (ISO time of submit).
  */
-export const CONSENT_VERSION = 'consent-v1.3-2026-12-18';
+export const CONSENT_VERSION = 'consent-v1.4-2026-12-25';
 
 /** Effective date printed on the policy page. */
-export const PRIVACY_POLICY_DATE = '18/12/2026';
+export const PRIVACY_POLICY_DATE = '25/12/2026';
 
 /**
  * While true, the policy page shows a "draft" notice and is noindex.

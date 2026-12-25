@@ -39,7 +39,7 @@ const vi: PolicyContent = {
     {
       heading: '1. Căn cứ và phạm vi',
       paragraphs: [
-        'Chính sách này áp dụng cho dữ liệu cá nhân bạn gửi qua các form trên website kittech.vn (form liên hệ, form đăng ký demo). Chính sách được xây dựng theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.',
+        'Chính sách này áp dụng cho dữ liệu cá nhân bạn gửi qua các form trên website kittech.vn và demo.kittech.vn (form liên hệ, form đăng ký demo, form nhận báo giá). Chính sách được xây dựng theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP.',
       ],
     },
     {
@@ -133,7 +133,7 @@ const en: PolicyContent = {
     {
       heading: '1. Legal basis and scope',
       paragraphs: [
-        'This policy covers personal data you send through forms on kittech.vn (contact form, demo request form). It follows Vietnam’s Law on Personal Data Protection No. 91/2025/QH15 and Decree 356/2025/ND-CP.',
+        'This policy covers personal data you send through forms on kittech.vn and demo.kittech.vn (contact form, demo request form, quote request form). It follows Vietnam’s Law on Personal Data Protection No. 91/2025/QH15 and Decree 356/2025/ND-CP.',
       ],
     },
     {

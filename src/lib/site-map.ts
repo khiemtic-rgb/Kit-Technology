@@ -225,9 +225,9 @@ export const mainNav: Record<Locale, NavGroup[]> = {
 
 /** Menu con "Tiện ích" (chỉ tiếng Việt): mở tab mới. */
 export const toolsMenu: { label: string; desc: string; href: string }[] = [
-  { label: 'Soát văn bản', desc: 'Sắp trình ký một công văn, quyết định? Thả file Word vào để xem có sai lề, sai cỡ chữ, thiếu nơi nhận hay nhầm ngày không. File không rời khỏi máy.', href: 'https://soatvanban.kittech.vn/' },
-  { label: 'Báo cáo từ Excel', desc: 'Đang có file bán hàng, công nợ hay tồn kho? Thả vào đây là thấy hôm qua bán được bao nhiêu, ai còn nợ, hàng nào sắp hết.', href: 'https://demo.kittech.vn/bao-cao/' },
-  { label: 'Chuông gọi bàn', desc: 'Khách ngồi tại bàn quét mã, bấm gọi món hay tính tiền là trong quầy kêu chuông. Miễn phí cho quán đến 10 bàn.', href: 'https://demo.kittech.vn/chuong/' },
+  { label: 'Soát văn bản theo Nghị định 30', desc: 'Lề trang, cỡ chữ, Quốc hiệu, Tiêu ngữ, số ký hiệu, nơi nhận. Bắt cả ngày không có thật, số tiền bằng số lệch bằng chữ. Chỉ rõ đang sai gì, nên là gì, căn cứ ở đâu.', href: 'https://soatvanban.kittech.vn/' },
+  { label: 'Báo cáo bán hàng từ Excel', desc: 'Doanh thu từng ngày, từng cửa hàng. Ai đang nợ nhiều nhất. Hàng nào cần nhập thêm. Chép một chạm để gửi Zalo. Đọc file .xlsx, .xls, .csv.', href: 'https://demo.kittech.vn/bao-cao/' },
+  { label: 'Chuông gọi bàn bằng mã QR', desc: 'Bốn nút trên điện thoại khách: gọi nhân viên, gọi món, thêm đá nước, tính tiền. Trong quầy kêu và hiện đúng số bàn. Miễn phí cho quán đến 10 bàn.', href: 'https://demo.kittech.vn/chuong/' },
 ];
 
 /** Trang tổng các bản dùng thử. */
