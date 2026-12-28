@@ -1,0 +1,247 @@
+---
+/**
+ * Ba trang: /vi/dat-hang/ (form), /vi/dat-hang/chinh-sach/, /vi/dat-hang/don/ (khung trang đơn, Worker điền số).
+ * Chưa mở bán thì getStaticPaths trả rỗng: không trang nào được dựng.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import PageHero from '../../../components/kit/PageHero.astro';
+import { t } from '../../../i18n';
+import { company } from '../../../lib/company';
+import { privacyPath } from '../../../lib/consent';
+import { DAT_HANG_CHINH_SACH_PATH, DAT_HANG_PATH, chu, datHangHien, datHangMo } from '../../../lib/dat-hang';
+import { DAT_HANG, tien, tienTraTruoc } from '../../../../workers/dat-hang-cau-hinh.mjs';
+import '../../../styles/kit.css';
+
+export function getStaticPaths() {
+  if (!datHangHien) return [];
+  return [undefined, 'chinh-sach', 'don'].map((trang) => ({ params: { trang } }));
+}
+
+const { trang } = Astro.params;
+const m = t('vi');
+const c = DAT_HANG;
+const ten = { form: 'Đặt hàng', 'chinh-sach': 'Bàn giao, đổi ý, hoàn tiền', don: 'Đơn của bạn' }[trang ?? 'form']!;
+const seo = {
+  form: {
+    title: 'Đặt làm web nhỏ và hỗ trợ hóa đơn điện tử',
+    description: 'Chọn gói, điền tên và số điện thoại, chuyển khoản bằng mã QR. Giá, thời gian bàn giao và cách hoàn tiền ghi rõ trên trang.',
+    path: DAT_HANG_PATH,
+  },
+  'chinh-sach': {
+    title: 'Bàn giao, đổi ý và hoàn tiền khi đặt gói dịch vụ',
+    description: 'Cách trả tiền, thời gian bàn giao, khi nào được hoàn tiền, sửa lỗi sau bàn giao và cách KIT giữ thông tin người mua.',
+    path: DAT_HANG_CHINH_SACH_PATH,
+  },
+  don: { title: 'Đơn của bạn', description: 'Thông tin chuyển khoản cho đơn hàng.', path: '/vi/dat-hang/don/' },
+}[trang ?? 'form']!;
+const crumbs = [
+  { label: 'Trang chủ', href: '/vi/' },
+  ...(trang ? [{ label: 'Đặt hàng', href: DAT_HANG_PATH }] : []),
+  { label: ten },
+];
+const traDu = c.traTruoc === 100;
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  locale="vi"
+  canonicalPath={seo.path}
+  noIndex={!datHangMo || trang === 'don'}
+  noTracking={trang === 'don'}
+>
+  <Header slot="header" locale="vi" />
+
+  {
+    !trang && (
+      <>
+        <PageHero
+          title="Đặt gói dịch vụ"
+          lead="Chọn gói, để lại tên và số điện thoại. Gửi đơn xong sẽ có mã QR để chuyển khoản."
+          crumbs={crumbs}
+        />
+        <section class="k-section">
+          <div class="container">
+            {!datHangMo && <p class="dh-nhan"><strong>Bản xem thử.</strong> Chưa mở bán. Chỗ [CHỜ CHỦ ĐIỀN] là ô còn trống.</p>}
+            <form class="dh-form" id="dat-hang" method="POST" action="/api/dat-hang/">
+              <p class="dh-loi" role="alert" data-dh-loi hidden />
+              <fieldset>
+                <legend>1. Chọn gói</legend>
+                <div class="dh-goi">
+                  {c.goi.map((g, i) => (
+                    <label class="dh-the">
+                      <span class="dh-ten">
+                        <input type="radio" name="goi" value={g.ma} required checked={i === 0} />
+                        {g.ten}
+                      </span>
+                      <span class="dh-gia">{tien(g.gia)}</span>
+                      <span>{g.moTa}</span>
+                      <span><b>Gồm:</b> {Array.isArray(g.gom) ? (g.gom as string[]).join('; ') : chu(g.gom)}</span>
+                      <span><b>Bàn giao:</b> {chu(g.banGiao)}</span>
+                      <span><b>Phí những năm sau:</b> {chu(g.phiHangNam)}</span>
+                      {!traDu && <span><b>Trả lần đầu:</b> {tien(tienTraTruoc(g.gia, c.traTruoc))}</span>}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>2. Người đặt</legend>
+                <div class="dh-o">
+                  <p><label for="dh-name">Họ tên *</label><input id="dh-name" name="name" required maxlength="120" autocomplete="name" /></p>
+                  <p><label for="dh-phone">Số điện thoại *</label><input id="dh-phone" name="phone" type="tel" inputmode="tel" required maxlength="20" pattern="[0-9+().\s\-]{10,20}" title="Số điện thoại 10 số" autocomplete="tel" /></p>
+                  <p><label for="dh-shop">Tên cửa hàng</label><input id="dh-shop" name="shop" maxlength="160" autocomplete="organization" /></p>
+                  <p><label for="dh-email">Email</label><input id="dh-email" name="email" type="email" maxlength="160" autocomplete="email" /></p>
+                  <p class="dh-rong"><label for="dh-note">Dặn thêm</label><textarea id="dh-note" name="note" rows="3" maxlength="1000" placeholder="Ví dụ: bán gì, đã có tên miền chưa, muốn gọi lại lúc nào" /></p>
+                </div>
+                <p class="dh-bay" aria-hidden="true"><label>Để trống ô này <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+                <p class="dh-nho">Đừng ghi mật khẩu, số thẻ, căn cước hay mã ký số vào đây.</p>
+              </fieldset>
+              <label class="dh-dongy">
+                <input type="checkbox" name="dongy" value="yes" required />
+                <span>Tôi đồng ý để KIT Technology dùng tên, số điện thoại, email và nội dung ở trên để làm đơn này, theo <a href={`${DAT_HANG_CHINH_SACH_PATH}#thong-tin`} target="_blank" rel="noopener">cách giữ thông tin người mua</a>.</span>
+              </label>
+              <p class="dh-gui"><button class="btn btn-primary" type="submit">Gửi đơn, lấy mã chuyển khoản</button></p>
+              <p class="dh-nho">Gửi đơn chưa phải trả tiền. Đọc trước: <a href={DAT_HANG_CHINH_SACH_PATH}>bàn giao, đổi ý, hoàn tiền</a>. Muốn hỏi trước khi đặt, gọi <a href={`tel:${m.contact.phoneTel}`}>{m.contact.phoneDisplay}</a>.</p>
+            </form>
+          </div>
+        </section>
+        <script is:inline>
+          (function () {
+            var loi = new URLSearchParams(location.search).get('loi');
+            if (!loi) return;
+            var chu = {
+              goi: 'Bạn chưa chọn gói nào.',
+              ten: 'Thiếu họ tên người đặt.',
+              dt: 'Số điện thoại chưa đúng, cần đủ 10 số.',
+              email: 'Email chưa đúng.',
+              dongy: 'Cần tích ô đồng ý để KIT có thông tin làm đơn.',
+              nhieu: 'Bạn gửi nhiều lần trong thời gian ngắn. Chờ 10 phút rồi thử lại, hoặc gọi 0984.660.399.',
+            };
+            var o = document.querySelector('[data-dh-loi]');
+            o.textContent = (Object.prototype.hasOwnProperty.call(chu, loi) && chu[loi]) || 'Chưa gửi được đơn. Thử lại sau ít phút, hoặc gọi 0984.660.399.';
+            o.hidden = false;
+          })();
+        </script>
+      </>
+    )
+  }
+
+  {
+    trang === 'chinh-sach' && (
+      <>
+        <PageHero title="Bàn giao, đổi ý, hoàn tiền" lead="Áp dụng cho gói dịch vụ đặt trên kittech.vn." crumbs={crumbs} />
+        <section class="k-section">
+          <div class="container dh-bai">
+            {!datHangMo && <p class="dh-nhan"><strong>Bản xem thử.</strong> Chưa mở bán.</p>}
+            <h2>Người bán</h2>
+            <ul>
+              <li>{company.legalName}, mã số thuế {company.taxCode}</li>
+              <li>Địa chỉ: {m.company.address}</li>
+              <li>Điện thoại {m.contact.phoneDisplay}, thư {m.contact.emailAddress}</li>
+              <li>Xác nhận thông báo website bán hàng: {c.daXacNhanWeb ? <a href={c.daXacNhanWeb}>xem tại đây</a> : chu(null)}</li>
+            </ul>
+            <h2>Giá và thanh toán</h2>
+            <ul>
+              <li>Giá trên trang là giá cuối của gói. Khoản nào không nằm trong gói thì ghi rõ ở phần "Gồm".</li>
+              <li>Trả bằng chuyển khoản theo mã QR, nội dung là mã đơn. Trang không hỏi số thẻ hay mật khẩu ngân hàng.</li>
+              <li>{traDu ? 'Trả đủ một lần trước khi bắt đầu làm.' : `Trả trước ${chu(c.traTruoc)}% để bắt đầu làm, phần còn lại trả khi nhận bàn giao.`}</li>
+            </ul>
+            <h2>Bàn giao</h2>
+            <ul>
+              {c.goi.map((g) => <li>{g.ten}: {chu(g.banGiao)}</li>)}
+              <li>Dịch vụ làm từ xa, không có hàng gửi đến nhà.</li>
+            </ul>
+            <h2>Hoàn tiền</h2>
+            <ul>
+              <li>Đổi ý trước khi KIT bắt đầu làm: hoàn đủ tiền đã chuyển.</li>
+              <li>KIT không làm được việc đã nhận: hoàn đủ tiền đã chuyển.</li>
+              <li>Đã bắt đầu làm mà bạn muốn dừng: {chu(c.hoanKhiDangLam)}</li>
+              <li>Tiền về đúng tài khoản đã chuyển, trong {chu(c.ngayHoanTien)} ngày từ lúc hai bên thống nhất.</li>
+            </ul>
+            <h2>Sửa lỗi sau bàn giao</h2>
+            <p>{chu(c.baoHanh)}</p>
+            <h2>Khiếu nại</h2>
+            <p>Gọi {m.contact.phoneDisplay} hoặc gửi thư tới {m.contact.emailAddress}, nói mã đơn.</p>
+            <h2 id="thong-tin">Thông tin người mua</h2>
+            <ul>
+              <li>KIT giữ họ tên, số điện thoại, email, tên cửa hàng, lời dặn và gói đã đặt, chỉ để làm đơn và giải quyết hoàn tiền.</li>
+              <li>Đơn nằm trong kho dữ liệu riêng của KIT trên hạ tầng Cloudflare và gửi về hộp thư của KIT.</li>
+              <li>Kho của website tự xóa đơn sau 24 tháng. Sổ sách kế toán giữ theo quy định.</li>
+              <li>Trang đơn chỉ hiện mã đơn, gói và số tiền, không hiện tên hay số điện thoại.</li>
+              <li>Không bán thông tin này, không dùng để gửi quảng cáo.</li>
+              <li>Muốn xem, sửa hoặc xóa: gửi thư tới {m.contact.emailAddress}. Đọc thêm <a href={privacyPath('vi')}>Chính sách bảo vệ dữ liệu cá nhân</a>.</li>
+            </ul>
+            <p><a class="btn btn-primary" href={DAT_HANG_PATH}>Về trang đặt hàng</a></p>
+          </div>
+        </section>
+      </>
+    )
+  }
+
+  {
+    trang === 'don' && (
+      <section class="k-section">
+        <div class="container dh-bai">
+          {!datHangMo && <p class="dh-nhan"><strong>Bản xem thử.</strong> Đừng chuyển tiền.</p>}
+          <h1>Đã nhận đơn <span data-dh="ma" /></h1>
+          <p>Quét mã bằng ứng dụng ngân hàng. Kiểm tra tên người nhận tiền trước khi bấm chuyển.</p>
+          <div class="dh-tra">
+            <div class="dh-qr" data-dh="qr" />
+            <dl>
+              <div><dt>Số tiền chuyển lần này</dt><dd><strong data-dh="tra" /></dd></div>
+              <div><dt>Nội dung chuyển khoản</dt><dd><strong data-dh="ma" /></dd></div>
+              <div><dt>Ngân hàng</dt><dd data-dh="ngan-hang" /></div>
+              <div><dt>Số tài khoản</dt><dd data-dh="stk" /></div>
+              <div><dt>Người nhận tiền</dt><dd data-dh="chu-tk" /></div>
+              <div><dt>Gói</dt><dd data-dh="goi" /></div>
+              <div><dt>Giá cả gói</dt><dd data-dh="tong" /></div>
+            </dl>
+          </div>
+          <p>Thấy tiền về, KIT gọi vào số bạn để lại để bắt đầu. Lưu mã đơn để hỏi khi cần: <a href={`tel:${m.contact.phoneTel}`}>{m.contact.phoneDisplay}</a>.</p>
+          <p><a href={DAT_HANG_CHINH_SACH_PATH}>Bàn giao, đổi ý, hoàn tiền</a></p>
+        </div>
+      </section>
+    )
+  }
+
+  <Footer slot="footer" locale="vi" />
+</BaseLayout>
+
+<style is:global>
+  .dh-nhan, .dh-loi { padding: 0.8rem 1rem; border-radius: 12px; margin: 0 0 1.25rem; background: #fff7dd; border: 1px solid #f0d58a; color: #5c4300; }
+  .dh-loi { background: #fff1f0; border-color: #ffc9c4; color: #8a1c12; }
+  .dh-form { max-width: 860px; scroll-margin-top: 6rem; }
+  .dh-form fieldset { border: 0; padding: 0; margin: 0 0 1.75rem; min-width: 0; }
+  .dh-form legend { font-weight: 700; font-size: 1.2rem; margin-bottom: 0.8rem; padding: 0; }
+  .dh-goi, .dh-o { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .dh-the { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem; border: 1px solid var(--color-border); border-radius: 14px; background: #fff; cursor: pointer; }
+  .dh-the:has(input:checked) { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
+  .dh-ten { font-weight: 700; font-size: 1.05rem; display: flex; gap: 0.55rem; align-items: center; }
+  .dh-gia { font-weight: 800; font-size: 1.3rem; color: var(--color-navy); }
+  .dh-o p { margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+  .dh-o label { font-weight: 600; font-size: 0.9rem; }
+  .dh-o input, .dh-o textarea { width: 100%; padding: 0.72rem 0.85rem; border: 1px solid #aeb9c9; border-radius: 12px; font: inherit; background: #fff; }
+  .dh-rong { grid-column: 1 / -1; }
+  .dh-bay { position: absolute; left: -9999px; }
+  .dh-dongy { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .dh-dongy input { width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; flex: 0 0 auto; }
+  .dh-gui { margin: 1.25rem 0; }
+  .dh-nho { font-size: 0.9rem; color: var(--color-muted); }
+  .dh-bai { max-width: 860px; }
+  .dh-bai h2 { font-size: 1.25rem; margin: 1.75rem 0 0.6rem; }
+  .dh-bai ul { padding-left: 1.2rem; }
+  .dh-bai li { margin: 0.35rem 0; }
+  .dh-tra { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 1.5rem; margin: 1.5rem 0; align-items: start; }
+  .dh-qr { border: 1px solid var(--color-border); border-radius: 14px; padding: 0.5rem; background: #fff; }
+  .dh-qr svg { width: 100%; height: auto; display: block; }
+  .dh-cho { padding: 3rem 1rem; text-align: center; margin: 0; }
+  .dh-tra dl { margin: 0; }
+  .dh-tra dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); }
+  .dh-tra dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .dh-goi, .dh-o, .dh-tra { grid-template-columns: minmax(0, 1fr); }
+    .dh-qr { max-width: 280px; margin: 0 auto; width: 100%; }
+  }
+</style>

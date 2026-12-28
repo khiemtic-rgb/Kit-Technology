@@ -8,6 +8,7 @@
 import { bumpPageView, handleStatsApi } from './stats-api.mjs';
 import { LEAD_PATH, handleLeadPost, leadsMaintenance } from './leads.mjs';
 import { handleSoatVanBanStats } from './soat-van-ban-stats.mjs';
+import { ORDER_API_PATH, ORDER_PAGE_PATH, handleOrderPage, handleOrderPost, orderOpen } from './dat-hang.mjs';
 import { DEM_PATH, handleDemPost, handleLuotXemStats } from './dem-luot-xem.mjs';
 
 /**
@@ -119,9 +120,16 @@ export default {
       return handleLeadPost(request, env, ctx);
     }
 
-    // Prefer apex host (avoid www + non-www duplicates in Google).
-    if (url.hostname === 'www.kittech.vn') {
+    if (slashPath === ORDER_API_PATH && orderOpen(env)) {
+      return handleOrderPost(request, env, ctx);
+    }
+
+    // One address per page for Google: https + apex host, in a single 301.
+    // Runs for built pages too, because assets.run_worker_first is set in wrangler.jsonc.
+    if (url.hostname === 'www.kittech.vn' || (url.hostname === 'kittech.vn' && url.protocol === 'http:')) {
       url.hostname = 'kittech.vn';
+      url.protocol = 'https:';
+      if (url.pathname === '/') url.pathname = '/vi/';
       return Response.redirect(url.toString(), 301);
     }
 
@@ -160,8 +168,16 @@ export default {
       return handleStatsApi(request, env);
     }
 
+    // Closed shop: order pages are not built, so they fall through to the 404 page below.
+    if (url.pathname.startsWith(ORDER_PAGE_PATH)) {
+      const orderPage = await handleOrderPage(request, env);
+      if (orderPage) return orderPage;
+    }
+
     const response = await env.ASSETS.fetch(request);
-    ctx.waitUntil(bumpPageView(env, request).catch(() => {}));
+    // Same requests as before run_worker_first: only those with no built file.
+    // Counting every page here would use one KV write per view (free plan: 1000 a day).
+    if (response.status === 404) ctx.waitUntil(bumpPageView(env, request).catch(() => {}));
     return response;
   },
 

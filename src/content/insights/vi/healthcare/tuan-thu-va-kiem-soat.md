@@ -68,7 +68,7 @@ Nhằm giải quyết triệt để các bài toán này, KIT Technology đã ph
 Novixa hỗ trợ chủ nhà thuốc và chuỗi nhà thuốc duy trì việc tuân thủ quy định thông qua các tính năng sau:
 
 *   **Cảnh báo hạn dùng thông minh (Smart Expiry Alert):** Hệ thống tự động phân loại và gửi cảnh báo theo các mốc thời gian (6 tháng, 3 tháng, 1 tháng) để dược sĩ chủ động xử lý lô hàng.
-*   **Tự động hóa liên thông Dược Quốc gia:** Tích hợp sâu API giúp việc liên thông đơn thuốc diễn ra ngầm, chính xác, tránh hoàn toàn sai sót do nhập liệu thủ công.
+*   **Gửi dữ liệu dược:** Novixa đang hoàn thiện phần này, chưa mở cho cửa hàng mới. Nhà thuốc hỏi Novixa trước khi dùng.
 *   **Gợi ý nhập hàng bằng AI (AI Demand Forecasting):** Dựa trên dữ liệu bán hàng lịch sử và yếu tố mùa vụ, AI đề xuất lượng hàng cần nhập tối ưu cho từng danh mục, tránh tình trạng đứt gãy hàng tồn hoặc tồn kho quá mức.
 *   **Quản lý chi tiết theo số lô và hóa đơn VAT:** Giúp doanh nghiệp dễ dàng truy xuất nguồn gốc sản phẩm khi có thanh tra y tế hoặc kiểm tra thuế.
 

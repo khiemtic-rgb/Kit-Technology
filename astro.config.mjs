@@ -80,7 +80,6 @@ function sitemapItem(page) {
     url,
     changefreq,
     priority,
-    lastmod: new Date().toISOString(),
   };
 }
 
@@ -98,6 +97,8 @@ export default defineConfig({
       filter: (page) => {
         const path = new URL(page).pathname;
         if (PRIVACY_POLICY_DRAFT && path.startsWith('/vi/chinh-sach-bao-mat-du-lieu')) return false;
+        // '/' chỉ chuyển hướng sang /vi/; trang đơn hàng là của riêng từng khách.
+        if (path === '/' || path.startsWith('/vi/dat-hang/don')) return false;
         return !path.startsWith('/en/') && path !== '/en' && !path.startsWith('/vi/thong-ke');
       },
       serialize: (item) => sitemapItem(item.url),

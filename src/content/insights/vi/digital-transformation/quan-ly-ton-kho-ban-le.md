@@ -55,7 +55,7 @@ Với sự hỗ trợ của mã vạch (Barcode), QR Code và công nghệ RFID,
 ### Ví dụ: quản lý tồn kho ngành dược với Novixa
 Trong các ngành bán lẻ chuyên biệt như dược phẩm, việc quản lý tồn kho đòi hỏi độ chính xác tuyệt đối do liên quan trực tiếp đến sức khỏe người dùng và các quy định pháp lý nghiêm ngặt. Novixa - giải pháp SaaS chuyên dụng cho nhà thuốc do KIT Technology phát triển - có các chức năng quản lý kho sau:
 *   **Quản lý chi tiết theo số lô (Batch) và hạn sử dụng (Expiry Date):** Hệ thống tự động cảnh báo các mặt hàng sắp hết hạn để nhà thuốc có kế hoạch khuyến mãi hoặc trả hàng nhà cung cấp, tránh lãng phí.
-*   **Liên thông dữ liệu quốc gia:** Tự động đồng bộ thông tin nhập xuất với Cơ sở dữ liệu Dược Quốc gia, giảm thiểu tối đa thao tác thủ công và đảm bảo tính pháp lý.
+*   **Gửi dữ liệu dược:** Novixa đang hoàn thiện phần gửi dữ liệu dược.
 *   **Gợi ý nhập hàng thông minh:** Dựa trên tốc độ bán hàng thực tế của từng SKU để đưa ra đề xuất số lượng nhập hàng tối ưu, ngăn ngừa tình trạng thiếu hụt thuốc điều trị.
 
 ## Quy trình 5 bước số hóa quản lý kho cho doanh nghiệp bán lẻ

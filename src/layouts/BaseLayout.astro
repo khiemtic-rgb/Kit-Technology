@@ -14,6 +14,8 @@ interface Props {
   image?: string;
   canonicalPath?: string;
   noIndex?: boolean;
+  /** true: no visit counters (order pages, whose address must not be logged). */
+  noTracking?: boolean;
   ogType?: 'website' | 'article';
   keywords?: string;
   alternateHref?: string;
@@ -32,6 +34,7 @@ const {
   image,
   canonicalPath,
   noIndex: noIndexProp,
+  noTracking = false,
   ogType = 'website',
   keywords: pageKeywords,
   alternateHref,
@@ -124,8 +127,8 @@ const canonical = absoluteUrl(canonicalRaw.replace(SITE_URL, '') || '/');
     {!noIndex && <SiteStructuredData locale={locale} />}
     <slot name="head" />
 
-    <CloudflareAnalytics />
-    <DemLuotXem />
+    {!noTracking && <CloudflareAnalytics />}
+    {!noTracking && <DemLuotXem />}
   </head>
   <body>
     <slot name="header" />

@@ -9,7 +9,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // Pages go through the Worker so http and www get their 301; pictures and built css/js do not.
+    "run_worker_first": ["/*", "!/images/*", "!/_astro/*"]
   },
   "send_email": [{ "name": "LEAD_EMAIL" }],
   "kv_namespaces": [{ "binding": "STATS_KV", "id": "92a5d8cb88f149dda0cb76eab14ababd" }],

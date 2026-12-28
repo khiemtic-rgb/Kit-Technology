@@ -36,8 +36,8 @@ Bán lẻ nói chung đã phức tạp, nhưng bán lẻ trong ngành dược ph
 
 Nhận thấy khoảng trống lớn trong việc ứng dụng công nghệ vào vận hành nhà thuốc tại Việt Nam, KIT Technology đã phát triển **Novixa** – giải pháp phần mềm SaaS chuyên sâu dành riêng cho ngành dược phẩm. Novixa không chỉ là một POS bán hàng đơn thuần, mà là một hệ sinh thái quản trị nhà thuốc thông minh:
 
-### 1. Đồng bộ hóa dữ liệu Dược Quốc gia
-Theo quy định, các nhà thuốc phải liên thông dữ liệu đơn thuốc và doanh số lên Cơ sở dữ liệu Dược Quốc gia. Novixa tự động hóa quy trình này, giúp chủ nhà thuốc tiết kiệm thời gian, hạn chế sai sót thủ công và thuận lợi hơn trong việc tuân thủ quy định.
+### 1. Dữ liệu gửi lên hệ thống dược
+Theo quy định, các nhà thuốc phải liên thông dữ liệu đơn thuốc và doanh số lên Cơ sở dữ liệu Dược Quốc gia. Novixa đang hoàn thiện phần gửi dữ liệu dược. Nhà thuốc hỏi Novixa trước khi dùng phần này.
 
 ### 2. Quản lý hạn sử dụng và số lô nghiêm ngặt
 Đối với dược phẩm, việc bán hàng hết hạn là một lỗi nghiêm trọng ảnh hưởng trực tiếp đến sức khỏe người dùng và uy tín nhà thuốc. Novixa sở hữu tính năng cảnh báo sớm các lô hàng sắp hết hạn (FEFO - First Expired, First Out), giúp dược sĩ chủ động lên kế hoạch thanh lý hoặc trả hàng nhà cung cấp.

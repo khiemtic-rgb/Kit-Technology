@@ -1,9 +1,6 @@
 User-agent: *
 Allow: /
 
-# Prefer Vietnamese pages for indexing (English is noindex in HTML).
-Disallow: /en
-Disallow: /vi/thong-ke/
-Disallow: /en/stats/
+# English and stats pages carry a noindex tag. They must stay readable here, or Google never sees that tag.
 
 Sitemap: https://kittech.vn/sitemap-index.xml

@@ -43,12 +43,14 @@ export const FORM_TYPES = {
   'du-an': 'Yêu cầu dự án',
   'ho-so-nang-luc': 'Yêu cầu hồ sơ năng lực',
   'hop-tac': 'Đăng ký hợp tác',
+  // Chỉ workers/dat-hang.mjs tạo loại này; form liên hệ gửi lên 'dat-hang' bị đổi thành 'contact'.
+  'dat-hang': 'Đơn đặt hàng',
 };
 
 /** Types whose form marks "Tên đơn vị" as required. */
 const ORG_REQUIRED = new Set(['bao-gia', 'khao-sat', 'du-an', 'ho-so-nang-luc', 'hop-tac']);
 
-function clean(value, max) {
+export function clean(value, max) {
   return String(value ?? '')
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
     .trim()
@@ -72,7 +74,7 @@ async function sha256Hex(text) {
 }
 
 /** Same-site check: the form must be posted from a kittech.vn page (or the same host in local dev). */
-function sameSite(request, url) {
+export function sameSite(request, url) {
   const origin = request.headers.get('origin');
   if (!origin) return true; // some privacy browsers drop Origin on same-site POST
   try {
@@ -84,7 +86,8 @@ function sameSite(request, url) {
 }
 
 export function validateLead(fields) {
-  const formType = Object.hasOwn(FORM_TYPES, fields.form_type) ? fields.form_type : 'contact';
+  const formType =
+    Object.hasOwn(FORM_TYPES, fields.form_type) && fields.form_type !== 'dat-hang' ? fields.form_type : 'contact';
   const details = {
     org: clean(fields.org, LIMITS.org),
     service_group: clean(fields.service_group, LIMITS.service_group),
@@ -126,6 +129,45 @@ export function validateLead(fields) {
   return { lead, errors };
 }
 
+/** Băm địa chỉ mạng để giới hạn số lần gửi; không lưu địa chỉ thật. */
+export async function clientHash(request) {
+  const ip = request.headers.get('cf-connecting-ip') || '';
+  return ip ? (await sha256Hex(`kittech-leads:${ip}`)).slice(0, 32) : '';
+}
+
+export async function tooMany(env, ipHash) {
+  if (!ipHash) return false;
+  const recent = await env.LEADS_DB.prepare(
+    `SELECT COUNT(*) AS n FROM lead WHERE ip_hash = ?1 AND created_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', ?2)`,
+  )
+    .bind(ipHash, `-${RATE_WINDOW_MINUTES} minutes`)
+    .first();
+  return Number(recent?.n || 0) >= RATE_MAX_PER_WINDOW;
+}
+
+export async function insertLead(env, lead, ipHash, request) {
+  await env.LEADS_DB.prepare(
+    `INSERT INTO lead (id, created_at, form_type, name, phone, email, message, page,
+       consent_version, consent_at, ip_hash, user_agent, email_status, email_attempts)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, 'pending', 0)`,
+  )
+    .bind(
+      lead.id,
+      lead.created_at,
+      lead.form_type,
+      lead.name,
+      lead.phone,
+      lead.email || null,
+      lead.message,
+      lead.page,
+      lead.consent_version,
+      lead.consent_at || lead.created_at,
+      ipHash || null,
+      clean(request.headers.get('user-agent'), 200) || null,
+    )
+    .run();
+}
+
 export async function handleLeadPost(request, env, ctx) {
   const url = new URL(request.url);
   if (request.method !== 'POST') {
@@ -157,41 +199,13 @@ export async function handleLeadPost(request, env, ctx) {
     return backTo(url.origin, page, 'error=1');
   }
 
-  const ip = request.headers.get('cf-connecting-ip') || '';
-  const ipHash = ip ? (await sha256Hex(`kittech-leads:${ip}`)).slice(0, 32) : '';
-
   try {
-    if (ipHash) {
-      const recent = await env.LEADS_DB.prepare(
-        `SELECT COUNT(*) AS n FROM lead WHERE ip_hash = ?1 AND created_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now', ?2)`,
-      )
-        .bind(ipHash, `-${RATE_WINDOW_MINUTES} minutes`)
-        .first();
-      if (Number(recent?.n || 0) >= RATE_MAX_PER_WINDOW) return backTo(url.origin, page, 'error=rate');
-    }
+    const ipHash = await clientHash(request);
+    if (await tooMany(env, ipHash)) return backTo(url.origin, page, 'error=rate');
 
     const id = crypto.randomUUID();
     const createdAt = new Date().toISOString();
-    await env.LEADS_DB.prepare(
-      `INSERT INTO lead (id, created_at, form_type, name, phone, email, message, page,
-         consent_version, consent_at, ip_hash, user_agent, email_status, email_attempts)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, 'pending', 0)`,
-    )
-      .bind(
-        id,
-        createdAt,
-        lead.form_type,
-        lead.name,
-        lead.phone,
-        lead.email || null,
-        lead.message,
-        lead.page,
-        lead.consent_version,
-        lead.consent_at || createdAt,
-        ipHash || null,
-        clean(request.headers.get('user-agent'), 200) || null,
-      )
-      .run();
+    await insertLead(env, { ...lead, id, created_at: createdAt }, ipHash, request);
 
     ctx.waitUntil(sendLeadEmail(env, { id, created_at: createdAt, ...lead }));
     return backTo(url.origin, page, 'sent=1');

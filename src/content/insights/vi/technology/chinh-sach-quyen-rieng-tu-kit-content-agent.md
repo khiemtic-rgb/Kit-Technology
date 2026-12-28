@@ -12,7 +12,7 @@ tags: []
 heroImage: "/images/insights/chinh-sach-quyen-rieng-tu-kit-content-agent.png"
 ---
 
-# Chính sách quyền riêng tư – KIT Content Agent
+## Chính sách quyền riêng tư – KIT Content Agent
 
 Cập nhật lần cuối: 30/10/2026
 

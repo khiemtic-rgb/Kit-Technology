@@ -15,7 +15,7 @@ const draft = consent.match(/export const PRIVACY_POLICY_DRAFT\s*=\s*(true|false
 if (!draft) errors.push('PRIVACY_POLICY_DRAFT not found in src/lib/consent.ts');
 else if (draft[1] !== 'false') errors.push('PRIVACY_POLICY_DRAFT is still true in src/lib/consent.ts');
 
-const placeholders = ['[KIT xác nhận', '[KIT to confirm'];
+const placeholders = ['[KIT xác nhận', '[KIT to confirm', '[CHỜ CHỦ ĐIỀN'];
 const textExt = /\.(html|xml|txt|json|js|mjs|css)$/i;
 const hits = [];
 const missingImages = new Map();

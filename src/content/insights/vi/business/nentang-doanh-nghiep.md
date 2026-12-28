@@ -50,7 +50,7 @@ Một ví dụ điển hình về tính hiệu quả của nền tảng doanh ng
 Trong hệ sinh thái giải pháp của KIT Technology, phần mềm quản lý nhà thuốc **Novixa** được thiết kế như một nền tảng chuyên sâu cho ngành y tế - dược phẩm. Thay vì chỉ ghi nhận giao dịch bán hàng, Novixa đóng vai trò là trung tâm quản trị toàn bộ hoạt động của nhà thuốc và chuỗi nhà thuốc:
 
 *   **Tích hợp quản lý kho & chuỗi cung ứng:** Tự động cảnh báo hàng sắp hết hạn, gợi ý đơn hàng thông minh dựa trên lịch sử tiêu thụ.
-*   **Đồng bộ dữ liệu liên thông:** Hỗ trợ liên thông giao dịch thuốc kê đơn lên Cơ sở dữ liệu Dược quốc gia theo chuẩn quy định.
+*   **Gửi dữ liệu dược:** Novixa đang hoàn thiện phần gửi dữ liệu dược.
 *   **Ứng dụng AI hỗ trợ tư vấn:** Tích hợp công nghệ AI trợ lý giúp dược sĩ tra cứu thông tin tương tác thuốc, liều dùng và hỗ trợ chăm sóc khách hàng tự động.
 
 Nhờ tư duy kiến trúc nền tảng, các chuỗi nhà thuốc dùng Novixa có thể quản lý nhiều điểm bán trên cùng một giao diện điều hành tập trung, đồng thời được hỗ trợ trong việc tuân thủ quy định.

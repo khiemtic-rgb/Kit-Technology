@@ -20,6 +20,7 @@ import { products, productHref } from '../../../lib/products';
 import { absoluteUrl } from '../../../lib/site';
 import { serviceLocal, SERVICE_AREA } from '../../../lib/service-local';
 import { AREA_SERVED_THAI_NGUYEN } from '../../../lib/site-structured-data';
+import { DAT_HANG_PATH, datHangHien } from '../../../lib/dat-hang';
 import '../../../styles/kit.css';
 
 export function getStaticPaths() {
@@ -111,6 +112,11 @@ const faqLd = {
               <a class="btn btn-secondary" href={service.tryDemo.href} target="_blank" rel="noopener noreferrer">
                 {service.tryDemo.label}
               </a>
+            )
+          }
+          {
+            datHangHien && service.slug === 'website-thuong-mai-dien-tu' && (
+              <a class="btn btn-secondary" href={DAT_HANG_PATH}>Đặt web nhỏ</a>
             )
           }
         </div>

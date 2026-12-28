@@ -12,7 +12,7 @@ tags: []
 heroImage: "/images/insights/dieu-khoan-dich-vu-kit-content-agent.png"
 ---
 
-# Điều khoản dịch vụ – KIT Content Agent
+## Điều khoản dịch vụ – KIT Content Agent
 
 Cập nhật lần cuối: 30/10/2026
 
