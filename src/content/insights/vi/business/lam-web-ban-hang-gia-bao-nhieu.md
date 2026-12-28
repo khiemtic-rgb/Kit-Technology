@@ -59,7 +59,7 @@ Bên nào trả lời bằng chữ được cả bảy câu thì dễ làm việ
 
 ## Giá ở KIT
 
-- Web nhỏ cho cửa hàng: **từ 1.500.000đ**. Giá cuối tùy số trang và việc cần làm, KIT báo trước khi làm.
+- Web cho cửa hàng: **[Liên hệ](https://zalo.me/0984660399)**. Giá tùy số trang và việc cần làm, KIT báo trước khi làm.
 - Phí từ năm thứ hai: báo rõ trước khi đặt cọc.
 
 Anh chị xem trước [các mẫu theo ngành](https://demo.kittech.vn/website/), rồi gọi hoặc nhắn cho KIT đang bán gì, đã có tên miền chưa.
